@@ -28,3 +28,8 @@ use the editor.
   own key and store it in Secrets.
 - **Secrets.** Lovable manages them. Do not put secret values in the repo.
 <!-- LOVABLE:END -->
+
+## Project rules
+- Backend is the user's own Supabase project (not Lovable Cloud); products link to category and collection by foreign key so collections never cross categories.
+- Image areas use `ImageSlot` (empty sized slots) until real photography is added.
+- Category accents come from `[data-cat]` in styles.css via the `accent-cat` token.

@@ -8,6 +8,8 @@
 @import "tailwindcss" source(none);
 @source "../src";
 @import "tw-animate-css";
+@import "@fontsource-variable/bricolage-grotesque/wght.css";
+@import "@fontsource-variable/instrument-sans/wght.css";
 
 @custom-variant dark (&:is(.dark *));
 
@@ -30,6 +32,11 @@
  */
 
 @theme inline {
+  --font-display: "Bricolage Grotesque Variable", ui-serif, Georgia, serif;
+  --font-sans: "Instrument Sans Variable", ui-sans-serif, sans-serif;
+  --color-slot: var(--slot);
+  --color-accent-cat: var(--accent-cat);
+  --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
   --radius-lg: var(--radius);
@@ -73,26 +80,28 @@
 }
 
 :root {
-  --radius: 0.625rem;
-  --background: oklch(1 0 0);
-  --foreground: oklch(0.129 0.042 264.695);
-  --card: oklch(1 0 0);
-  --card-foreground: oklch(0.129 0.042 264.695);
-  --popover: oklch(1 0 0);
-  --popover-foreground: oklch(0.129 0.042 264.695);
-  --primary: oklch(0.208 0.042 265.755);
-  --primary-foreground: oklch(0.984 0.003 247.858);
-  --secondary: oklch(0.968 0.007 247.896);
-  --secondary-foreground: oklch(0.208 0.042 265.755);
-  --muted: oklch(0.968 0.007 247.896);
-  --muted-foreground: oklch(0.554 0.046 257.417);
-  --accent: oklch(0.968 0.007 247.896);
-  --accent-foreground: oklch(0.208 0.042 265.755);
+  --radius: 1.25rem;
+  --background: oklch(0.975 0.006 85);
+  --foreground: oklch(0.16 0.005 60);
+  --card: oklch(0.99 0.004 85);
+  --card-foreground: oklch(0.16 0.005 60);
+  --popover: oklch(0.99 0.004 85);
+  --popover-foreground: oklch(0.16 0.005 60);
+  --primary: oklch(0.16 0.005 60);
+  --primary-foreground: oklch(0.975 0.006 85);
+  --secondary: oklch(0.93 0.008 85);
+  --secondary-foreground: oklch(0.16 0.005 60);
+  --muted: oklch(0.93 0.008 85);
+  --muted-foreground: oklch(0.48 0.01 70);
+  --accent: oklch(0.93 0.008 85);
+  --accent-foreground: oklch(0.16 0.005 60);
+  --accent-cat: oklch(0.16 0.005 60);
+  --slot: oklch(0.9 0.008 80);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.929 0.013 255.508);
-  --input: oklch(0.929 0.013 255.508);
-  --ring: oklch(0.704 0.04 256.788);
+  --border: oklch(0.16 0.005 60 / 12%);
+  --input: oklch(0.16 0.005 60 / 15%);
+  --ring: oklch(0.16 0.005 60 / 40%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
@@ -152,5 +161,29 @@
   body {
     background-color: var(--color-background);
     color: var(--color-foreground);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
   }
+  h1, h2, h3 { font-family: var(--font-display); letter-spacing: -0.035em; line-height: 0.92; }
+}
+
+[data-cat="mens"] { --accent-cat: oklch(0.42 0.11 25); }
+[data-cat="womens"] { --accent-cat: oklch(0.55 0.07 40); }
+[data-cat="accessories"] { --accent-cat: oklch(0.62 0.1 80); }
+
+@utility press {
+  transition: transform 220ms var(--ease-spring), opacity 220ms var(--ease-spring);
+  &:active { transform: scale(0.97); }
+}
+
+@utility glass {
+  background-color: color-mix(in oklab, var(--background) 72%, transparent);
+  backdrop-filter: saturate(180%) blur(20px);
+}
+
+@keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+@utility rise { animation: rise 900ms var(--ease-spring) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
