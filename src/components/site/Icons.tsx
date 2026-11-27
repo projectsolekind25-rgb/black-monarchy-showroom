@@ -8,3 +8,4 @@ export const UserIcon = ({ className }: P) => (<svg {...base} className={classNa
 export const InstagramIcon = ({ className }: P) => (<svg {...base} className={className}><rect x="3" y="3" width="18" height="18" rx="5" /><circle cx="12" cy="12" r="4" /><circle cx="17.5" cy="6.5" r=".8" fill="currentColor" /></svg>);
 export const TikTokIcon = ({ className }: P) => (<svg {...base} className={className}><path d="M14 3v11.5a3.5 3.5 0 1 1-3.5-3.5M14 3c.5 2.8 2.4 4.6 5 5" /></svg>);
 export const WhatsAppIcon = ({ className }: P) => (<svg {...base} className={className}><path d="M4 20l1.3-4A8 8 0 1 1 8 18.7z" /><path d="M9 9.5c.3 2 1.8 3.8 4.5 4.5l1-1.2 1.8.8-.4 1.6c-3.6.3-7.4-3-7.4-6.6l1.6-.4.8 1.8z" /></svg>);
+export const MenuIcon = ({ className }: P) => (<svg {...base} className={className}><path d="M4 8h16M4 16h16" /></svg>);

@@ -1,49 +1,70 @@
 import { Link } from "@tanstack/react-router";
-import type React from "react";
+import { useState } from "react";
+import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
+import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
-import { BagIcon, BookIcon, HeartIcon, HomeIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
+import { MenuIcon, BagIcon, BookIcon, HeartIcon, HomeIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:text-foreground data-[status=active]:text-foreground";
 
-function Dropdown({ label, to, children }: { label: string; to: "/shop" | "/"; children: React.ReactNode }) {
+const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
+const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
+
+function CartLink() {
+  const count = cartCount(useCart());
   return (
-    <div className="group relative">
-      {to === "/shop" ? <Link to="/shop" className={linkCls}>{label}</Link> : <button type="button" className={linkCls}>{label}</button>}
-      <div className="pointer-events-none absolute left-1/2 top-full -translate-x-1/2 pt-4 opacity-0 transition-opacity duration-200 group-focus-within:pointer-events-auto group-focus-within:opacity-100 group-hover:pointer-events-auto group-hover:opacity-100">
-        <div className="glass w-56 rounded-2xl border border-border p-2">{children}</div>
-      </div>
-    </div>
+    <Link to="/cart" className={`${linkCls} relative`} aria-label={`Cart, ${count} items`}>
+      <BagIcon className="size-5" />
+      {count > 0 && (
+        <span className="absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-primary text-[9px] font-semibold text-primary-foreground">{count}</span>
+      )}
+    </Link>
   );
 }
 
-const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
-
 export function SiteHeader() {
+  const [open, setOpen] = useState(false);
+  const close = () => setOpen(false);
   return (
-    <header className="glass fixed inset-x-0 top-0 z-40 hidden border-b border-border md:block">
-      <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-8">
-        <Link to="/" className="press justify-self-start font-display text-[15px] font-extrabold uppercase tracking-[-0.02em]">
+    <header className="glass fixed inset-x-0 top-0 z-40 border-b border-border">
+      <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8">
+        <div className="flex items-center gap-7 justify-self-start">
+          <Sheet open={open} onOpenChange={setOpen}>
+            <SheetTrigger className={`${linkCls} flex items-center gap-2`} aria-label="Open menu">
+              <MenuIcon className="size-5" /><span className="hidden md:inline">Menu</span>
+            </SheetTrigger>
+            <SheetContent side="left" className="w-[86vw] max-w-sm border-border p-4 pt-14">
+              <SheetTitle className="sr-only">Menu</SheetTitle>
+              <nav aria-label="Menu" className="overflow-y-auto">
+                <Link to="/" onClick={close} className={itemCls}>Home</Link>
+                <p className={groupCls}>Collections</p>
+                {COLLECTIONS.map((c) => (
+                  <Link key={c.slug} to="/collections/$collection" params={{ collection: c.slug }} onClick={close} className={itemCls}>
+                    {c.label}<span className="ml-2 text-xs text-muted-foreground">{c.name}</span>
+                  </Link>
+                ))}
+                <p className={groupCls}>Shop</p>
+                {CATEGORIES.map((c) => (
+                  <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} onClick={close} className={itemCls}>{c.name}</Link>
+                ))}
+                <p className={groupCls}>More</p>
+                <Link to="/about" onClick={close} className={itemCls}>About</Link>
+                <Link to="/wishlist" onClick={close} className={itemCls}>Wishlist</Link>
+                <Link to="/profile" onClick={close} className={itemCls}>Profile</Link>
+                <Link to="/cart" onClick={close} className={itemCls}>Cart</Link>
+              </nav>
+            </SheetContent>
+          </Sheet>
+          <Link to="/shop" className={`${linkCls} hidden md:inline`}>Shop</Link>
+          <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
+        </div>
+        <Link to="/" aria-label="Black Monarchy — home" className="press font-display text-[15px] font-extrabold uppercase tracking-[-0.02em]">
           Black Monarchy
         </Link>
-        <nav className="flex items-center gap-8" aria-label="Main">
-          <Dropdown label="Shop" to="/shop">
-            {CATEGORIES.map((c) => (
-              <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} className={itemCls}>{c.name}</Link>
-            ))}
-          </Dropdown>
-          <Dropdown label="Collections" to="/">
-            {COLLECTIONS.map((c) => (
-              <Link key={c.slug} to="/collections/$collection" params={{ collection: c.slug }} className={itemCls}>
-                {c.label}
-                <span className="block text-xs text-muted-foreground">{c.name}</span>
-              </Link>
-            ))}
-          </Dropdown>
-          <Link to="/about" className={linkCls}>About</Link>
-        </nav>
         <div className="flex items-center gap-5 justify-self-end">
-          <Link to="/wishlist" className={linkCls} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
-          <Link to="/profile" className={linkCls} aria-label="Profile"><UserIcon className="size-5" /></Link>
+          <Link to="/wishlist" className={`${linkCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
+          <Link to="/profile" className={`${linkCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
+          <CartLink />
         </div>
       </div>
     </header>
