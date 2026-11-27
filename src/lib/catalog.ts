@@ -15,3 +15,10 @@ export const SOCIALS = {
 };
 
 export const getCategory = (slug: string) => CATEGORIES.find((c) => c.slug === slug);
+
+export const COLLECTIONS: { slug: string; name: string; season: string; label: string }[] = [
+  { slug: "exodus-24-25", name: "Exodus Collection", season: "24/25", label: "FW 24/25" },
+  { slug: "fw-25-26", name: "FW 25/26", season: "25/26", label: "FW 25/26" },
+];
+
+export const getCollection = (slug: string) => COLLECTIONS.find((c) => c.slug === slug);

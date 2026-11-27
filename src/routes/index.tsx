@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { CURRENT_COLLECTION } from "@/lib/catalog";
+import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
+import { ImageSlot } from "@/components/site/ImageSlot";
 import { pageHead } from "@/components/site/PageHead";
 
 export const Route = createFileRoute("/")({
@@ -9,18 +10,51 @@ export const Route = createFileRoute("/")({
 
 function Index() {
   return (
-    <section className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-slot">
-      {/* Hero image/video slot — brand photography goes here */}
-      <div className="absolute inset-0" role="img" aria-label="Homepage hero image" />
-      <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-28 md:px-8 md:pb-16">
-        <p className="rise text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
-          {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
-        </p>
-        <h1 className="rise mt-4 text-[18vw] font-extrabold uppercase md:text-[11vw] lg:text-[9.5rem]">Exodus</h1>
-        <Link to="/shop" className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
-          Shop Current Collection
-        </Link>
-      </div>
-    </section>
+    <>
+      <section className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-slot">
+        {/* Hero image/video slot — brand photography goes here */}
+        <div className="absolute inset-0" role="img" aria-label="Homepage hero image" />
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-28 md:px-8 md:pb-16">
+          <p className="rise text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+            {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
+          </p>
+          <h1 className="rise mt-4 text-[18vw] font-extrabold uppercase md:text-[11vw] lg:text-[9.5rem]">Exodus</h1>
+          <Link to="/shop" className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
+            Shop Current Collection
+          </Link>
+        </div>
+      </section>
+
+      <section aria-label="Shop by category" className="grid gap-px bg-border md:grid-cols-3">
+        {CATEGORIES.map((c) => (
+          <div key={c.slug} data-cat={c.slug} className="relative bg-background">
+            <ImageSlot ratio="3/4" />
+            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
+              <div className="min-w-0">
+                <span className="text-xs tracking-[0.3em] text-accent-cat">{c.kicker}</span>
+                <h2 className="mt-2 text-3xl font-bold uppercase lg:text-4xl">{c.name}</h2>
+              </div>
+              <Link to="/shop/$category" params={{ category: c.slug }} className="press shrink-0 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">
+                Shop Now
+              </Link>
+            </div>
+          </div>
+        ))}
+      </section>
+
+      <section aria-label="About Black Monarchy" className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-8">
+        <ImageSlot ratio="4/5" label="About" className="rounded-3xl md:col-span-7" />
+        <div className="md:col-span-4 md:col-start-9">
+          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Brand Story</p>
+          <h2 className="mt-4 text-5xl font-extrabold uppercase md:text-6xl">Born to rule the street.</h2>
+          <p className="mt-6 text-[15px] leading-[1.8] text-muted-foreground">
+            Black Monarchy is a South African label built on the idea that what you wear is a declaration. Every piece is designed to carry weight — in fabric, in fit and in meaning.
+          </p>
+          <Link to="/about" className="press mt-8 inline-flex h-12 items-center rounded-full border border-foreground px-7 text-sm font-medium">
+            Read Our Story
+          </Link>
+        </div>
+      </section>
+    </>
   );
 }
