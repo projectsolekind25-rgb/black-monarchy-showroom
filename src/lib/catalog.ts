@@ -10,7 +10,7 @@ export const CURRENT_COLLECTION = { slug: "exodus-24-25", name: "Exodus Collecti
 
 export const SOCIALS = {
   instagram: "https://instagram.com/blackmonarchy_sa",
-  tiktok: "https://tiktok.com/@blackmonarchy_sa", // TODO: confirm handle
+  tiktok: "https://tiktok.com/@blackmonarchy_sa",
   whatsapp: "https://wa.me/27000000000", // TODO: real number
 };
 
