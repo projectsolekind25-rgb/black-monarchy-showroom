@@ -27,7 +27,7 @@ function About() {
         </div>
       </div>
       <section aria-label="Brand film" className="mx-auto max-w-[1440px] px-5 md:px-8">
-        <div className="glass overflow-hidden rounded-[28px] border border-border">
+        <div className="glass overflow-hidden border border-border">
           <div className="relative aspect-video">
             <iframe
               className="absolute inset-0 size-full"

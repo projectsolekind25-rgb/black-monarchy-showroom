@@ -43,7 +43,7 @@ function Index() {
       </section>
 
       <section aria-label="About Black Monarchy" className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-8">
-        <ImageSlot ratio="4/5" label="About" className="rounded-3xl md:col-span-7" />
+        <ImageSlot ratio="4/5" label="About" className="md:col-span-7" />
         <div className="md:col-span-4 md:col-start-9">
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Brand Story</p>
           <h2 className="mt-4 text-5xl font-extrabold uppercase md:text-6xl">Born to rule the street.</h2>

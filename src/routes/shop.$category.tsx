@@ -45,9 +45,9 @@ function CategoryPage() {
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
           {Array.from({ length: 8 }, (_, i) => (
             <div key={i}>
-              <ImageSlot ratio="4/5" className="rounded-2xl" />
-              <div className="mt-3 h-3 w-2/3 rounded-full bg-secondary" />
-              <div className="mt-2 h-3 w-1/4 rounded-full bg-secondary" />
+              <ImageSlot ratio="4/5" />
+              <div className="mt-3 h-3 w-2/3 bg-secondary" />
+              <div className="mt-2 h-3 w-1/4 bg-secondary" />
             </div>
           ))}
         </div>

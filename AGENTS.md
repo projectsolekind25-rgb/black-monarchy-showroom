@@ -35,3 +35,4 @@ use the editor.
 - Category accents come from `[data-cat]` in styles.css via the `accent-cat` token.
 - Theme: `.dark` on <html>, set before paint by an inline script in __root.tsx from localStorage `bm-theme` (falls back to system preference) — avoids a flash of the wrong theme.
 - Ambient smoke background lives in `AmbientBackground` (fixed, -z-10, colors from `--smoke-*` tokens per theme); keep page sections transparent so it shows through the glass.
+- Card and product-card surfaces (image slots, card primitives, media frames) are square-cornered — no rounded utilities on them; pills and buttons keep their own shape.
