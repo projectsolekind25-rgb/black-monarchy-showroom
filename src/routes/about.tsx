@@ -21,11 +21,26 @@ function About() {
           <p>Black Monarchy is a South African label built on the idea that what you wear is a declaration. Every piece is designed to carry weight — in fabric, in fit and in meaning.</p>
           <p>The Exodus Collection 24/25 marks a leaving-behind: of noise, of excess, of the expected. What remains is form, texture and the quiet confidence of those who move first.</p>
           <p>Made for kings and queens who don't wait to be crowned.</p>
-          <a href="https://www.youtube.com/@blackmonarchy_sa" target="_blank" rel="noreferrer" className="press mt-4 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
-            Watch on YouTube
+          <a href="https://youtu.be/GawdYd7dNb0" target="_blank" rel="noreferrer" className="press mt-2 inline-flex text-sm text-foreground underline-offset-4 hover:underline">
+            Watch on YouTube ↗
           </a>
         </div>
       </div>
+      <section aria-label="Brand film" className="mx-auto max-w-[1440px] px-5 md:px-8">
+        <div className="glass overflow-hidden rounded-[28px] border border-border">
+          <div className="relative aspect-video">
+            <iframe
+              className="absolute inset-0 size-full"
+              src="https://www.youtube-nocookie.com/embed/GawdYd7dNb0?rel=0&modestbranding=1"
+              title="Black Monarchy — brand film"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+              referrerPolicy="strict-origin-when-cross-origin"
+              allowFullScreen
+            />
+          </div>
+        </div>
+      </section>
     </article>
   );
 }

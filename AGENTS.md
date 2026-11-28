@@ -33,3 +33,5 @@ use the editor.
 - Backend is the user's own Supabase project (not Lovable Cloud); products link to category and collection by foreign key so collections never cross categories.
 - Image areas use `ImageSlot` (empty sized slots) until real photography is added.
 - Category accents come from `[data-cat]` in styles.css via the `accent-cat` token.
+- Theme: `.dark` on <html>, set before paint by an inline script in __root.tsx from localStorage `bm-theme` (falls back to system preference) — avoids a flash of the wrong theme.
+- Ambient smoke background lives in `AmbientBackground` (fixed, -z-10, colors from `--smoke-*` tokens per theme); keep page sections transparent so it shows through the glass.

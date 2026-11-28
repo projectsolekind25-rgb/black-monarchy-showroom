@@ -96,7 +96,11 @@
   --accent: oklch(0.93 0.008 85);
   --accent-foreground: oklch(0.16 0.005 60);
   --accent-cat: oklch(0.16 0.005 60);
-  --slot: oklch(0.9 0.008 80);
+  --slot: oklch(0.9 0.008 80 / 70%);
+  --smoke-1: oklch(0.88 0.05 75 / 70%);
+  --smoke-2: oklch(0.9 0.035 40 / 60%);
+  --smoke-3: oklch(0.93 0.02 95 / 70%);
+  --smoke-4: oklch(0.85 0.04 60 / 50%);
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(0.16 0.005 60 / 12%);
@@ -119,38 +123,31 @@
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.129 0.042 264.695);
-  --foreground: oklch(0.984 0.003 247.858);
-  --card: oklch(0.208 0.042 265.755);
-  --card-foreground: oklch(0.984 0.003 247.858);
-  --popover: oklch(0.208 0.042 265.755);
-  --popover-foreground: oklch(0.984 0.003 247.858);
-  --primary: oklch(0.929 0.013 255.508);
-  --primary-foreground: oklch(0.208 0.042 265.755);
-  --secondary: oklch(0.279 0.041 260.031);
-  --secondary-foreground: oklch(0.984 0.003 247.858);
-  --muted: oklch(0.279 0.041 260.031);
-  --muted-foreground: oklch(0.704 0.04 256.788);
-  --accent: oklch(0.279 0.041 260.031);
-  --accent-foreground: oklch(0.984 0.003 247.858);
+  --background: oklch(0.13 0.004 60);
+  --foreground: oklch(0.96 0.006 85);
+  --card: oklch(0.17 0.005 60);
+  --card-foreground: oklch(0.96 0.006 85);
+  --popover: oklch(0.17 0.005 60);
+  --popover-foreground: oklch(0.96 0.006 85);
+  --primary: oklch(0.96 0.006 85);
+  --primary-foreground: oklch(0.13 0.004 60);
+  --secondary: oklch(0.22 0.006 60);
+  --secondary-foreground: oklch(0.96 0.006 85);
+  --muted: oklch(0.22 0.006 60);
+  --muted-foreground: oklch(0.68 0.01 70);
+  --accent: oklch(0.22 0.006 60);
+  --accent-foreground: oklch(0.96 0.006 85);
+  --accent-cat: oklch(0.96 0.006 85);
+  --slot: oklch(0.2 0.006 60 / 70%);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
   --border: oklch(1 0 0 / 10%);
   --input: oklch(1 0 0 / 15%);
-  --ring: oklch(0.551 0.027 264.364);
-  --chart-1: oklch(0.488 0.243 264.376);
-  --chart-2: oklch(0.696 0.17 162.48);
-  --chart-3: oklch(0.769 0.188 70.08);
-  --chart-4: oklch(0.627 0.265 303.9);
-  --chart-5: oklch(0.645 0.246 16.439);
-  --sidebar: oklch(0.208 0.042 265.755);
-  --sidebar-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-primary: oklch(0.488 0.243 264.376);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.279 0.041 260.031);
-  --sidebar-accent-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-border: oklch(1 0 0 / 10%);
-  --sidebar-ring: oklch(0.551 0.027 264.364);
+  --ring: oklch(1 0 0 / 35%);
+  --smoke-1: oklch(0.45 0.09 55 / 55%);
+  --smoke-2: oklch(0.35 0.05 30 / 50%);
+  --smoke-3: oklch(0.4 0.02 260 / 45%);
+  --smoke-4: oklch(0.55 0.1 75 / 35%);
 }
 
 @layer base {
@@ -183,6 +180,25 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @utility rise { animation: rise 900ms var(--ease-spring) both; }
+
+.smoke {
+  position: absolute;
+  width: 60vmax;
+  height: 60vmax;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform;
+  animation: drift 38s var(--ease-spring) infinite alternate;
+}
+.smoke-1 { background: var(--smoke-1); top: -20vmax; left: -15vmax; }
+.smoke-2 { background: var(--smoke-2); top: 30vh; right: -25vmax; animation-duration: 46s; animation-delay: -12s; }
+.smoke-3 { background: var(--smoke-3); bottom: -25vmax; left: 15vw; animation-duration: 54s; animation-delay: -24s; }
+.smoke-4 { background: var(--smoke-4); top: 10vh; left: 35vw; width: 40vmax; height: 40vmax; animation-duration: 32s; animation-delay: -6s; }
+@keyframes drift {
+  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
+  50% { transform: translate3d(12vw, 8vh, 0) scale(1.15); opacity: 1; }
+  100% { transform: translate3d(-8vw, 14vh, 0) scale(0.92); opacity: 0.75; }
+}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }

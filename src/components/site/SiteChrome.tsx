@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
+import { ThemeToggle } from "./ThemeToggle";
 import { MenuIcon, BagIcon, BookIcon, HeartIcon, HomeIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:text-foreground data-[status=active]:text-foreground";
@@ -62,6 +63,7 @@ export function SiteHeader() {
           Black Monarchy
         </Link>
         <div className="flex items-center gap-5 justify-self-end">
+          <ThemeToggle />
           <Link to="/wishlist" className={`${linkCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
           <Link to="/profile" className={`${linkCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
           <CartLink />

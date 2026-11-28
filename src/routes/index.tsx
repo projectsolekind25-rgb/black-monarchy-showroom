@@ -27,7 +27,7 @@ function Index() {
 
       <section aria-label="Shop by category" className="grid gap-px bg-border md:grid-cols-3">
         {CATEGORIES.map((c) => (
-          <div key={c.slug} data-cat={c.slug} className="relative bg-background">
+          <div key={c.slug} data-cat={c.slug} className="relative">
             <ImageSlot ratio="3/4" />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
               <div className="min-w-0">
