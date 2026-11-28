@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
+import { CATEGORY_IMAGES, HERO_IMAGE } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 
 export const Route = createFileRoute("/")({
@@ -13,7 +14,8 @@ function Index() {
     <>
       <section className="relative h-[100svh] min-h-[560px] w-full overflow-hidden bg-slot">
         {/* Hero image/video slot — brand photography goes here */}
-        <div className="absolute inset-0" role="img" aria-label="Homepage hero image" />
+        <img src={HERO_IMAGE} alt="Exodus Collection — model in the EXODUS tee at an arched church door" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <div className="absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-28 md:px-8 md:pb-16">
           <p className="rise text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
@@ -28,7 +30,7 @@ function Index() {
       <section aria-label="Shop by category" className="grid gap-px bg-border md:grid-cols-3">
         {CATEGORIES.map((c) => (
           <div key={c.slug} data-cat={c.slug} className="relative">
-            <ImageSlot ratio="3/4" />
+            <ImageSlot ratio="3/4" src={CATEGORY_IMAGES[c.slug]} alt={c.name} />
             <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
               <div className="min-w-0">
                 <span className="text-xs tracking-[0.3em] text-accent-cat">{c.kicker}</span>

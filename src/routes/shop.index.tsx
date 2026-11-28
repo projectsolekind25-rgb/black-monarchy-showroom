@@ -1,6 +1,7 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
+import { CATEGORY_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 
 export const Route = createFileRoute("/shop/")({
@@ -16,7 +17,7 @@ function Shop() {
       <div className="mt-14 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
         {CATEGORIES.map((c, i) => (
           <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} data-cat={c.slug} className={`press group block ${i === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}>
-            <ImageSlot ratio="3/4" label={c.name} />
+            <ImageSlot ratio="3/4" label={c.name} src={CATEGORY_IMAGES[c.slug]} alt={c.name} />
             <div className="mt-4 flex items-baseline justify-between">
               <h2 className="text-3xl font-bold">{c.name}</h2>
               <span className="text-xs text-accent-cat">{c.kicker}</span>
