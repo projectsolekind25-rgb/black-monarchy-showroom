@@ -37,3 +37,4 @@ use the editor.
 - Ambient smoke background lives in `AmbientBackground` (fixed, -z-10, colors from `--smoke-*` tokens per theme); keep page sections transparent so it shows through the glass.
 - Card and product-card surfaces (image slots, card primitives, media frames) are square-cornered — no rounded utilities on them; pills and buttons keep their own shape.
 - Real brand photos live in `src/lib/brand-images.ts` (CDN asset pointers); `ImageSlot` renders a photo when given `src`, else stays an empty slot.
+- Until the external database is connected, typed preview products live in `src/lib/products.ts` with category and collection identifiers; filter these explicitly to prevent cross-category listings, and do not treat the browser cart as a paid order.

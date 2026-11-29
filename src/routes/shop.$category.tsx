@@ -1,6 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CATEGORIES, CURRENT_COLLECTION, getCategory } from "@/lib/catalog";
-import { ImageSlot } from "@/components/site/ImageSlot";
+import { ProductCard } from "@/components/site/ProductCard";
+import { productsForCategory } from "@/lib/products";
 import { CATEGORY_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 
@@ -21,6 +22,7 @@ export const Route = createFileRoute("/shop/$category")({
 
 function CategoryPage() {
   const cat = Route.useLoaderData();
+  const products = productsForCategory(cat.slug);
   return (
     <div data-cat={cat.slug}>
       <section className="relative h-[78svh] min-h-[480px] bg-slot">
@@ -45,15 +47,9 @@ function CategoryPage() {
           ))}
         </div>
         <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
-          {Array.from({ length: 8 }, (_, i) => (
-            <div key={i}>
-              <ImageSlot ratio="4/5" />
-              <div className="mt-3 h-3 w-2/3 bg-secondary" />
-              <div className="mt-2 h-3 w-1/4 bg-secondary" />
-            </div>
-          ))}
+          {products.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
-        <p className="mt-12 text-center text-xs text-muted-foreground">Products appear here once the catalogue is connected.</p>
+        {products.length === 0 && <p className="mt-12 text-sm text-muted-foreground">No products available in this category yet.</p>}
       </div>
     </div>
   );

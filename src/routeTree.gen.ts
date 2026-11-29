@@ -15,6 +15,7 @@ import { Route as CartRouteImport } from './routes/cart'
 import { Route as ProfileRouteImport } from './routes/profile'
 import { Route as WishlistRouteImport } from './routes/wishlist'
 import { Route as CollectionsCollectionRouteImport } from './routes/collections.$collection'
+import { Route as ProductsSlugRouteImport } from './routes/products.$slug'
 import { Route as ShopIndexRouteImport } from './routes/shop.index'
 import { Route as ShopCategoryRouteImport } from './routes/shop.$category'
 
@@ -48,6 +49,11 @@ const CollectionsCollectionRoute = CollectionsCollectionRouteImport.update({
   path: '/collections/$collection',
   getParentRoute: () => rootRouteImport,
 } as any)
+const ProductsSlugRoute = ProductsSlugRouteImport.update({
+  id: '/products/$slug',
+  path: '/products/$slug',
+  getParentRoute: () => rootRouteImport,
+} as any)
 const ShopIndexRoute = ShopIndexRouteImport.update({
   id: '/shop/',
   path: '/shop/',
@@ -66,6 +72,7 @@ export interface FileRoutesByFullPath {
   '/profile': typeof ProfileRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$collection': typeof CollectionsCollectionRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$category': typeof ShopCategoryRoute
   '/shop/': typeof ShopIndexRoute
 }
@@ -76,6 +83,7 @@ export interface FileRoutesByTo {
   '/profile': typeof ProfileRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$collection': typeof CollectionsCollectionRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$category': typeof ShopCategoryRoute
   '/shop': typeof ShopIndexRoute
 }
@@ -87,6 +95,7 @@ export interface FileRoutesById {
   '/profile': typeof ProfileRoute
   '/wishlist': typeof WishlistRoute
   '/collections/$collection': typeof CollectionsCollectionRoute
+  '/products/$slug': typeof ProductsSlugRoute
   '/shop/$category': typeof ShopCategoryRoute
   '/shop/': typeof ShopIndexRoute
 }
@@ -99,6 +108,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/wishlist'
     | '/collections/$collection'
+    | '/products/$slug'
     | '/shop/$category'
     | '/shop/'
   fileRoutesByTo: FileRoutesByTo
@@ -109,6 +119,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/wishlist'
     | '/collections/$collection'
+    | '/products/$slug'
     | '/shop/$category'
     | '/shop'
   id:
@@ -119,6 +130,7 @@ export interface FileRouteTypes {
     | '/profile'
     | '/wishlist'
     | '/collections/$collection'
+    | '/products/$slug'
     | '/shop/$category'
     | '/shop/'
   fileRoutesById: FileRoutesById
@@ -130,6 +142,7 @@ export interface RootRouteChildren {
   ProfileRoute: typeof ProfileRoute
   WishlistRoute: typeof WishlistRoute
   CollectionsCollectionRoute: typeof CollectionsCollectionRoute
+  ProductsSlugRoute: typeof ProductsSlugRoute
   ShopCategoryRoute: typeof ShopCategoryRoute
   ShopIndexRoute: typeof ShopIndexRoute
 }
@@ -178,6 +191,13 @@ declare module '@tanstack/react-router' {
       preLoaderRoute: typeof CollectionsCollectionRouteImport
       parentRoute: typeof rootRouteImport
     }
+    '/products/$slug': {
+      id: '/products/$slug'
+      path: '/products/$slug'
+      fullPath: '/products/$slug'
+      preLoaderRoute: typeof ProductsSlugRouteImport
+      parentRoute: typeof rootRouteImport
+    }
     '/shop/': {
       id: '/shop/'
       path: '/shop'
@@ -202,6 +222,7 @@ const rootRouteChildren: RootRouteChildren = {
   ProfileRoute: ProfileRoute,
   WishlistRoute: WishlistRoute,
   CollectionsCollectionRoute: CollectionsCollectionRoute,
+  ProductsSlugRoute: ProductsSlugRoute,
   ShopCategoryRoute: ShopCategoryRoute,
   ShopIndexRoute: ShopIndexRoute,
 }

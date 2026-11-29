@@ -1,0 +1,28 @@
+import { describe, expect, it } from "vitest";
+import { getProduct, productsForCategory, productsForCollection } from "@/lib/products";
+import { HERO_IMAGE } from "@/lib/brand-images";
+import { cartTotal } from "@/lib/cart";
+
+describe("Exodus catalogue", () => {
+  it("prices Exodus at R750 including in the cart", () => {
+    const product = getProduct("exodus-tee");
+    expect(product?.price).toBe(750);
+    if (!product) throw new Error("Missing Exodus product");
+    expect(cartTotal([{ id: product.id, name: product.name, price: product.price, qty: 2 }])).toBe(1500);
+  });
+  it("uses the homepage cover photo", () => {
+    expect(getProduct("exodus-tee")?.image).toBe(HERO_IMAGE);
+  });
+  it("offers exactly the confirmed S, M, L and XL sizes", () => {
+    expect(getProduct("exodus-tee")?.sizes).toEqual(["S", "M", "L", "XL"]);
+  });
+  it("keeps men's products out of other categories", () => {
+    expect(productsForCategory("mens").map((product) => product.id)).toContain("exodus-tee");
+    expect(productsForCategory("womens")).toEqual([]);
+    expect(productsForCategory("accessories")).toEqual([]);
+  });
+  it("keeps Exodus out of the other collection", () => {
+    expect(productsForCollection("exodus-24-25").map((product) => product.id)).toContain("exodus-tee");
+    expect(productsForCollection("fw-25-26")).toEqual([]);
+  });
+});

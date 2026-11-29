@@ -1,4 +1,6 @@
 # Roadmap
+- [x] Exodus product card, detail page and cart using the existing cover photo at R750
+- [x] Add confirmed Exodus sizes: S, M, L and XL
 - [x] Storefront design: home, shop, categories, about, nav, footer
 - [ ] Wire to the user's own Supabase project (waits on user connecting it): products/categories/collections, auth, wishlist, profile orders
 - [ ] /admin dashboard gated by is_admin/admins table (waits on Supabase)

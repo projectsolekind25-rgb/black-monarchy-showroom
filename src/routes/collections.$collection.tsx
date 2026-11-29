@@ -2,6 +2,8 @@ import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CATEGORIES, getCollection } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
 import { pageHead } from "@/components/site/PageHead";
+import { ProductCard } from "@/components/site/ProductCard";
+import { productsForCollection } from "@/lib/products";
 
 export const Route = createFileRoute("/collections/$collection")({
   loader: ({ params }) => {
@@ -31,6 +33,9 @@ function CollectionPage() {
             {c.name}
           </Link>
         ))}
+      </div>
+      <div className="mt-12 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+        {productsForCollection(col.slug).map((product) => <ProductCard key={product.id} product={product} />)}
       </div>
     </div>
   );
