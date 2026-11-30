@@ -10,6 +10,8 @@ export type Product = {
   price: number;
   image: string;
   sizes: readonly string[];
+  /** Editorial tag on the product photo, e.g. the model's height and size worn. */
+  modelNote?: string;
 };
 
 export const PRODUCTS: Product[] = [{

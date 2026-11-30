@@ -36,6 +36,7 @@
   --font-sans: "Instrument Sans Variable", ui-sans-serif, sans-serif;
   --color-slot: var(--slot);
   --color-accent-cat: var(--accent-cat);
+  --color-payflex: var(--payflex);
   --ease-spring: cubic-bezier(0.32, 0.72, 0, 1);
   --radius-sm: calc(var(--radius) - 4px);
   --radius-md: calc(var(--radius) - 2px);
@@ -96,6 +97,7 @@
   --accent: oklch(0.93 0.008 85);
   --accent-foreground: oklch(0.16 0.005 60);
   --accent-cat: oklch(0.16 0.005 60);
+  --payflex: oklch(0.45 0.2 295);
   --slot: oklch(0.9 0.008 80 / 70%);
   --smoke-1: oklch(0.88 0.05 75 / 70%);
   --smoke-2: oklch(0.9 0.035 40 / 60%);

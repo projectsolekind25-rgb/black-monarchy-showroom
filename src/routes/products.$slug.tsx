@@ -2,9 +2,8 @@ import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { ImageSlot } from "@/components/site/ImageSlot";
 import { pageHead } from "@/components/site/PageHead";
-import { PaymentLogos, PayflexNote } from "@/components/site/PaymentBadges";
+import { PaymentLogos, PaymentMethods, PayflexNote } from "@/components/site/PaymentBadges";
 import { getProduct, formatRand } from "@/lib/products";
 import { getCategory, getCollection } from "@/lib/catalog";
 import { addToCart } from "@/lib/cart";
@@ -31,13 +30,18 @@ function ProductPage() {
   const collection = getCollection(product.collection_id);
 
   return (
-    <div data-cat={product.category_id} className="mx-auto max-w-[1440px] px-5 pt-24 pb-32 md:px-8 md:pt-28">
-      <Link to="/shop/$category" params={{ category: product.category_id }} className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-        <ArrowLeft className="size-4" /> {category?.name}
-      </Link>
-      <div className="mt-6 grid items-start gap-8 md:grid-cols-2 md:gap-12 lg:gap-20">
-        <ImageSlot ratio="4/5" src={product.image} alt="Exodus tee shown in the homepage collection photograph" priority />
-        <div className="md:sticky md:top-28 md:py-10">
+    <div data-cat={product.category_id} className="pb-32 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start">
+      <section className="relative h-svh w-full overflow-hidden bg-slot md:sticky md:top-0">
+        <img src={product.image} alt="Exodus tee shown in the collection photograph" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        {product.modelNote && (
+          <p className="glass absolute bottom-5 left-5 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-widest text-foreground">{product.modelNote}</p>
+        )}
+      </section>
+      <div className="px-5 pt-8 md:px-10 md:pt-28 lg:px-16">
+        <Link to="/shop/$category" params={{ category: product.category_id }} className="inline-flex items-center gap-2 text-xs text-muted-foreground">
+          <ArrowLeft className="size-4" /> {category?.name}
+        </Link>
+        <div className="mt-6">
           <Link to="/collections/$collection" params={{ collection: product.collection_id }} className="text-xs uppercase tracking-widest text-accent-cat">{collection?.name} · {collection?.season}</Link>
           <h1 className="mt-5 text-5xl font-extrabold uppercase leading-tight lg:text-7xl">{product.name}</h1>
           <p className="mt-5 text-xl">{formatRand(product.price)}</p>
@@ -50,6 +54,7 @@ function ProductPage() {
                 {product.sizes.map((option) => <Button key={option} type="button" variant={size === option ? "default" : "outline"} aria-pressed={size === option} aria-label={`Size ${option}`} className="press h-11 w-14 rounded-full shadow-none" onClick={() => { setSize(option); setAdded(false); }}>{option}</Button>)}
               </div>
             </fieldset>
+            <PaymentMethods className="mb-6" />
             <Button disabled={!size} className="press h-12 w-full rounded-full shadow-none" onClick={() => {
               if (!size) return;
               addToCart({ id: product.id, name: product.name, price: product.price, size });
