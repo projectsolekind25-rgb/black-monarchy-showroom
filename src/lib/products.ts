@@ -23,6 +23,7 @@ export const PRODUCTS: Product[] = [{
   price: 750,
   image: HERO_IMAGE,
   sizes: ["S", "M", "L", "XL"],
+  modelNote: "Lucius is 180cm and wears M",
 }];
 
 export const getProduct = (slug: string) => PRODUCTS.find((product) => product.slug === slug);
