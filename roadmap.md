@@ -1,5 +1,6 @@
 # Roadmap
-- [ ] Add PayFast and Payflex branding to product, cart and footer (coming soon, not live payments)
+- [x] Add PayFast and Payflex branding to product, cart and footer (coming soon, not live payments)
+- [ ] Live PayFast/Payflex checkout (waits on merchant credentials and the user's Supabase for orders)
 - [x] Exodus product card, detail page and cart using the existing cover photo at R750
 - [x] Add confirmed Exodus sizes: S, M, L and XL
 - [x] Storefront design: home, shop, categories, about, nav, footer

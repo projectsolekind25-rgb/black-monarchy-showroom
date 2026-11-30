@@ -4,6 +4,7 @@ import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/s
 import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import { ThemeToggle } from "./ThemeToggle";
+import { PaymentLogos } from "./PaymentBadges";
 import { MenuIcon, BagIcon, BookIcon, HeartIcon, HomeIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:text-foreground data-[status=active]:text-foreground";
@@ -107,7 +108,10 @@ export function SiteFooter() {
   return (
     <footer className="border-t border-border pb-24 md:pb-0">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
-        <span className="font-display text-sm font-extrabold uppercase">BM ©</span>
+        <div className="flex items-center gap-5">
+          <span className="font-display text-sm font-extrabold uppercase">BM ©</span>
+          <PaymentLogos className="hidden sm:flex" />
+        </div>
         <ul className="flex gap-6">
           {items.map(({ href, label, Icon }) => (
             <li key={label}>

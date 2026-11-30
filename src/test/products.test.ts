@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import { getProduct, productsForCategory, productsForCollection } from "@/lib/products";
 import { HERO_IMAGE } from "@/lib/brand-images";
 import { cartTotal } from "@/lib/cart";
+import { payflexInstalment } from "@/lib/payments";
 
 describe("Exodus catalogue", () => {
   it("prices Exodus at R750 including in the cart", () => {
@@ -24,5 +25,8 @@ describe("Exodus catalogue", () => {
   it("keeps Exodus out of the other collection", () => {
     expect(productsForCollection("exodus-24-25").map((product) => product.id)).toContain("exodus-tee");
     expect(productsForCollection("fw-25-26")).toEqual([]);
+  });
+  it("splits the R750 Exodus price into four Payflex payments of R187.50", () => {
+    expect(payflexInstalment(750)).toBe(187.5);
   });
 });

@@ -38,3 +38,5 @@ use the editor.
 - Card and product-card surfaces (image slots, card primitives, media frames) are square-cornered — no rounded utilities on them; pills and buttons keep their own shape.
 - Real brand photos live in `src/lib/brand-images.ts` (CDN asset pointers); `ImageSlot` renders a photo when given `src`, else stays an empty slot.
 - Until the external database is connected, typed preview products live in `src/lib/products.ts` with category and collection identifiers; filter these explicitly to prevent cross-category listings, and do not treat the browser cart as a paid order.
+
+- Payment partner logos (PayFast, Payflex) are official CDN asset pointers rendered by `PaymentBadges`; they are trust badges only until a real checkout exists — never imply payment is live.

@@ -4,6 +4,7 @@ import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { ImageSlot } from "@/components/site/ImageSlot";
 import { pageHead } from "@/components/site/PageHead";
+import { PaymentLogos, PayflexNote } from "@/components/site/PaymentBadges";
 import { getProduct, formatRand } from "@/lib/products";
 import { getCategory, getCollection } from "@/lib/catalog";
 import { addToCart } from "@/lib/cart";
@@ -40,6 +41,7 @@ function ProductPage() {
           <Link to="/collections/$collection" params={{ collection: product.collection_id }} className="text-xs uppercase tracking-widest text-accent-cat">{collection?.name} · {collection?.season}</Link>
           <h1 className="mt-5 text-5xl font-extrabold uppercase leading-tight lg:text-7xl">{product.name}</h1>
           <p className="mt-5 text-xl">{formatRand(product.price)}</p>
+          <div className="mt-3"><PayflexNote total={product.price} /></div>
           <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground">The EXODUS tee from Black Monarchy’s 24/25 collection.</p>
           <div className="mt-10 border-t border-border pt-6">
             <fieldset className="mb-8">
@@ -57,6 +59,7 @@ function ProductPage() {
             </Button>
             {added && <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none"><Link to="/cart">View Bag</Link></Button>}
             <p role="status" className="mt-4 min-h-5 text-xs text-muted-foreground">{added ? "Your bag has been updated. Checkout is not available yet." : "Checkout is not available yet."}</p>
+            <PaymentLogos className="mt-4" />
           </div>
         </div>
       </div>

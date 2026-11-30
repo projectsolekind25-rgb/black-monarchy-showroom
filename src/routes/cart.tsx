@@ -1,5 +1,6 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { pageHead } from "@/components/site/PageHead";
+import { PaymentLogos, PayflexNote } from "@/components/site/PaymentBadges";
 import { cartTotal, removeFromCart, useCart } from "@/lib/cart";
 
 export const Route = createFileRoute("/cart")({
@@ -42,6 +43,10 @@ function Cart() {
           <button type="button" disabled className="mt-8 h-12 w-full rounded-full bg-primary text-sm font-medium text-primary-foreground opacity-50">
             Checkout — coming soon
           </button>
+          <div className="mt-6 space-y-3">
+            <PayflexNote total={cartTotal(items)} />
+            <PaymentLogos />
+          </div>
         </>
       )}
     </div>
