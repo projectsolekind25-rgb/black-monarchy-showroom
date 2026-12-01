@@ -1,35 +1,28 @@
-import applePay from "@/assets/pay-apple.svg.asset.json";
-import capitecPay from "@/assets/pay-capitec.svg.asset.json";
-import googlePay from "@/assets/pay-google.svg.asset.json";
-import instantEft from "@/assets/pay-instant-eft.svg.asset.json";
-import mastercard from "@/assets/pay-mastercard.svg.asset.json";
-import samsungPay from "@/assets/pay-samsung.svg.asset.json";
-import snapScan from "@/assets/pay-snapscan.svg.asset.json";
-import visa from "@/assets/pay-visa.svg.asset.json";
-import zapper from "@/assets/pay-zapper.svg.asset.json";
+import applePay from "@/assets/pay-mono-apple.svg.asset.json";
+import capitecPay from "@/assets/pay-mono-capitec.svg.asset.json";
+import googlePay from "@/assets/pay-mono-google.svg.asset.json";
+import mastercard from "@/assets/pay-mono-mastercard.svg.asset.json";
+import visa from "@/assets/pay-mono-visa.svg.asset.json";
 import payflexLogo from "@/assets/payflex-logo.svg.asset.json";
 import { formatRand } from "@/lib/products";
 import { PAYFLEX_INSTALMENTS, payflexInstalment } from "@/lib/payments";
 
-/** South African payment methods PayFast supports; brand badges only until checkout is live. */
+/** Payment methods PayFast supports; one-colour brand marks in outlined badges, shown only until checkout is live. */
 const PAYFAST_METHODS = [
   { name: "Capitec Pay", src: capitecPay.url },
   { name: "Apple Pay", src: applePay.url },
   { name: "Google Pay", src: googlePay.url },
-  { name: "Visa", src: visa.url },
   { name: "Mastercard", src: mastercard.url },
-  { name: "Samsung Pay", src: samsungPay.url },
-  { name: "Instant EFT", src: instantEft.url },
-  { name: "SnapScan", src: snapScan.url },
-  { name: "Zapper", src: zapper.url },
+  { name: "Visa", src: visa.url },
 ] as const;
 
 export function PaymentMethods({ className = "" }: { className?: string }) {
   return (
-    <ul className={`flex flex-wrap gap-2 ${className}`} aria-label="Accepted payment methods (coming soon)">
+    <ul className={`flex flex-wrap gap-2.5 ${className}`} aria-label="Accepted payment methods (coming soon)">
       {PAYFAST_METHODS.map((method) => (
-        <li key={method.name}>
-          <img src={method.src} alt={method.name} width={38} height={24} decoding="async" className="h-7 w-auto" />
+        <li key={method.name} role="img" aria-label={method.name} className="grid h-[34px] w-14 place-items-center rounded-[7px] border border-foreground">
+          {/* The mark is a mask so it takes the theme's text colour in light and dark mode. */}
+          <span aria-hidden className="block h-3.5 w-[34px] bg-foreground" style={{ mask: `url(${method.src}) center / contain no-repeat` }} />
         </li>
       ))}
     </ul>

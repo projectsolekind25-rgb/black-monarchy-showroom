@@ -39,4 +39,4 @@ use the editor.
 - Real brand photos live in `src/lib/brand-images.ts` (CDN asset pointers); `ImageSlot` renders a photo when given `src`, else stays an empty slot.
 - Until the external database is connected, typed preview products live in `src/lib/products.ts` with category and collection identifiers; filter these explicitly to prevent cross-category listings, and do not treat the browser cart as a paid order.
 
-- Payment partner and method logos (Payflex, `pay-*.svg` method badges) are official CDN asset pointers rendered by `PaymentBadges`, never text labels or redrawn marks; they are trust badges only until a real checkout exists — never imply payment is live.
+- Payment partner and method logos (Payflex, `pay-mono-*.svg` method marks) are official artwork stored as CDN asset pointers and rendered by `PaymentBadges` (method marks as theme-coloured masks in outlined badges), never text labels or redrawn marks; they are trust badges only until a real checkout exists — never imply payment is live.
