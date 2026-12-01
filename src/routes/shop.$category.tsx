@@ -46,7 +46,7 @@ function CategoryPage() {
             </Link>
           ))}
         </div>
-        <div className="mt-10 grid grid-cols-2 gap-x-4 gap-y-12 md:grid-cols-3 lg:grid-cols-4">
+        <div className="mt-8 grid grid-cols-2 gap-x-2 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
           {products.map((product) => <ProductCard key={product.id} product={product} />)}
         </div>
         {products.length === 0 && <p className="mt-12 text-sm text-muted-foreground">No products available in this category yet.</p>}
