@@ -34,7 +34,7 @@ function ProductPage() {
       <section className="relative h-svh w-full overflow-hidden bg-slot md:sticky md:top-0">
         <img src={product.image} alt="Exodus tee shown in the collection photograph" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         {product.modelNote && (
-          <p className="glass absolute bottom-5 left-5 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-widest text-foreground">{product.modelNote}</p>
+          <p className="glass absolute bottom-20 left-5 md:bottom-5 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-widest text-foreground">{product.modelNote}</p>
         )}
       </section>
       <div className="px-5 pt-8 md:px-10 md:pt-28 lg:px-16">
