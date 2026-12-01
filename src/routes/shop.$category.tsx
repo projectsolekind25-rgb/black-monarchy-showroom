@@ -35,7 +35,7 @@ function CategoryPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] px-5 py-16 md:px-8">
+     <div className="mx-auto max-w-[1440px] px-3 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap gap-2">
           <span className="rounded-full border border-accent-cat px-4 py-2 text-xs uppercase tracking-widest text-accent-cat">
             {CURRENT_COLLECTION.name} {CURRENT_COLLECTION.season}
