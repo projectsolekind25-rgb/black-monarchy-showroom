@@ -13,7 +13,7 @@ import { useEffect, type ReactNode } from "react";
 import appCss from "../styles.css?url";
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import textFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
-import { SiteHeader, SiteFooter, TabBar } from "../components/site/SiteChrome";
+import { SiteHeader, SiteFooter } from "../components/site/SiteChrome";
 import { AmbientBackground } from "../components/site/AmbientBackground";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 
@@ -136,7 +136,6 @@ function RootComponent() {
         <Outlet />
       </main>
       <SiteFooter />
-      <TabBar />
     </QueryClientProvider>
   );
 }

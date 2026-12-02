@@ -41,3 +41,5 @@ use the editor.
 
 - Payment partner and method logos (Payflex, `pay-mono-*.svg` method marks) are official artwork stored as CDN asset pointers and rendered by `PaymentBadges` (method marks as theme-coloured masks in outlined badges), never text labels or redrawn marks; they are trust badges only until a real checkout exists — never imply payment is live.
 - Product photos: `image` is the primary photo; optional `images` adds gallery thumbnails (use `productImages`); thumbnails render only when extra real photos exist — never filler.
+- Navigation is the top header plus the slide-out menu only; there is no bottom tab bar (the user removed it as cramped), so pages need no bottom clearance for one.
+- Product page stays compact on phones: photo capped at half the screen, then name, price, Payflex and sizes with no back link or collection label above the name — Payflex and sizes must show without scrolling.

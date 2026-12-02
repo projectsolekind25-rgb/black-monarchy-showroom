@@ -5,7 +5,7 @@ import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
-import { MenuIcon, BagIcon, BookIcon, HeartIcon, HomeIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
+import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:text-foreground data-[status=active]:text-foreground";
 
@@ -74,31 +74,6 @@ export function SiteHeader() {
   );
 }
 
-const tabs = [
-  { to: "/", label: "Home", Icon: HomeIcon, exact: true },
-  { to: "/shop", label: "Shop", Icon: BagIcon, exact: false },
-  { to: "/about", label: "About", Icon: BookIcon, exact: false },
-  { to: "/wishlist", label: "Wishlist", Icon: HeartIcon, exact: false },
-  { to: "/profile", label: "Profile", Icon: UserIcon, exact: false },
-] as const;
-
-export function TabBar() {
-  return (
-    <nav aria-label="Tabs" className="glass fixed inset-x-0 bottom-0 z-40 border-t border-border pb-[env(safe-area-inset-bottom)] md:hidden">
-      <ul className="grid grid-cols-5">
-        {tabs.map(({ to, label, Icon, exact }) => (
-          <li key={to}>
-            <Link to={to} activeOptions={{ exact }} className="press flex flex-col items-center gap-1 py-2.5 text-[10px] text-muted-foreground data-[status=active]:text-foreground">
-              <Icon className="size-[22px]" />
-              {label}
-            </Link>
-          </li>
-        ))}
-      </ul>
-    </nav>
-  );
-}
-
 export function SiteFooter() {
   const items = [
     { href: SOCIALS.instagram, label: "Instagram @blackmonarchy_sa", Icon: InstagramIcon },
@@ -106,7 +81,7 @@ export function SiteFooter() {
     { href: SOCIALS.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
   ];
   return (
-    <footer className="border-t border-border pb-24 md:pb-0">
+    <footer className="border-t border-border">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
         <div className="flex items-center gap-5">
           <span className="font-display text-sm font-extrabold uppercase">BM ©</span>

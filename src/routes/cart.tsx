@@ -13,7 +13,7 @@ const rand = (n: number) => `R ${n.toLocaleString("en-ZA", { minimumFractionDigi
 function Cart() {
   const items = useCart();
   return (
-    <div className="mx-auto max-w-3xl px-5 pt-28 pb-32 md:px-8">
+    <div className="mx-auto max-w-3xl px-5 pt-28 pb-24 md:px-8">
       <h1 className="text-6xl font-extrabold uppercase md:text-8xl">Cart</h1>
       {items.length === 0 ? (
         <div className="mt-14">

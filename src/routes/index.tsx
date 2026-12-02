@@ -16,7 +16,7 @@ function Index() {
         {/* Hero image/video slot — brand photography goes here */}
         <img src={HERO_IMAGE} alt="Exodus Collection — model in the EXODUS tee at an arched church door" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
         <div className="absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
-        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-28 md:px-8 md:pb-16">
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 md:px-8 md:pb-16">
           <p className="rise text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
