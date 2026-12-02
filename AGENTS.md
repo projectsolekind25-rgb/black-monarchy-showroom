@@ -40,3 +40,4 @@ use the editor.
 - Until the external database is connected, typed preview products live in `src/lib/products.ts` with category and collection identifiers; filter these explicitly to prevent cross-category listings, and do not treat the browser cart as a paid order.
 
 - Payment partner and method logos (Payflex, `pay-mono-*.svg` method marks) are official artwork stored as CDN asset pointers and rendered by `PaymentBadges` (method marks as theme-coloured masks in outlined badges), never text labels or redrawn marks; they are trust badges only until a real checkout exists — never imply payment is live.
+- Product photos: `image` is the primary photo; optional `images` adds gallery thumbnails (use `productImages`); thumbnails render only when extra real photos exist — never filler.

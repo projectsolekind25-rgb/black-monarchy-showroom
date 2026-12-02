@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { getProduct, productsForCategory, productsForCollection } from "@/lib/products";
+import { getProduct, productImages, productsForCategory, productsForCollection } from "@/lib/products";
 import { HERO_IMAGE } from "@/lib/brand-images";
 import { cartTotal } from "@/lib/cart";
 import { payflexInstalment } from "@/lib/payments";
@@ -28,5 +28,11 @@ describe("Exodus catalogue", () => {
   });
   it("splits the R750 Exodus price into four Payflex payments of R187.50", () => {
     expect(payflexInstalment(750)).toBe(187.5);
+  });
+  it("shows the primary photo first and falls back to it when there is no gallery", () => {
+    const product = getProduct("exodus-tee");
+    if (!product) throw new Error("Missing Exodus product");
+    expect(productImages(product)).toEqual([product.image]);
+    expect(productImages({ ...product, images: [product.image, "back.jpg"] })).toEqual([product.image, "back.jpg"]);
   });
 });

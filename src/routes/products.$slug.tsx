@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Check, ShoppingBag } from "lucide-react";
+import { ArrowLeft, Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/components/site/PageHead";
 import { PaymentLogos, PaymentMethods, PayflexNote } from "@/components/site/PaymentBadges";
-import { getProduct, formatRand } from "@/lib/products";
+import { getProduct, formatRand, productImages } from "@/lib/products";
 import { getCategory, getCollection } from "@/lib/catalog";
 import { addToCart } from "@/lib/cart";
 
@@ -26,47 +26,65 @@ function ProductPage() {
   const product = Route.useLoaderData();
   const [added, setAdded] = useState(false);
   const [size, setSize] = useState<string>();
+  const [active, setActive] = useState(0);
   const category = getCategory(product.category_id);
   const collection = getCollection(product.collection_id);
+  const images = productImages(product);
+  const current = images[active] ?? product.image;
+  const hasThumbs = images.length > 1;
 
   return (
-    <div data-cat={product.category_id} className="pb-32 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start">
-      <section className="relative h-svh w-full overflow-hidden bg-slot md:sticky md:top-0">
-        <img src={product.image} alt="Exodus tee shown in the collection photograph" loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        {product.modelNote && (
-          <p className="glass absolute bottom-20 left-5 md:bottom-5 rounded-full border border-border px-4 py-2 text-[11px] uppercase tracking-widest text-foreground">{product.modelNote}</p>
+    <div data-cat={product.category_id} className="pt-14 pb-32 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16">
+      <section aria-label="Product photos" className="md:sticky md:top-14">
+        <div className={`relative aspect-[4/5] max-h-[58svh] w-full overflow-hidden bg-slot md:aspect-auto md:max-h-none ${hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"}`}>
+          <img src={current} alt={`${product.name} — photo ${active + 1} of ${images.length}`} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+          {product.modelNote && active === 0 && (
+            <p className="glass absolute bottom-3 left-3 rounded-full border border-border px-3 py-1.5 text-[10px] uppercase tracking-widest text-foreground md:bottom-5 md:left-5">{product.modelNote}</p>
+          )}
+        </div>
+        {hasThumbs && (
+          <ul className="grid grid-cols-4 gap-2 px-5 pt-3 md:max-w-md md:px-8">
+            {images.map((src, index) => (
+              <li key={src}>
+                <button type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={index === active} onClick={() => setActive(index)} className={`press relative block aspect-square w-full overflow-hidden border bg-slot ${index === active ? "border-foreground" : "border-border"}`}>
+                  <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                </button>
+              </li>
+            ))}
+          </ul>
         )}
       </section>
-      <div className="px-5 pt-8 md:px-10 md:pt-28 lg:px-16">
-        <Link to="/shop/$category" params={{ category: product.category_id }} className="inline-flex items-center gap-2 text-xs text-muted-foreground">
-          <ArrowLeft className="size-4" /> {category?.name}
-        </Link>
-        <div className="mt-6">
-          <Link to="/collections/$collection" params={{ collection: product.collection_id }} className="text-xs uppercase tracking-widest text-accent-cat">{collection?.name} · {collection?.season}</Link>
-          <h1 className="mt-5 text-5xl font-extrabold uppercase leading-tight lg:text-7xl">{product.name}</h1>
-          <p className="mt-5 text-xl">{formatRand(product.price)}</p>
-          <div className="mt-3"><PayflexNote total={product.price} /></div>
-          <p className="mt-8 max-w-sm text-sm leading-relaxed text-muted-foreground">The EXODUS tee from Black Monarchy’s 24/25 collection.</p>
-          <div className="mt-10 border-t border-border pt-6">
-            <fieldset className="mb-8">
-              <legend className="mb-3 text-xs uppercase tracking-widest text-muted-foreground">Size</legend>
-              <div className="flex gap-2">
-                {product.sizes.map((option) => <Button key={option} type="button" variant={size === option ? "default" : "outline"} aria-pressed={size === option} aria-label={`Size ${option}`} className="press h-11 w-14 rounded-full shadow-none" onClick={() => { setSize(option); setAdded(false); }}>{option}</Button>)}
-              </div>
-            </fieldset>
-            <PaymentMethods className="mb-6" />
-            <Button disabled={!size} className="press h-12 w-full rounded-full shadow-none" onClick={() => {
-              if (!size) return;
-              addToCart({ id: product.id, name: product.name, price: product.price, size });
-              setAdded(true);
-            }}>
-              {added ? <Check /> : <ShoppingBag />} {added ? "Added to Bag" : size ? "Add to Bag" : "Select a Size"}
-            </Button>
-            {added && <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none"><Link to="/cart">View Bag</Link></Button>}
-            <p role="status" className="mt-4 min-h-5 text-xs text-muted-foreground">{added ? "Your bag has been updated. Checkout is not available yet." : "Checkout is not available yet."}</p>
-            <PaymentLogos className="mt-4" />
-          </div>
+      <div className="px-5 pt-6 md:px-10 md:pt-12 lg:px-16">
+        <div className="flex flex-wrap items-center justify-between gap-2 text-xs">
+          <Link to="/shop/$category" params={{ category: product.category_id }} className="inline-flex items-center gap-2 text-muted-foreground">
+            <ArrowLeft className="size-4" /> {category?.name}
+          </Link>
+          <Link to="/collections/$collection" params={{ collection: product.collection_id }} className="uppercase tracking-widest text-accent-cat">{collection?.name} · {collection?.season}</Link>
         </div>
+        <h1 className="mt-5 text-3xl font-extrabold uppercase leading-tight lg:text-5xl">{product.name}</h1>
+        <p className="mt-2 text-2xl font-semibold">{formatRand(product.price)}</p>
+        <div className="mt-5 flex flex-wrap items-center gap-3">
+          <PaymentLogos />
+          <span className="text-sm font-medium text-payflex dark:text-muted-foreground">Buy now. Pay later.</span>
+        </div>
+        <div className="mt-3"><PayflexNote total={product.price} /></div>
+        <fieldset className="mt-8">
+          <legend className="mb-3 text-xs font-semibold uppercase tracking-[0.2em]">Size</legend>
+          <div className="flex flex-wrap gap-2.5">
+            {product.sizes.map((option) => <Button key={option} type="button" variant={size === option ? "default" : "outline"} aria-pressed={size === option} aria-label={`Size ${option}`} className="press size-12 rounded-full shadow-none" onClick={() => { setSize(option); setAdded(false); }}>{option}</Button>)}
+          </div>
+        </fieldset>
+        <PaymentMethods className="mt-7" />
+        <Button disabled={!size} className="press mt-6 h-14 w-full rounded-full text-base font-bold uppercase tracking-wide shadow-none" onClick={() => {
+          if (!size) return;
+          addToCart({ id: product.id, name: product.name, price: product.price, size });
+          setAdded(true);
+        }}>
+          {added ? <Check /> : null} {added ? "Added to Cart" : size ? "Add to Cart" : "Select a Size"}
+        </Button>
+        {added && <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none"><Link to="/cart">View Cart</Link></Button>}
+        <p role="status" className="mt-4 min-h-5 text-xs text-muted-foreground">{added ? "Your cart has been updated. Checkout is not available yet." : "Checkout is not available yet."}</p>
+        <p className="mt-8 max-w-sm border-t border-border pt-6 text-sm leading-relaxed text-muted-foreground">The EXODUS tee from Black Monarchy’s 24/25 collection.</p>
       </div>
     </div>
   );
