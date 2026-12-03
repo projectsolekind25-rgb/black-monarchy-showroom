@@ -38,9 +38,9 @@ function CollectionPage() {
   const photo = COLLECTION_IMAGES[col.slug];
 
   return (
-    <div>
-      {/* Editorial Hero Banner */}
-      <section className="relative h-[62svh] min-h-[380px] w-full overflow-hidden bg-slot">
+    <div className="relative">
+      {/* Pinned Still Hero Banner (Curtain Effect) */}
+      <section className="sticky top-0 z-0 h-[48svh] min-h-[340px] w-full overflow-hidden bg-slot">
         {photo && (
           <img
             src={photo}
@@ -50,23 +50,24 @@ function CollectionPage() {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-background/90 via-background/20 to-transparent" />
-        <div className="absolute inset-x-0 bottom-10 mx-auto max-w-[1440px] px-5 md:px-8 md:bottom-12">
-          <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+        <div className="absolute inset-0 bg-linear-to-t from-background/85 via-background/25 to-transparent" />
+        
+        {/* Sleek, Proportionate Collection Heading */}
+        <div className="absolute inset-x-0 bottom-12 mx-auto max-w-[1440px] px-5 md:px-8">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
             Collection · {col.label}
           </p>
-          <h1 className="rise mt-1 text-[13vw] font-extrabold uppercase leading-none md:text-8xl">
+          <h1 className="rise mt-1 text-2xl font-bold uppercase tracking-tight sm:text-3xl md:text-4xl">
             {col.name}
           </h1>
         </div>
       </section>
 
-      {/* Sigma-style Overlapping Curved Content Sheet */}
-      <div className="relative z-10 -mt-7 rounded-t-[28px] border-t border-border/30 bg-background/95 px-4 pt-5 pb-24 backdrop-blur-md md:-mt-9 md:rounded-t-[36px] md:px-8 md:pt-7">
+      {/* Sliding Product Sheet (Glides Over the Still Image) */}
+      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-4 pt-5 pb-24 shadow-2xl md:rounded-t-[36px] md:px-8 md:pt-7">
         <div className="mx-auto max-w-[1440px]">
-          {/* Unified Single-Row Toolbar */}
+          {/* Unified Filter & View Switcher Bar */}
           <div className="flex items-center justify-between gap-4 border-b border-border/40">
-            {/* Scrollable Category Filter Tabs */}
             <nav
               aria-label="Filter this collection"
               className="flex items-center gap-6 overflow-x-auto scrollbar-none py-0.5"
@@ -98,7 +99,6 @@ function CollectionPage() {
               ))}
             </nav>
 
-            {/* Minimalist Grid View Switcher */}
             <div className="flex shrink-0 items-center gap-0.5 pb-2">
               <button
                 type="button"
@@ -128,7 +128,7 @@ function CollectionPage() {
             </div>
           </div>
 
-          {/* Product Grid Directly Below Toolbar */}
+          {/* Product Grid */}
           <div
             className={`mt-6 grid gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-12 ${
               columns === 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
@@ -149,3 +149,4 @@ function CollectionPage() {
     </div>
   );
 }
+
