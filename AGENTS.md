@@ -43,3 +43,4 @@ use the editor.
 - Product photos: `image` is the primary photo; optional `images` adds gallery thumbnails (use `productImages`); thumbnails render only when extra real photos exist — never filler.
 - Navigation is the top header plus the slide-out menu only; there is no bottom tab bar (the user removed it as cramped), so pages need no bottom clearance for one.
 - Product page stays compact on phones: photo capped at half the screen, then name, price, Payflex and sizes with no back link or collection label above the name — Payflex and sizes must show without scrolling.
+- The brand emblem is the uploaded official artwork (`black-monarchy-logo.png` asset pointer), rendered by `BrandMark` in `SiteChrome.tsx` as black artwork with `dark:invert` so it follows the theme; `public/favicon.png` is derived from it — never redraw the mark.

@@ -3,6 +3,7 @@ import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
+import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
 import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
@@ -11,6 +12,21 @@ const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:tex
 
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
+
+/** Official emblem: black artwork, flipped to white in dark mode. */
+function BrandMark({ className = "", priority = false }: { className?: string; priority?: boolean }) {
+  return (
+    <img
+      src={logoAsset.url}
+      alt=""
+      width={160}
+      height={160}
+      loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      className={`shrink-0 dark:invert ${className}`}
+    />
+  );
+}
 
 function CartLink() {
   const count = cartCount(useCart());
@@ -60,8 +76,9 @@ export function SiteHeader() {
           <Link to="/shop" className={`${linkCls} hidden md:inline`}>Shop</Link>
           <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
         </div>
-        <Link to="/" aria-label="Black Monarchy — home" className="press font-display text-[15px] font-extrabold uppercase tracking-[-0.02em]">
-          Black Monarchy
+        <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center gap-2 font-display text-[15px] font-extrabold uppercase tracking-[-0.02em]">
+          <BrandMark className="size-7" priority />
+          <span className="whitespace-nowrap">Black Monarchy</span>
         </Link>
         <div className="flex items-center gap-5 justify-self-end">
           <ThemeToggle />
@@ -84,7 +101,10 @@ export function SiteFooter() {
     <footer className="border-t border-border">
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
         <div className="flex items-center gap-5">
-          <span className="font-display text-sm font-extrabold uppercase">BM ©</span>
+          <span className="flex items-center gap-2.5 font-display text-sm font-extrabold uppercase">
+            <BrandMark className="size-9" />
+            <span className="whitespace-nowrap">Black Monarchy ©</span>
+          </span>
           <PaymentLogos className="hidden sm:flex" />
         </div>
         <ul className="flex gap-6">
