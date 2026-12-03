@@ -1,4 +1,3 @@
-
 import { Link } from "@tanstack/react-router";
 import { ImageSlot } from "./ImageSlot";
 import { formatRand, type Product } from "@/lib/products";
@@ -16,15 +15,17 @@ export function ProductCard({ product }: { product: Product }) {
         alt={product.name}
       />
 
-      <div className="mt-3 flex flex-col items-center gap-1 text-center">
-        <h2 className="text-sm font-medium uppercase tracking-wide">
+      {/* Systemic-style left-aligned placement */}
+      <div className="mt-2.5 flex flex-col items-start text-left">
+        <h2 className="text-[13px] font-normal leading-snug tracking-tight text-foreground sm:text-sm">
           {product.name}
         </h2>
 
-        <p className="text-sm font-medium text-muted-foreground">
+        <p className="mt-0.5 text-[13px] font-normal text-muted-foreground sm:text-sm">
           {formatRand(product.price)}
         </p>
       </div>
     </Link>
   );
 }
+
