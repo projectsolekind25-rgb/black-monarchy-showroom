@@ -10,3 +10,7 @@ export const CATEGORY_IMAGES: Record<CategorySlug, string> = {
   womens: womens.url,
   accessories: accessories.url,
 };
+/** Banner photo per collection slug; collections without one keep an empty slot. */
+export const COLLECTION_IMAGES: Partial<Record<string, string>> = {
+  "exodus-24-25": exodusHero.url,
+};

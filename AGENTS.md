@@ -44,3 +44,4 @@ use the editor.
 - Navigation is the top header plus the slide-out menu only; there is no bottom tab bar (the user removed it as cramped), so pages need no bottom clearance for one.
 - Product page stays compact on phones: photo capped at half the screen, then name, price, Payflex and sizes with no back link or collection label above the name — Payflex and sizes must show without scrolling.
 - The brand emblem is the uploaded official artwork (`black-monarchy-logo.png` asset pointer), rendered by `BrandMark` in `SiteChrome.tsx` as black artwork with `dark:invert` so it follows the theme; `public/favicon.png` is derived from it — never redraw the mark.
+- Collection pages are the showroom: banner photo from `COLLECTION_IMAGES`, then category filter tabs kept in the URL (`?cat=`) and all products in a grid — never category tiles; the home "Shop Current Collection" button links there.

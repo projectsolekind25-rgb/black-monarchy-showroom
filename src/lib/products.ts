@@ -33,5 +33,7 @@ export const getProduct = (slug: string) => PRODUCTS.find((product) => product.s
 /** Gallery order: the primary photo first, then any extra photos, without repeats. */
 export const productImages = (product: Product) => [...new Set([product.image, ...(product.images ?? [])])];
 export const productsForCategory = (category: CategorySlug) => PRODUCTS.filter((product) => product.category_id === category);
-export const productsForCollection = (collection: string) => PRODUCTS.filter((product) => product.collection_id === collection);
+/** A whole collection, or only one category of it when the shopper picks a filter tab. */
+export const productsForCollection = (collection: string, category?: CategorySlug) =>
+  PRODUCTS.filter((product) => product.collection_id === collection && (!category || product.category_id === category));
 export const formatRand = (amount: number) => `R ${amount.toLocaleString("en-ZA", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;

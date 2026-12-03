@@ -21,7 +21,7 @@ function Index() {
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
           <h1 className="rise mt-4 text-[18vw] font-extrabold uppercase md:text-[11vw] lg:text-[9.5rem]">Exodus</h1>
-          <Link to="/shop" className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
+          <Link to="/collections/$collection" params={{ collection: CURRENT_COLLECTION.slug }} className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
             Shop Current Collection
           </Link>
         </div>

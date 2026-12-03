@@ -26,6 +26,11 @@ describe("Exodus catalogue", () => {
     expect(productsForCollection("exodus-24-25").map((product) => product.id)).toContain("exodus-tee");
     expect(productsForCollection("fw-25-26")).toEqual([]);
   });
+  it("shows the whole collection, and only the picked category when filtered", () => {
+    expect(productsForCollection("exodus-24-25", "mens").map((product) => product.id)).toEqual(["exodus-tee"]);
+    expect(productsForCollection("exodus-24-25", "womens")).toEqual([]);
+    expect(productsForCollection("exodus-24-25", "accessories")).toEqual([]);
+  });
   it("splits the R750 Exodus price into four Payflex payments of R187.50", () => {
     expect(payflexInstalment(750)).toBe(187.5);
   });
