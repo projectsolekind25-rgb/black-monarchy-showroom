@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { CATEGORIES, getCollection, type CategorySlug } from "@/lib/catalog";
+import { CATEGORIES, getCollection, getCategory, type CategorySlug } from "@/lib/catalog";
 import { COLLECTION_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 import { ProductCard } from "@/components/site/ProductCard";
@@ -25,8 +25,6 @@ export const Route = createFileRoute("/collections/$collection")({
   errorComponent: () => <div className="px-5 pt-32 pb-24 text-center">This page didn't load.</div>,
 });
 
-const tabCls =
-  "press shrink-0 border-b-2 -mb-[1px] pb-3 text-[11px] uppercase tracking-[0.25em] whitespace-nowrap transition-colors aria-[current=true]:border-foreground aria-[current=true]:text-foreground border-transparent text-muted-foreground hover:text-foreground";
 const viewCls =
   "press grid size-8 place-items-center text-muted-foreground transition-colors hover:text-foreground aria-pressed:text-foreground";
 
@@ -34,12 +32,15 @@ function CollectionPage() {
   const col = Route.useLoaderData();
   const { cat } = Route.useSearch();
   const [columns, setColumns] = useState<1 | 2>(2);
+  const [filterOpen, setFilterOpen] = useState(false);
+
   const products = productsForCollection(col.slug, cat);
   const photo = COLLECTION_IMAGES[col.slug];
+  const activeCategory = cat ? getCategory(cat) : undefined;
 
   return (
     <div className="relative">
-      {/* Pinned Still Hero Banner (Curtain Effect) */}
+      {/* Pinned Still Hero Banner (Curtain Scroll Effect) */}
       <section className="sticky top-0 z-0 h-[48svh] min-h-[340px] w-full overflow-hidden bg-slot">
         {photo && (
           <img
@@ -51,11 +52,11 @@ function CollectionPage() {
           />
         )}
         <div className="absolute inset-0 bg-linear-to-t from-background/85 via-background/25 to-transparent" />
-        
-        {/* Sleek, Proportionate Collection Heading */}
-        <div className="absolute inset-x-0 bottom-12 mx-auto max-w-[1440px] px-5 md:px-8">
+
+        {/* Lowered Collection Heading */}
+        <div className="absolute inset-x-0 bottom-5 mx-auto max-w-[1440px] px-5 md:px-8">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-            Collection · {col.label}
+            {col.label}
           </p>
           <h1 className="rise mt-1 text-2xl font-bold uppercase tracking-tight sm:text-3xl md:text-4xl">
             {col.name}
@@ -63,43 +64,37 @@ function CollectionPage() {
         </div>
       </section>
 
-      {/* Sliding Product Sheet (Glides Over the Still Image) */}
-      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-4 pt-5 pb-24 shadow-2xl md:rounded-t-[36px] md:px-8 md:pt-7">
+      {/* Sliding Product Sheet */}
+      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-4 pt-4 pb-24 shadow-2xl md:rounded-t-[36px] md:px-8 md:pt-6">
         <div className="mx-auto max-w-[1440px]">
-          {/* Unified Filter & View Switcher Bar */}
-          <div className="flex items-center justify-between gap-4 border-b border-border/40">
-            <nav
-              aria-label="Filter this collection"
-              className="flex items-center gap-6 overflow-x-auto scrollbar-none py-0.5"
+          {/* Minimalist Filter & Grid Bar (stlnhrts.com style) */}
+          <div className="flex items-center justify-between border-b border-border/40 pb-3">
+            {/* Filter Toggle Button */}
+            <button
+              type="button"
+              onClick={() => setFilterOpen(true)}
+              className="press inline-flex items-center gap-2 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-foreground transition-opacity hover:opacity-75"
             >
-              <Link
-                to="/collections/$collection"
-                params={{ collection: col.slug }}
-                search={{}}
-                replace
-                resetScroll={false}
-                aria-current={!cat}
-                className={tabCls}
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                strokeWidth="2"
+                strokeLinecap="round"
+                className="size-4"
               >
-                All
-              </Link>
-              {CATEGORIES.map((c) => (
-                <Link
-                  key={c.slug}
-                  to="/collections/$collection"
-                  params={{ collection: col.slug }}
-                  search={{ cat: c.slug }}
-                  replace
-                  resetScroll={false}
-                  aria-current={cat === c.slug}
-                  className={tabCls}
-                >
-                  {c.name}
-                </Link>
-              ))}
-            </nav>
+                <path d="M4 6h16M4 12h11M4 18h7" />
+              </svg>
+              <span>Filter</span>
+              {activeCategory && (
+                <span className="ml-1 text-[10px] lowercase text-muted-foreground">
+                  ({activeCategory.name})
+                </span>
+              )}
+            </button>
 
-            <div className="flex shrink-0 items-center gap-0.5 pb-2">
+            {/* View Switcher Icons */}
+            <div className="flex shrink-0 items-center gap-1">
               <button
                 type="button"
                 aria-label="One per row"
@@ -108,7 +103,7 @@ function CollectionPage() {
                 className={viewCls}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4">
-                  <rect x="5" y="5" width="14" height="14" rx="1.5" />
+                  <rect x="5" y="4" width="14" height="16" rx="1" />
                 </svg>
               </button>
               <button
@@ -119,10 +114,10 @@ function CollectionPage() {
                 className={viewCls}
               >
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.6" className="size-4">
-                  <rect x="4" y="4" width="6.5" height="6.5" rx="1" />
-                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="1" />
-                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="1" />
-                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1" />
+                  <rect x="4" y="4" width="6.5" height="6.5" rx="0.75" />
+                  <rect x="13.5" y="4" width="6.5" height="6.5" rx="0.75" />
+                  <rect x="4" y="13.5" width="6.5" height="6.5" rx="0.75" />
+                  <rect x="13.5" y="13.5" width="6.5" height="6.5" rx="0.75" />
                 </svg>
               </button>
             </div>
@@ -146,6 +141,77 @@ function CollectionPage() {
           )}
         </div>
       </div>
+
+      {/* Slide-out Filter Sheet */}
+      {filterOpen && (
+        <div className="fixed inset-0 z-50 flex items-end justify-center bg-black/60 backdrop-blur-xs sm:items-center">
+          <div
+            className="w-full max-w-md rounded-t-[28px] border border-border/40 bg-background p-6 shadow-2xl sm:rounded-[24px]"
+            role="dialog"
+            aria-modal="true"
+            aria-label="Filter products"
+          >
+            <div className="flex items-center justify-between border-b border-border/40 pb-4">
+              <h2 className="text-sm font-bold uppercase tracking-[0.2em]">Filter Collection</h2>
+              <button
+                type="button"
+                onClick={() => setFilterOpen(false)}
+                className="press p-1 text-muted-foreground hover:text-foreground"
+                aria-label="Close filters"
+              >
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5">
+                  <path d="M18 6 6 18M6 6l12 12" />
+                </svg>
+              </button>
+            </div>
+
+            <div className="mt-5 space-y-2">
+              <Link
+                to="/collections/$collection"
+                params={{ collection: col.slug }}
+                search={{}}
+                replace
+                resetScroll={false}
+                onClick={() => setFilterOpen(false)}
+                className={`flex w-full items-center justify-between p-3.5 text-xs font-medium uppercase tracking-[0.18em] transition-colors ${
+                  !cat ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                }`}
+              >
+                <span>All Pieces</span>
+                {!cat && <span>✓</span>}
+              </Link>
+
+              {CATEGORIES.map((c) => (
+                <Link
+                  key={c.slug}
+                  to="/collections/$collection"
+                  params={{ collection: col.slug }}
+                  search={{ cat: c.slug }}
+                  replace
+                  resetScroll={false}
+                  onClick={() => setFilterOpen(false)}
+                  className={`flex w-full items-center justify-between p-3.5 text-xs font-medium uppercase tracking-[0.18em] transition-colors ${
+                    cat === c.slug ? "bg-muted text-foreground" : "text-muted-foreground hover:bg-muted/50 hover:text-foreground"
+                  }`}
+                >
+                  <span>{c.name}</span>
+                  {cat === c.slug && <span>✓</span>}
+                </Link>
+              ))}
+            </div>
+
+            <div className="mt-6 pt-2">
+              <button
+                type="button"
+                onClick={() => setFilterOpen(false)}
+                className="press w-full bg-foreground py-3.5 text-center text-xs font-bold uppercase tracking-[0.2em] text-background"
+              >
+                View Products
+              </button>
+            </div>
+          </div>
+        </div>
+      )}
     </div>
   );
 }
