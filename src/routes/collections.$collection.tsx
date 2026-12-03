@@ -40,8 +40,8 @@ function CollectionPage() {
 
   return (
     <div className="relative">
-      {/* Pinned Still Hero Banner (Curtain Scroll Effect) */}
-      <section className="sticky top-0 z-0 h-[48svh] min-h-[340px] w-full overflow-hidden bg-slot">
+      {/* Pinned Still Hero Banner (Taller height so the photo breathes) */}
+      <section className="sticky top-0 z-0 h-[68svh] min-h-[460px] w-full overflow-hidden bg-slot md:h-[75svh]">
         {photo && (
           <img
             src={photo}
@@ -54,7 +54,7 @@ function CollectionPage() {
         <div className="absolute inset-0 bg-linear-to-t from-background/85 via-background/25 to-transparent" />
 
         {/* Lowered Collection Heading */}
-        <div className="absolute inset-x-0 bottom-5 mx-auto max-w-[1440px] px-5 md:px-8">
+        <div className="absolute inset-x-0 bottom-6 mx-auto max-w-[1440px] px-4 md:bottom-8 md:px-8">
           <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
             {col.label}
           </p>
@@ -64,11 +64,11 @@ function CollectionPage() {
         </div>
       </section>
 
-      {/* Sliding Product Sheet */}
-      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-4 pt-4 pb-24 shadow-2xl md:rounded-t-[36px] md:px-8 md:pt-6">
+      {/* Sliding Product Sheet (Lower starting position, expanded width) */}
+      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-2 pt-4 pb-24 shadow-2xl sm:px-4 md:rounded-t-[36px] md:px-8 md:pt-6">
         <div className="mx-auto max-w-[1440px]">
-          {/* Minimalist Filter & Grid Bar (stlnhrts.com style) */}
-          <div className="flex items-center justify-between border-b border-border/40 pb-3">
+          {/* Minimalist Filter & Grid Bar */}
+          <div className="flex items-center justify-between border-b border-border/40 px-2 pb-3 sm:px-0">
             {/* Filter Toggle Button */}
             <button
               type="button"
@@ -123,9 +123,9 @@ function CollectionPage() {
             </div>
           </div>
 
-          {/* Product Grid */}
+          {/* Expanded Product Grid (Tight gap, edge-to-edge feel) */}
           <div
-            className={`mt-6 grid gap-x-3 gap-y-10 sm:gap-x-5 sm:gap-y-12 ${
+            className={`mt-4 grid gap-x-2 gap-y-8 sm:gap-x-4 sm:gap-y-10 ${
               columns === 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
             }`}
           >
