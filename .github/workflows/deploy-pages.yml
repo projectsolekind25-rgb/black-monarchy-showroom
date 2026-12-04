@@ -17,6 +17,7 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
@@ -35,7 +36,7 @@ jobs:
       - name: Build static showcase
         env:
           VITE_SITE_BASE_PATH: ${{ steps.pages.outputs.base_path }}/
-        run: bun run build --mode github-pages
+        run: node node_modules/vite/bin/vite.js build --mode github-pages
       - name: Prepare homepage and deep-link fallback
         run: node scripts/prepare-github-pages.mjs
       - uses: actions/upload-pages-artifact@v3
