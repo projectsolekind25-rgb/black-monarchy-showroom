@@ -19,17 +19,20 @@ describe("Exodus catalogue", () => {
   });
   it("keeps men's products out of other categories", () => {
     expect(productsForCategory("mens").map((product) => product.id)).toContain("exodus-tee");
-    expect(productsForCategory("womens")).toEqual([]);
-    expect(productsForCategory("accessories")).toEqual([]);
+    expect(productsForCategory("womens").map((product) => product.id)).not.toContain("exodus-tee");
+    expect(productsForCategory("accessories").map((product) => product.id)).not.toContain("exodus-tee");
   });
   it("keeps Exodus out of the other collection", () => {
     expect(productsForCollection("exodus-24-25").map((product) => product.id)).toContain("exodus-tee");
     expect(productsForCollection("fw-25-26")).toEqual([]);
   });
   it("shows the whole collection, and only the picked category when filtered", () => {
-    expect(productsForCollection("exodus-24-25", "mens").map((product) => product.id)).toEqual(["exodus-tee"]);
-    expect(productsForCollection("exodus-24-25", "womens")).toEqual([]);
-    expect(productsForCollection("exodus-24-25", "accessories")).toEqual([]);
+    expect(productsForCollection("exodus-24-25").map((product) => product.id)).toEqual([
+      "exodus-tee", "monarchy-heavy-tee", "arch-graphic-tee", "monarchy-trucker-cap",
+    ]);
+    expect(productsForCollection("exodus-24-25", "mens").map((product) => product.id)).toEqual(["exodus-tee", "monarchy-heavy-tee"]);
+    expect(productsForCollection("exodus-24-25", "womens").map((product) => product.id)).toEqual(["arch-graphic-tee"]);
+    expect(productsForCollection("exodus-24-25", "accessories").map((product) => product.id)).toEqual(["monarchy-trucker-cap"]);
   });
   it("splits the R750 Exodus price into four Payflex payments of R187.50", () => {
     expect(payflexInstalment(750)).toBe(187.5);

@@ -30,6 +30,7 @@ use the editor.
 <!-- LOVABLE:END -->
 
 ## Project rules
+- GitHub Pages uses a dedicated `github-pages` build mode and a generated SPA shell with repository-aware asset/router prefixes; upload only static files so the ordinary SSR build stays available for later hosting.
 - Backend is the user's own Supabase project (not Lovable Cloud); products link to category and collection by foreign key so collections never cross categories.
 - Image areas use `ImageSlot` (empty sized slots) until real photography is added.
 - Category accents come from `[data-cat]` in styles.css via the `accent-cat` token.

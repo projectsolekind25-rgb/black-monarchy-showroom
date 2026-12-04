@@ -132,6 +132,29 @@ Continue developing this project in the [Lovable editor](https://lovable.dev/pro
 
 ## Development
 
+## GitHub Pages showcase
+
+In GitHub, open **Settings → Pages → Build and deployment → Source** and select
+**GitHub Actions** (not “Deploy from a branch”). The **Deploy storefront to GitHub
+Pages** workflow runs on pushes to `main`, or manually from **Actions → Run workflow**.
+After it finishes, the live URL appears in **Settings → Pages** and the
+`github-pages` deployment. Add that URL to the repository's **About → Website**.
+
+The workflow obtains the correct repository prefix automatically, builds a static
+application shell, downloads the existing uploaded photography/logos into the
+deployment artifact, and uploads only `dist/pages`. The download requires the
+existing asset URLs to remain accessible when the workflow runs; already deployed
+media is served by GitHub independently. `404.html` loads the same shell
+for direct product/collection URLs and refreshes; GitHub still returns HTTP 404
+for these fallback requests, although the page renders normally. This is a
+storefront showcase, not live checkout or account functionality. Shared links
+do not have server-rendered per-product previews in this mode.
+
+The ordinary build remains unchanged for later server hosting; Netlify will need
+its own deployment target/configuration when it is connected.
+
+## Local development
+
 Prefer working locally? You need Node.js and npm — [install with nvm](https://github.com/nvm-sh/nvm#installing-and-updating).
 
 ```sh

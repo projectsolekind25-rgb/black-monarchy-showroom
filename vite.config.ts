@@ -8,11 +8,43 @@
 // hosting already compresses at the edge.
 // You can pass additional config via defineConfig({ vite: { ... }, etc... }) if needed.
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
+import { defineConfig as defineViteConfig } from "vite";
+import { readFile } from "node:fs/promises";
 
-export default defineConfig({
-  tanstackStart: {
-    // Redirect TanStack Start's bundled server entry to src/server.ts (our SSR error wrapper).
-    // nitro/vite builds from this
-    server: { entry: "server" },
-  },
+export default defineViteConfig((env) => {
+  const { mode } = env;
+  const githubPages = mode === "github-pages";
+  const prefix = (process.env["VITE_SITE_BASE_PATH"] ?? "").replace(/^\/+|\/+$/g, "");
+  const base = prefix ? `/${prefix}/` : "/";
+
+  return defineConfig({
+    vite: {
+      base,
+      ...(githubPages ? {
+        environments: { client: { build: { outDir: "dist/client" } } },
+        plugins: [{
+          name: "github-pages-asset-prefix",
+          enforce: "pre" as const,
+          async load(id: string) {
+            if (!id.endsWith(".asset.json")) return;
+            const asset = JSON.parse(await readFile(id, "utf8"));
+            if (typeof asset.url === "string" && asset.url.startsWith("/__l5e/")) {
+              asset.url = `${base}${asset.url.slice(1)}`;
+            }
+            return JSON.stringify(asset);
+          },
+        }],
+      } : {}),
+    },
+    // The temporary server generates the shell in CI; only static files are uploaded.
+    ...(githubPages ? { nitro: { preset: "node-server" } } : {}),
+    tanstackStart: {
+      server: { entry: "server" },
+      ...(githubPages ? {
+        router: { basepath: base },
+        spa: { enabled: true, prerender: { outputPath: "/_shell" } },
+        prerender: { autoStaticPathsDiscovery: false },
+      } : {}),
+    },
+  })(env);
 });
