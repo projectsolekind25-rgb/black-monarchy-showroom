@@ -31,12 +31,13 @@ function Index() {
         {CATEGORIES.map((c) => (
           <div key={c.slug} data-cat={c.slug} className="relative">
             <ImageSlot ratio="3/4" src={CATEGORY_IMAGES[c.slug]} alt={c.name} />
-            <div className="absolute inset-x-0 bottom-0 flex items-end justify-between gap-4 p-5 md:p-6">
+            <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-background/90 via-background/25 to-transparent" />
+            <div className="absolute inset-x-0 bottom-0 flex flex-col items-start justify-end gap-3.5 p-5 sm:flex-row sm:items-end sm:justify-between md:flex-col md:items-start md:p-6 xl:flex-row xl:items-end xl:justify-between">
               <div className="min-w-0">
                 <span className="text-xs tracking-[0.3em] text-accent-cat">{c.kicker}</span>
-                <h2 className="mt-2 text-3xl font-bold uppercase lg:text-4xl">{c.name}</h2>
+                <h2 className="mt-1 text-2xl font-bold uppercase sm:text-3xl md:text-2xl xl:text-3xl">{c.name}</h2>
               </div>
-              <Link to="/shop/$category" params={{ category: c.slug }} className="press shrink-0 inline-flex h-11 items-center rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground">
+              <Link to="/shop/$category" params={{ category: c.slug }} className="press shrink-0 inline-flex h-10 items-center rounded-full bg-primary px-5 text-sm font-medium text-primary-foreground md:h-11 md:px-6">
                 Shop Now
               </Link>
             </div>
@@ -60,3 +61,4 @@ function Index() {
     </>
   );
 }
+
