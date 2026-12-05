@@ -10,6 +10,7 @@
 import { defineConfig } from "@lovable.dev/vite-tanstack-config";
 import { defineConfig as defineViteConfig } from "vite";
 import { readFile } from "node:fs/promises";
+import { githubPagesExitWatchdog } from "./scripts/github-pages-exit";
 
 export default defineViteConfig((env) => {
   const { mode } = env;
@@ -33,7 +34,7 @@ export default defineViteConfig((env) => {
             }
             return JSON.stringify(asset);
           },
-        }],
+        }, githubPagesExitWatchdog()],
       } : {}),
     },
     // The temporary server generates the shell in CI; only static files are uploaded.

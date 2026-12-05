@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 
 const workflow = readFileSync(`${process.cwd()}/.github/workflows/deploy-pages.yml`, "utf8");
+const config = readFileSync(`${process.cwd()}/vite.config.ts`, "utf8");
 
 describe("GitHub Pages build safeguards", () => {
   it("runs the static Vite build explicitly with Node", () => {
@@ -11,5 +12,11 @@ describe("GitHub Pages build safeguards", () => {
 
   it("limits the build job to ten minutes", () => {
     expect(workflow).toMatch(/build:\s*\n\s+runs-on: ubuntu-latest\s*\n\s+timeout-minutes: 10\s*\n\s+steps:/);
+  });
+
+  it("adds the completion watchdog only to the static showcase configuration", () => {
+    expect(config).toMatch(/githubPages \? \{[\s\S]*?plugins: \[[\s\S]*?githubPagesExitWatchdog\(\)/);
+    // Pretending CI is a Lovable sandbox overrides the Node target and shell output paths.
+    expect(workflow).not.toContain("LOVABLE_SANDBOX:");
   });
 });

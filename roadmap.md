@@ -1,4 +1,5 @@
 # Roadmap
+- [x] Add a GitHub Pages-only completion watchdog with shell validation and regression tests; live GitHub run remains unverified
 - [x] Configure GitHub Pages workflow, repository-aware navigation, and static media packaging; live deployment awaits selecting GitHub Actions in repository Pages settings
 - [x] Add PayFast and Payflex branding to product, cart and footer (coming soon, not live payments)
 - [ ] Live PayFast/Payflex checkout (waits on merchant credentials and the user's Supabase for orders)
