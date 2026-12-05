@@ -18,7 +18,7 @@ function BrandMark({ className = "", priority = false }: { className?: string; p
   return (
     <img
       src={logoAsset.url}
-      alt=""
+      alt="Black Monarchy"
       width={160}
       height={160}
       loading={priority ? "eager" : "lazy"}
@@ -44,7 +44,7 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   return (
-    <header className="glass fixed inset-x-0 top-0 z-40 border-b border-border">
+    <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8">
         <div className="flex items-center gap-7 justify-self-start">
           <Sheet open={open} onOpenChange={setOpen}>
@@ -76,9 +76,8 @@ export function SiteHeader() {
           <Link to="/shop" className={`${linkCls} hidden md:inline`}>Shop</Link>
           <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
         </div>
-        <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center gap-2 font-display text-[15px] font-extrabold uppercase tracking-[-0.02em]">
-          <BrandMark className="size-7" priority />
-          <span className="whitespace-nowrap">Black Monarchy</span>
+        <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center justify-center">
+          <BrandMark className="size-8" priority />
         </Link>
         <div className="flex items-center gap-5 justify-self-end">
           <ThemeToggle />
@@ -120,3 +119,4 @@ export function SiteFooter() {
     </footer>
   );
 }
+
