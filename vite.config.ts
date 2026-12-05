@@ -37,8 +37,11 @@ export default defineViteConfig((env) => {
         }, githubPagesExitWatchdog()],
       } : {}),
     },
-    // The temporary server generates the shell in CI; only static files are uploaded.
-    ...(githubPages ? { nitro: { preset: "node-server" } } : {}),
+    // Keep the default Worker target (its fetch handler serves the prerender pass) but pin the
+    // output folders so CI writes the shell where the watchdog and packaging script read it.
+    ...(githubPages ? {
+      nitro: { output: { dir: "dist", publicDir: "dist/client", serverDir: "dist/server" } },
+    } : {}),
     tanstackStart: {
       server: { entry: "server" },
       ...(githubPages ? {

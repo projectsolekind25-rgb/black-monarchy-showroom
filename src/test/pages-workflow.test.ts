@@ -19,4 +19,10 @@ describe("GitHub Pages build safeguards", () => {
     // Pretending CI is a Lovable sandbox overrides the Node target and shell output paths.
     expect(workflow).not.toContain("LOVABLE_SANDBOX:");
   });
+
+  it("keeps the Worker target and writes the static shell to dist/client in CI", () => {
+    // The node-server target cannot answer the prerender pass, so no shell was generated.
+    expect(config).not.toContain('preset: "node-server"');
+    expect(config).toMatch(/githubPages \? \{\s*nitro: \{ output: \{[^}]*publicDir: "dist\/client"/);
+  });
 });

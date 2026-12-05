@@ -31,6 +31,7 @@ use the editor.
 
 ## Project rules
 - GitHub Pages uses a dedicated `github-pages` build mode and a generated SPA shell with repository-aware asset/router prefixes; upload only static files so the ordinary SSR build stays available for later hosting.
+- GitHub Pages builds keep Nitro's default Worker target with output pinned to `dist/` (shell in `dist/client`); the `node-server` target breaks the prerender pass so no shell is produced.
 - Run the GitHub Pages Vite build explicitly with Node and cap the build job at ten minutes so CI cannot wait indefinitely on a stalled process.
 - The GitHub Pages-only post-build watchdog validates `dist/client/_shell.html` before exiting with the current status after five seconds; never set `LOVABLE_SANDBOX` in Pages CI because it overrides the Node preset and output paths.
 - Backend is the user's own Supabase project (not Lovable Cloud); products link to category and collection by foreign key so collections never cross categories.
