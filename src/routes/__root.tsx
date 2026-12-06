@@ -14,7 +14,6 @@ import appCss from "../styles.css?url";
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import textFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import { SiteHeader, SiteFooter } from "../components/site/SiteChrome";
-import { AmbientBackground } from "../components/site/AmbientBackground";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_BASE } from "../lib/site-base";
 
@@ -80,9 +79,6 @@ function ErrorComponent({ error, reset }: ErrorComponentProps) {
 
 export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()({
   head: () => ({
-    // Replace these placeholders with the app's name and description when first building the app.
-    // Each content route, / included, must still set its own head(). Never add og:image or
-    // twitter:image here: every page without its own would inherit the root's preview image.
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
@@ -130,8 +126,6 @@ function RootComponent() {
 
   return (
     <QueryClientProvider client={queryClient}>
-      {/* Required: nested routes render here. Removing <Outlet /> breaks all child routes. */}
-      <AmbientBackground />
       <SiteHeader />
       <main className="min-h-screen">
         <Outlet />
