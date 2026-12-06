@@ -1,4 +1,3 @@
-
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
@@ -35,6 +34,7 @@
 @theme inline {
   --font-display: "Bricolage Grotesque Variable", ui-serif, Georgia, serif;
   --font-sans: "Instrument Sans Variable", ui-sans-serif, sans-serif;
+  --font-serif: "Cinzel", Georgia, serif;
   --color-slot: var(--slot);
   --color-accent-cat: var(--accent-cat);
   --color-payflex: var(--payflex);
