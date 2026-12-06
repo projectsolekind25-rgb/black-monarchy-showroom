@@ -31,8 +31,8 @@ function ProductPage() {
   const hasThumbs = images.length > 1;
 
   return (
-    <div data-cat={product.category_id} className="pt-14 pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16">
-      <section aria-label="Product photos" className="md:sticky md:top-14">
+    <div data-cat={product.category_id} className="pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16">
+      <section aria-label="Product photos" className="md:sticky md:top-0">
         <div className={`relative aspect-square max-h-[50svh] w-full overflow-hidden bg-slot md:aspect-auto md:max-h-none ${hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"}`}>
           <img src={current} alt={`${product.name} — photo ${active + 1} of ${images.length}`} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
           {product.modelNote && active === 0 && (
@@ -51,7 +51,7 @@ function ProductPage() {
           </ul>
         )}
       </section>
-      <div className="px-5 pt-4 md:px-10 md:pt-12 lg:px-16">
+      <div className="px-5 pt-4 md:px-10 md:pt-24 lg:px-16">
         <h1 className="text-xl font-extrabold uppercase leading-tight md:text-2xl lg:text-3xl">{product.name}</h1>
         <p className="mt-1 text-lg font-semibold">{formatRand(product.price)}</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">

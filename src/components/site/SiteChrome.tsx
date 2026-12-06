@@ -50,9 +50,9 @@ function FooterBrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-function CartLink({ isHero = false }: { isHero?: boolean }) {
+function CartLink({ isHero = false, isProduct = false }: { isHero?: boolean; isProduct?: boolean }) {
   const count = cartCount(useCart());
-  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isHero ? "text-white" : "text-foreground"}`;
+  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground"}`;
   return (
     <Link to="/cart" className={`${linkCls} relative`} aria-label={`Cart, ${count} items`}>
       <BagIcon className="size-5" />
@@ -76,9 +76,11 @@ export function SiteHeader() {
   const router = useRouter();
 
   const isHome = location.pathname === "/";
+  const isProduct = location.pathname.startsWith("/products/");
   // Forced white over photography on home or collection heroes
   const isHero = isHome || location.pathname.startsWith("/collections");
-  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isHero ? "text-white" : "text-foreground"}`;
+  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isProduct ? "text-header-photo" : isHero ? "text-white" : "text-foreground"}`;
+  const rightCls = isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground";
 
   const handleBack = () => {
     if (window.history.length > 1) {
@@ -123,14 +125,14 @@ export function SiteHeader() {
         </div>
 
         <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center justify-center">
-          <BrandMark className="size-8" priority forceWhite={isHero} />
+          <BrandMark className="size-8" priority forceWhite={isHero || isProduct} />
         </Link>
 
         <div className="flex items-center gap-5 justify-self-end">
-          <ThemeToggle className={isHero ? "text-white" : "text-foreground"} />
-          <Link to="/wishlist" className={`${linkCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
-          <Link to="/profile" className={`${linkCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
-          <CartLink isHero={isHero} />
+          <ThemeToggle className={rightCls} />
+          <Link to="/wishlist" className={`press ${rightCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
+          <Link to="/profile" className={`press ${rightCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
+          <CartLink isHero={isHero} isProduct={isProduct} />
         </div>
       </div>
       {!isHome && (
