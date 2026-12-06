@@ -40,7 +40,7 @@ function CollectionPage() {
 
   return (
     <div className="relative">
-      {/* Pinned Still Hero Banner (Taller height so the photo breathes) */}
+      {/* Pinned Still Hero Banner */}
       <section className="sticky top-0 z-0 h-[68svh] min-h-[460px] w-full overflow-hidden bg-slot md:h-[75svh]">
         {photo && (
           <img
@@ -51,20 +51,21 @@ function CollectionPage() {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-        <div className="absolute inset-0 bg-linear-to-t from-background/85 via-background/25 to-transparent" />
+        {/* Crisp dark bottom vignette for legibility — no milky white haze */}
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
 
         {/* Lowered Collection Heading */}
         <div className="absolute inset-x-0 bottom-6 mx-auto max-w-[1440px] px-4 md:bottom-8 md:px-8">
-          <p className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
+          <p className="text-[10px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {col.label}
           </p>
-          <h1 className="rise mt-1 text-2xl font-bold uppercase tracking-tight sm:text-3xl md:text-4xl">
+          <h1 className="rise mt-1 text-2xl font-bold uppercase tracking-tight text-white drop-shadow-sm sm:text-3xl md:text-4xl">
             {col.name}
           </h1>
         </div>
       </section>
 
-      {/* Sliding Product Sheet (Lower starting position, expanded width) */}
+      {/* Sliding Product Sheet */}
       <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-2 pt-4 pb-24 shadow-2xl sm:px-4 md:rounded-t-[36px] md:px-8 md:pt-6">
         <div className="mx-auto max-w-[1440px]">
           {/* Minimalist Filter & Grid Bar */}
@@ -123,7 +124,7 @@ function CollectionPage() {
             </div>
           </div>
 
-          {/* Expanded Product Grid (Tight gap, edge-to-edge feel) */}
+          {/* Expanded Product Grid */}
           <div
             className={`mt-4 grid gap-x-2 gap-y-8 sm:gap-x-4 sm:gap-y-10 ${
               columns === 1 ? "grid-cols-1 md:grid-cols-2" : "grid-cols-2 md:grid-cols-3 lg:grid-cols-4"
@@ -215,4 +216,5 @@ function CollectionPage() {
     </div>
   );
 }
+
 
