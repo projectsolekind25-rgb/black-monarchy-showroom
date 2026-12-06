@@ -20,7 +20,9 @@ function Index() {
           <p className="rise text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-4 text-[18vw] font-extrabold uppercase md:text-[11vw] lg:text-[9.5rem]">Exodus</h1>
+          <h1 className="rise mt-4 font-serif text-[14vw] font-normal uppercase tracking-[0.14em] md:text-[8.5vw] lg:text-[7.5rem]">
+            Exodus
+          </h1>
           <Link to="/collections/$collection" params={{ collection: CURRENT_COLLECTION.slug }} className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-primary px-7 text-sm font-medium text-primary-foreground">
             Shop Current Collection
           </Link>
