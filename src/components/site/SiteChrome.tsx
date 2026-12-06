@@ -1,13 +1,12 @@
-import { Link, useLocation, useRouter } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
-import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
-import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon, ArrowLeftIcon } from "./Icons";
+import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
@@ -73,7 +72,6 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const location = useLocation();
-  const router = useRouter();
 
   const isHome = location.pathname === "/";
   const isProduct = location.pathname.startsWith("/products/");
@@ -81,14 +79,6 @@ export function SiteHeader() {
   const isHero = isHome || location.pathname.startsWith("/collections");
   const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isProduct ? "text-header-photo" : isHero ? "text-white" : "text-foreground"}`;
   const rightCls = isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground";
-
-  const handleBack = () => {
-    if (window.history.length > 1) {
-      window.history.back();
-    } else {
-      router.navigate({ to: "/" });
-    }
-  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
@@ -135,21 +125,6 @@ export function SiteHeader() {
           <CartLink isHero={isHero} isProduct={isProduct} />
         </div>
       </div>
-      {!isHome && (
-        <div className="pointer-events-none absolute inset-x-0 top-full mx-auto max-w-[1440px] px-5 md:px-8">
-          <Button
-            type="button"
-            variant="ghost"
-            size="icon"
-            onClick={handleBack}
-            aria-label="Go back"
-            title="Go back"
-            className={`pointer-events-auto -ml-2 ${linkCls} [&_svg]:size-5`}
-          >
-            <ArrowLeftIcon />
-          </Button>
-        </div>
-      )}
     </header>
   );
 }
@@ -183,6 +158,7 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
 
