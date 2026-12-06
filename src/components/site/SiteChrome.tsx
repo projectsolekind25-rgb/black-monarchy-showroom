@@ -1,5 +1,6 @@
 import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
+import { Button } from "@/components/ui/button";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
@@ -91,18 +92,6 @@ export function SiteHeader() {
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8">
         <div className="flex items-center gap-4 justify-self-start md:gap-7">
-          {/* Universal back arrow on all subpages */}
-          {!isHome && (
-            <button
-              type="button"
-              onClick={handleBack}
-              aria-label="Go back"
-              className={`${linkCls} flex items-center`}
-            >
-              <ArrowLeftIcon className="size-5" />
-            </button>
-          )}
-
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className={`${linkCls} flex items-center gap-2`} aria-label="Open menu">
               <MenuIcon className="size-5" />
@@ -144,6 +133,21 @@ export function SiteHeader() {
           <CartLink isHero={isHero} />
         </div>
       </div>
+      {!isHome && (
+        <div className="pointer-events-none absolute inset-x-0 top-full mx-auto max-w-[1440px] px-5 md:px-8">
+          <Button
+            type="button"
+            variant="ghost"
+            size="icon"
+            onClick={handleBack}
+            aria-label="Go back"
+            title="Go back"
+            className={`pointer-events-auto -ml-2 ${linkCls} [&_svg]:size-5`}
+          >
+            <ArrowLeftIcon />
+          </Button>
+        </div>
+      )}
     </header>
   );
 }
