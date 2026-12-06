@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 
 type Theme = "light" | "dark";
 
-export function ThemeToggle({ className = "" }: { className?: string }) {
+export function ThemeToggle({ className = "text-foreground" }: { className?: string }) {
   const [theme, setTheme] = useState<Theme | null>(null);
   useEffect(() => {
     setTheme(document.documentElement.classList.contains("dark") ? "dark" : "light");
@@ -19,7 +19,7 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
       type="button"
       onClick={toggle}
       aria-label={dark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`press text-white hover:opacity-80 ${className}`}
+      className={`press hover:opacity-80 ${className}`}
     >
       <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={2.4} strokeLinecap="round" strokeLinejoin="round" className="size-5">
         {dark ? (
@@ -31,3 +31,4 @@ export function ThemeToggle({ className = "" }: { className?: string }) {
     </button>
   );
 }
+
