@@ -1,6 +1,14 @@
 import { useSyncExternalStore } from "react";
 
-export type CartItem = { id: string; name: string; price: number; size?: string; qty: number };
+export type CartItem = {
+  id: string;
+  name: string;
+  price: number;
+  size?: string;
+  qty: number;
+  image?: string;
+  slug?: string;
+};
 
 const KEY = "bm-cart";
 let items: CartItem[] = [];
@@ -10,7 +18,11 @@ const listeners = new Set<() => void>();
 function load() {
   if (loaded || typeof window === "undefined") return;
   loaded = true;
-  try { items = JSON.parse(localStorage.getItem(KEY) ?? "[]") as CartItem[]; } catch { items = []; }
+  try {
+    items = JSON.parse(localStorage.getItem(KEY) ?? "[]") as CartItem[];
+  } catch {
+    items = [];
+  }
 }
 function save(next: CartItem[]) {
   items = next;
@@ -24,7 +36,11 @@ export const cartTotal = (list: CartItem[]) => list.reduce((n, i) => n + i.qty *
 export function addToCart(item: Omit<CartItem, "qty">) {
   load();
   const found = items.find((i) => i.id === item.id && i.size === item.size);
-  save(found ? items.map((i) => (i === found ? { ...i, qty: i.qty + 1 } : i)) : [...items, { ...item, qty: 1 }]);
+  save(
+    found
+      ? items.map((i) => (i === found ? { ...i, qty: i.qty + 1 } : i))
+      : [...items, { ...item, qty: 1 }],
+  );
 }
 export function removeFromCart(id: string, size?: string) {
   load();
@@ -34,8 +50,15 @@ export function removeFromCart(id: string, size?: string) {
 const EMPTY: CartItem[] = [];
 export function useCart() {
   return useSyncExternalStore(
-    (l) => { listeners.add(l); return () => listeners.delete(l); },
-    () => { load(); return items; },
+    (l) => {
+      listeners.add(l);
+      return () => listeners.delete(l);
+    },
+    () => {
+      load();
+      return items;
+    },
     () => EMPTY,
   );
 }
+
