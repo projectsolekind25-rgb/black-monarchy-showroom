@@ -1,3 +1,4 @@
+
 /*
  * Tailwind v4 entry: config lives here, with no tailwind.config.js or PostCSS plugin.
  * - Keep every @import in this top block, above @theme and the rest of the file. Install an
@@ -82,74 +83,74 @@
 
 :root {
   --radius: 1.25rem;
-  --background: oklch(0.975 0.006 85);
-  --foreground: oklch(0.16 0.005 60);
-  --card: oklch(0.99 0.004 85);
-  --card-foreground: oklch(0.16 0.005 60);
-  --popover: oklch(0.99 0.004 85);
-  --popover-foreground: oklch(0.16 0.005 60);
-  --primary: oklch(0.16 0.005 60);
-  --primary-foreground: oklch(0.975 0.006 85);
-  --secondary: oklch(0.93 0.008 85);
-  --secondary-foreground: oklch(0.16 0.005 60);
-  --muted: oklch(0.93 0.008 85);
+  --background: oklch(1 0 0);
+  --foreground: oklch(0 0 0);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0 0 0);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0 0 0);
+  --primary: oklch(0 0 0);
+  --primary-foreground: oklch(1 0 0);
+  --secondary: oklch(0.95 0 0);
+  --secondary-foreground: oklch(0 0 0);
+  --muted: oklch(0.95 0 0);
   --muted-foreground: oklch(0.48 0.01 70);
-  --accent: oklch(0.93 0.008 85);
-  --accent-foreground: oklch(0.16 0.005 60);
-  --accent-cat: oklch(0.16 0.005 60);
+  --accent: oklch(0.95 0 0);
+  --accent-foreground: oklch(0 0 0);
+  --accent-cat: oklch(0 0 0);
   --payflex: oklch(0.45 0.2 295);
-  --slot: oklch(0.9 0.008 80 / 70%);
-  --smoke-1: oklch(0.88 0.05 75 / 70%);
-  --smoke-2: oklch(0.9 0.035 40 / 60%);
-  --smoke-3: oklch(0.93 0.02 95 / 70%);
-  --smoke-4: oklch(0.85 0.04 60 / 50%);
+  --slot: oklch(0.92 0 0);
+  --smoke-1: transparent;
+  --smoke-2: transparent;
+  --smoke-3: transparent;
+  --smoke-4: transparent;
   --destructive: oklch(0.577 0.245 27.325);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(0.16 0.005 60 / 12%);
-  --input: oklch(0.16 0.005 60 / 15%);
-  --ring: oklch(0.16 0.005 60 / 40%);
+  --border: oklch(0 0 0 / 12%);
+  --input: oklch(0 0 0 / 15%);
+  --ring: oklch(0 0 0 / 40%);
   --chart-1: oklch(0.646 0.222 41.116);
   --chart-2: oklch(0.6 0.118 184.704);
   --chart-3: oklch(0.398 0.07 227.392);
   --chart-4: oklch(0.828 0.189 84.429);
   --chart-5: oklch(0.769 0.188 70.08);
-  --sidebar: oklch(0.984 0.003 247.858);
-  --sidebar-foreground: oklch(0.129 0.042 264.695);
-  --sidebar-primary: oklch(0.208 0.042 265.755);
-  --sidebar-primary-foreground: oklch(0.984 0.003 247.858);
-  --sidebar-accent: oklch(0.968 0.007 247.896);
-  --sidebar-accent-foreground: oklch(0.208 0.042 265.755);
-  --sidebar-border: oklch(0.929 0.013 255.508);
-  --sidebar-ring: oklch(0.704 0.04 256.788);
+  --sidebar: oklch(1 0 0);
+  --sidebar-foreground: oklch(0 0 0);
+  --sidebar-primary: oklch(0 0 0);
+  --sidebar-primary-foreground: oklch(1 0 0);
+  --sidebar-accent: oklch(0.96 0 0);
+  --sidebar-accent-foreground: oklch(0 0 0);
+  --sidebar-border: oklch(0 0 0 / 10%);
+  --sidebar-ring: oklch(0 0 0 / 40%);
 }
 
 .dark {
   color-scheme: dark;
-  --background: oklch(0.13 0.004 60);
-  --foreground: oklch(0.96 0.006 85);
-  --card: oklch(0.17 0.005 60);
-  --card-foreground: oklch(0.96 0.006 85);
-  --popover: oklch(0.17 0.005 60);
-  --popover-foreground: oklch(0.96 0.006 85);
-  --primary: oklch(0.96 0.006 85);
-  --primary-foreground: oklch(0.13 0.004 60);
-  --secondary: oklch(0.22 0.006 60);
-  --secondary-foreground: oklch(0.96 0.006 85);
-  --muted: oklch(0.22 0.006 60);
+  --background: oklch(0 0 0);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0 0 0);
+  --card-foreground: oklch(1 0 0);
+  --popover: oklch(0 0 0);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(1 0 0);
+  --primary-foreground: oklch(0 0 0);
+  --secondary: oklch(0.14 0 0);
+  --secondary-foreground: oklch(1 0 0);
+  --muted: oklch(0.14 0 0);
   --muted-foreground: oklch(0.68 0.01 70);
-  --accent: oklch(0.22 0.006 60);
-  --accent-foreground: oklch(0.96 0.006 85);
-  --accent-cat: oklch(0.96 0.006 85);
-  --slot: oklch(0.2 0.006 60 / 70%);
+  --accent: oklch(0.14 0 0);
+  --accent-foreground: oklch(1 0 0);
+  --accent-cat: oklch(1 0 0);
+  --slot: oklch(0.12 0 0);
   --destructive: oklch(0.704 0.191 22.216);
   --destructive-foreground: oklch(0.984 0.003 247.858);
-  --border: oklch(1 0 0 / 10%);
+  --border: oklch(1 0 0 / 12%);
   --input: oklch(1 0 0 / 15%);
   --ring: oklch(1 0 0 / 35%);
-  --smoke-1: oklch(0.45 0.09 55 / 55%);
-  --smoke-2: oklch(0.35 0.05 30 / 50%);
-  --smoke-3: oklch(0.4 0.02 260 / 45%);
-  --smoke-4: oklch(0.55 0.1 75 / 35%);
+  --smoke-1: transparent;
+  --smoke-2: transparent;
+  --smoke-3: transparent;
+  --smoke-4: transparent;
 }
 
 @layer base {
@@ -182,25 +183,6 @@
 
 @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
 @utility rise { animation: rise 900ms var(--ease-spring) both; }
-
-.smoke {
-  position: absolute;
-  width: 60vmax;
-  height: 60vmax;
-  border-radius: 9999px;
-  filter: blur(90px);
-  will-change: transform;
-  animation: drift 38s var(--ease-spring) infinite alternate;
-}
-.smoke-1 { background: var(--smoke-1); top: -20vmax; left: -15vmax; }
-.smoke-2 { background: var(--smoke-2); top: 30vh; right: -25vmax; animation-duration: 46s; animation-delay: -12s; }
-.smoke-3 { background: var(--smoke-3); bottom: -25vmax; left: 15vw; animation-duration: 54s; animation-delay: -24s; }
-.smoke-4 { background: var(--smoke-4); top: 10vh; left: 35vw; width: 40vmax; height: 40vmax; animation-duration: 32s; animation-delay: -6s; }
-@keyframes drift {
-  0% { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-  50% { transform: translate3d(12vw, 8vh, 0) scale(1.15); opacity: 1; }
-  100% { transform: translate3d(-8vw, 14vh, 0) scale(0.92); opacity: 0.75; }
-}
 
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { animation: none !important; transition: none !important; }
