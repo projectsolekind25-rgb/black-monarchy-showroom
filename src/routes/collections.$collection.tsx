@@ -51,11 +51,11 @@ function CollectionPage() {
             className="absolute inset-0 h-full w-full object-cover"
           />
         )}
-        {/* Crisp dark bottom vignette for legibility — no milky white haze */}
+        {/* Crisp dark bottom vignette for legibility */}
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
 
-        {/* Lowered Collection Heading */}
-        <div className="absolute inset-x-0 bottom-6 mx-auto max-w-[1440px] px-4 md:bottom-8 md:px-8">
+        {/* Lowered Collection Heading with spacing above the overlap */}
+        <div className="absolute inset-x-0 bottom-10 mx-auto max-w-[1440px] px-4 md:bottom-12 md:px-8">
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {col.label}
           </p>
@@ -65,8 +65,8 @@ function CollectionPage() {
         </div>
       </section>
 
-      {/* Sliding Product Sheet */}
-      <div className="relative z-10 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-2 pt-4 pb-24 shadow-2xl sm:px-4 md:rounded-t-[36px] md:px-8 md:pt-6">
+      {/* Sliding Product Sheet Overlapping Hero Photo */}
+      <div className="relative z-10 -mt-7 min-h-screen rounded-t-[28px] border-t border-border/30 bg-background px-2 pt-4 pb-24 shadow-2xl sm:-mt-8 sm:px-4 md:-mt-9 md:rounded-t-[36px] md:px-8 md:pt-6">
         <div className="mx-auto max-w-[1440px]">
           {/* Minimalist Filter & Grid Bar */}
           <div className="flex items-center justify-between border-b border-border/40 px-2 pb-3 sm:px-0">
@@ -216,5 +216,6 @@ function CollectionPage() {
     </div>
   );
 }
+
 
 
