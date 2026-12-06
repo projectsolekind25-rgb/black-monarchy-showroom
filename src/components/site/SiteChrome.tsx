@@ -1,4 +1,4 @@
-import { Link, useLocation } from "@tanstack/react-router";
+import { Link, useLocation, useRouter } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
@@ -6,7 +6,7 @@ import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
-import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
+import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon, ArrowLeftIcon } from "./Icons";
 
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
@@ -72,15 +72,37 @@ export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
   const location = useLocation();
+  const router = useRouter();
 
-  // Hero photo pages where the header sits over dark photography
-  const isHero = location.pathname === "/" || location.pathname.startsWith("/collections");
+  const isHome = location.pathname === "/";
+  // Forced white over photography on home or collection heroes
+  const isHero = isHome || location.pathname.startsWith("/collections");
   const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isHero ? "text-white" : "text-foreground"}`;
+
+  const handleBack = () => {
+    if (window.history.length > 1) {
+      window.history.back();
+    } else {
+      router.navigate({ to: "/" });
+    }
+  };
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8">
-        <div className="flex items-center gap-7 justify-self-start">
+        <div className="flex items-center gap-4 justify-self-start md:gap-7">
+          {/* Universal back arrow on all subpages */}
+          {!isHome && (
+            <button
+              type="button"
+              onClick={handleBack}
+              aria-label="Go back"
+              className={`${linkCls} flex items-center`}
+            >
+              <ArrowLeftIcon className="size-5" />
+            </button>
+          )}
+
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className={`${linkCls} flex items-center gap-2`} aria-label="Open menu">
               <MenuIcon className="size-5" />
@@ -110,9 +132,11 @@ export function SiteHeader() {
           <Link to="/shop" className={`${linkCls} hidden md:inline`}>Shop</Link>
           <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
         </div>
+
         <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center justify-center">
           <BrandMark className="size-8" priority forceWhite={isHero} />
         </Link>
+
         <div className="flex items-center gap-5 justify-self-end">
           <ThemeToggle className={isHero ? "text-white" : "text-foreground"} />
           <Link to="/wishlist" className={`${linkCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
@@ -153,6 +177,7 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
 
