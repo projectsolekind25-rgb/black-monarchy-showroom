@@ -33,8 +33,8 @@ function ProductPage() {
   return (
     <div data-cat={product.category_id} className="pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16">
       <section aria-label="Product photos" className="md:sticky md:top-0">
-        <div className={`relative aspect-square max-h-[50svh] w-full overflow-hidden bg-slot md:aspect-auto md:max-h-none ${hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"}`}>
-          <img src={current} alt={`${product.name} — photo ${active + 1} of ${images.length}`} loading="eager" fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+        <div className={`relative w-full overflow-hidden bg-slot ${hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"}`}>
+          <img src={current} alt={`${product.name} — photo ${active + 1} of ${images.length}`} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover" />
           {product.modelNote && active === 0 && (
             <p className="glass absolute bottom-3 left-3 rounded-full border border-border px-3 py-1.5 text-[10px] uppercase tracking-widest text-foreground md:bottom-5 md:left-5">{product.modelNote}</p>
           )}
