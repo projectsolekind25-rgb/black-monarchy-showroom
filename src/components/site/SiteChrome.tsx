@@ -8,12 +8,12 @@ import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
 import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
-const linkCls = "press text-[13px] tracking-wide text-muted-foreground hover:text-foreground data-[status=active]:text-foreground";
+const linkCls = "press text-[13px] tracking-wide text-white hover:opacity-80";
 
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
 
-/** Official emblem: black artwork, flipped to white in dark mode. */
+/** Header emblem: inverted to pure white so it always stands out over photography. */
 function BrandMark({ className = "", priority = false }: { className?: string; priority?: boolean }) {
   return (
     <img
@@ -22,6 +22,21 @@ function BrandMark({ className = "", priority = false }: { className?: string; p
       width={160}
       height={160}
       loading={priority ? "eager" : "lazy"}
+      decoding="async"
+      className={`shrink-0 invert ${className}`}
+    />
+  );
+}
+
+/** Footer emblem: theme-aware (black in light mode, white in dark mode). */
+function FooterBrandMark({ className = "" }: { className?: string }) {
+  return (
+    <img
+      src={logoAsset.url}
+      alt="Black Monarchy"
+      width={160}
+      height={160}
+      loading="lazy"
       decoding="async"
       className={`shrink-0 dark:invert ${className}`}
     />
@@ -34,7 +49,9 @@ function CartLink() {
     <Link to="/cart" className={`${linkCls} relative`} aria-label={`Cart, ${count} items`}>
       <BagIcon className="size-5" />
       {count > 0 && (
-        <span className="absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-primary text-[9px] font-semibold text-primary-foreground">{count}</span>
+        <span className="absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-black">
+          {count}
+        </span>
       )}
     </Link>
   );
@@ -49,7 +66,7 @@ export function SiteHeader() {
         <div className="flex items-center gap-7 justify-self-start">
           <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger className={`${linkCls} flex items-center gap-2`} aria-label="Open menu">
-              <MenuIcon className="size-5" /><span className="hidden md:inline">Menu</span>
+              <MenuIcon className="size-5" />
             </SheetTrigger>
             <SheetContent side="left" className="w-[86vw] max-w-sm border-border p-4 pt-14">
               <SheetTitle className="sr-only">Menu</SheetTitle>
@@ -101,7 +118,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
         <div className="flex items-center gap-5">
           <span className="flex items-center gap-2.5 font-display text-sm font-extrabold uppercase">
-            <BrandMark className="size-9" />
+            <FooterBrandMark className="size-9" />
             <span className="whitespace-nowrap">Black Monarchy ©</span>
           </span>
           <PaymentLogos className="hidden sm:flex" />
@@ -119,5 +136,6 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
