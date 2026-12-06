@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { cartCount, useCart } from "@/lib/cart";
@@ -8,13 +8,19 @@ import { ThemeToggle } from "./ThemeToggle";
 import { PaymentLogos } from "./PaymentBadges";
 import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
-const linkCls = "press text-[13px] tracking-wide text-white hover:opacity-80";
-
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
 
-/** Header emblem: inverted to pure white so it always stands out over photography. */
-function BrandMark({ className = "", priority = false }: { className?: string; priority?: boolean }) {
+/** Header emblem: pure white over hero photos; theme-adaptive (black on light, white on dark) elsewhere. */
+function BrandMark({
+  className = "",
+  priority = false,
+  forceWhite = false,
+}: {
+  className?: string;
+  priority?: boolean;
+  forceWhite?: boolean;
+}) {
   return (
     <img
       src={logoAsset.url}
@@ -23,7 +29,7 @@ function BrandMark({ className = "", priority = false }: { className?: string; p
       height={160}
       loading={priority ? "eager" : "lazy"}
       decoding="async"
-      className={`shrink-0 invert ${className}`}
+      className={`shrink-0 ${forceWhite ? "invert" : "dark:invert"} ${className}`}
     />
   );
 }
@@ -43,13 +49,18 @@ function FooterBrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-function CartLink() {
+function CartLink({ isHero = false }: { isHero?: boolean }) {
   const count = cartCount(useCart());
+  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isHero ? "text-white" : "text-foreground"}`;
   return (
     <Link to="/cart" className={`${linkCls} relative`} aria-label={`Cart, ${count} items`}>
       <BagIcon className="size-5" />
       {count > 0 && (
-        <span className="absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full bg-white text-[9px] font-bold text-black">
+        <span
+          className={`absolute -right-2 -top-1.5 grid size-4 place-items-center rounded-full text-[9px] font-bold ${
+            isHero ? "bg-white text-black" : "bg-primary text-primary-foreground"
+          }`}
+        >
           {count}
         </span>
       )}
@@ -60,6 +71,12 @@ function CartLink() {
 export function SiteHeader() {
   const [open, setOpen] = useState(false);
   const close = () => setOpen(false);
+  const location = useLocation();
+
+  // Hero photo pages where the header sits over dark photography
+  const isHero = location.pathname === "/" || location.pathname.startsWith("/collections");
+  const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isHero ? "text-white" : "text-foreground"}`;
+
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
       <div className="mx-auto grid h-14 max-w-[1440px] grid-cols-[1fr_auto_1fr] items-center px-5 md:px-8">
@@ -94,13 +111,13 @@ export function SiteHeader() {
           <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
         </div>
         <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center justify-center">
-          <BrandMark className="size-8" priority />
+          <BrandMark className="size-8" priority forceWhite={isHero} />
         </Link>
         <div className="flex items-center gap-5 justify-self-end">
-          <ThemeToggle />
+          <ThemeToggle className={isHero ? "text-white" : "text-foreground"} />
           <Link to="/wishlist" className={`${linkCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
           <Link to="/profile" className={`${linkCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
-          <CartLink />
+          <CartLink isHero={isHero} />
         </div>
       </div>
     </header>
@@ -136,6 +153,7 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
 
