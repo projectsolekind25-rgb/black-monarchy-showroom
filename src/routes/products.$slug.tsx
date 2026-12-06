@@ -13,10 +13,13 @@ export const Route = createFileRoute("/products/$slug")({
     if (!product) throw notFound();
     return product;
   },
-  head: ({ loaderData }) => pageHead(
-    loaderData ? `${loaderData.name} — Black Monarchy` : "Product not found — Black Monarchy",
-    loaderData ? `${loaderData.name} from the Exodus Collection 24/25. ${formatRand(loaderData.price)} at Black Monarchy.` : "This Black Monarchy product could not be found.",
-  ),
+  head: ({ loaderData }) =>
+    pageHead(
+      loaderData ? `${loaderData.name} — Black Monarchy` : "Product not found — Black Monarchy",
+      loaderData
+        ? `${loaderData.name} from the Exodus Collection 24/25. ${formatRand(loaderData.price)} at Black Monarchy.`
+        : "This Black Monarchy product could not be found.",
+    ),
   component: ProductPage,
   notFoundComponent: () => <div className="px-5 pt-32 pb-24">This product doesn't exist.</div>,
 });
@@ -31,20 +34,50 @@ function ProductPage() {
   const hasThumbs = images.length > 1;
 
   return (
-    <div data-cat={product.category_id} className="pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16">
+    <div
+      data-cat={product.category_id}
+      className="pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16"
+    >
       <section aria-label="Product photos" className="md:sticky md:top-0">
-        <div className={`relative w-full overflow-hidden bg-slot ${hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"}`}>
-          <img src={current} alt={`${product.name} — photo ${active + 1} of ${images.length}`} loading="eager" fetchPriority="high" decoding="async" className="block h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover" />
+        <div
+          className={`relative w-full overflow-hidden bg-slot ${
+            hasThumbs ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"
+          }`}
+        >
+          <img
+            src={current}
+            alt={`${product.name} — photo ${active + 1} of ${images.length}`}
+            loading="eager"
+            fetchPriority="high"
+            decoding="async"
+            className="block h-auto w-full md:absolute md:inset-0 md:h-full md:object-cover"
+          />
           {product.modelNote && active === 0 && (
-            <p className="glass absolute bottom-3 left-3 rounded-full border border-border px-3 py-1.5 text-[10px] uppercase tracking-widest text-foreground md:bottom-5 md:left-5">{product.modelNote}</p>
+            <p className="glass absolute bottom-3 left-3 rounded-full border border-border px-3 py-1.5 text-[10px] uppercase tracking-widest text-foreground md:bottom-5 md:left-5">
+              {product.modelNote}
+            </p>
           )}
         </div>
         {hasThumbs && (
           <ul className="grid grid-cols-4 gap-2 px-5 pt-3 md:max-w-md md:px-8">
             {images.map((src, index) => (
               <li key={src}>
-                <button type="button" aria-label={`Show photo ${index + 1}`} aria-pressed={index === active} onClick={() => setActive(index)} className={`press relative block aspect-square w-full overflow-hidden border bg-slot ${index === active ? "border-foreground" : "border-border"}`}>
-                  <img src={src} alt="" loading="lazy" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
+                <button
+                  type="button"
+                  aria-label={`Show photo ${index + 1}`}
+                  aria-pressed={index === active}
+                  onClick={() => setActive(index)}
+                  className={`press relative block aspect-square w-full overflow-hidden border bg-slot ${
+                    index === active ? "border-foreground" : "border-border"
+                  }`}
+                >
+                  <img
+                    src={src}
+                    alt=""
+                    loading="lazy"
+                    decoding="async"
+                    className="absolute inset-0 h-full w-full object-cover"
+                  />
                 </button>
               </li>
             ))}
@@ -52,31 +85,74 @@ function ProductPage() {
         )}
       </section>
       <div className="px-5 pt-4 md:px-10 md:pt-24 lg:px-16">
-        <h1 className="text-xl font-extrabold uppercase leading-tight md:text-2xl lg:text-3xl">{product.name}</h1>
+        <h1 className="text-xl font-extrabold uppercase leading-tight md:text-2xl lg:text-3xl">
+          {product.name}
+        </h1>
         <p className="mt-1 text-lg font-semibold">{formatRand(product.price)}</p>
         <div className="mt-3 flex flex-wrap items-center gap-3">
           <PaymentLogos />
-          <span className="text-sm font-medium text-payflex dark:text-muted-foreground">Buy now. Pay later.</span>
+          <span className="text-sm font-medium text-payflex dark:text-muted-foreground">
+            Buy now. Pay later.
+          </span>
         </div>
-        <div className="mt-2"><PayflexNote total={product.price} /></div>
+        <div className="mt-2">
+          <PayflexNote total={product.price} />
+        </div>
         <fieldset className="mt-5">
           <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]">Size</legend>
           <div className="flex flex-wrap gap-2">
-            {product.sizes.map((option) => <Button key={option} type="button" variant={size === option ? "default" : "outline"} aria-pressed={size === option} aria-label={`Size ${option}`} className="press size-10 rounded-full text-xs shadow-none" onClick={() => { setSize(option); setAdded(false); }}>{option}</Button>)}
+            {product.sizes.map((option) => (
+              <Button
+                key={option}
+                type="button"
+                variant={size === option ? "default" : "outline"}
+                aria-pressed={size === option}
+                aria-label={`Size ${option}`}
+                className="press size-10 rounded-full text-xs shadow-none"
+                onClick={() => {
+                  setSize(option);
+                  setAdded(false);
+                }}
+              >
+                {option}
+              </Button>
+            ))}
           </div>
         </fieldset>
         <PaymentMethods className="mt-5" />
-        <Button disabled={!size} className="press mt-4 h-12 w-full rounded-full text-sm font-bold uppercase tracking-wide shadow-none" onClick={() => {
-          if (!size) return;
-          addToCart({ id: product.id, name: product.name, price: product.price, size });
-          setAdded(true);
-        }}>
+        <Button
+          disabled={!size}
+          className="press mt-4 h-12 w-full rounded-full text-sm font-bold uppercase tracking-wide shadow-none"
+          onClick={() => {
+            if (!size) return;
+            addToCart({
+              id: product.id,
+              name: product.name,
+              price: product.price,
+              size,
+              image: current ?? product.image,
+              slug: product.slug,
+            });
+            setAdded(true);
+          }}
+        >
           {added ? <Check /> : null} {added ? "Added to Cart" : size ? "Add to Cart" : "Select a Size"}
         </Button>
-        {added && <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none"><Link to="/cart">View Cart</Link></Button>}
-        <p role="status" className="mt-3 min-h-5 text-xs text-muted-foreground">{added ? "Your cart has been updated. Checkout is not available yet." : "Checkout is not available yet."}</p>
-        <p className="mt-6 max-w-sm border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">The EXODUS tee from Black Monarchy’s 24/25 collection.</p>
+        {added && (
+          <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none">
+            <Link to="/cart">View Cart</Link>
+          </Button>
+        )}
+        <p role="status" className="mt-3 min-h-5 text-xs text-muted-foreground">
+          {added
+            ? "Your cart has been updated. Checkout is not available yet."
+            : "Checkout is not available yet."}
+        </p>
+        <p className="mt-6 max-w-sm border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
+          The EXODUS tee from Black Monarchy’s 24/25 collection.
+        </p>
       </div>
     </div>
   );
 }
+
