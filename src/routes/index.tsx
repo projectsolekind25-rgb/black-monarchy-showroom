@@ -50,7 +50,9 @@ function Index() {
             <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/70 via-black/20 to-transparent" />
             <div className="absolute inset-x-0 bottom-0 flex flex-col items-start justify-end gap-3.5 p-5 sm:flex-row sm:items-end sm:justify-between md:flex-col md:items-start md:p-6 xl:flex-row xl:items-end xl:justify-between">
               <div className="min-w-0">
-                <h2 className="text-2xl font-bold uppercase text-white sm:text-3xl md:text-2xl xl:text-3xl">{c.name}</h2>
+                <h2 className="font-serif text-2xl font-normal uppercase tracking-[0.14em] text-white sm:text-3xl md:text-2xl xl:text-3xl">
+                  {c.name}
+                </h2>
               </div>
               <Link
                 to="/shop/$category"
@@ -68,7 +70,7 @@ function Index() {
         <ImageSlot ratio="4/5" label="About" className="md:col-span-7" />
         <div className="md:col-span-4 md:col-start-9">
           <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Brand Story</p>
-          <h2 className="mt-4 text-5xl font-extrabold uppercase md:text-6xl">Born to rule the street.</h2>
+          <h2 className="mt-4 font-serif text-4xl font-normal uppercase tracking-[0.08em] md:text-5xl">Born to rule the street.</h2>
           <p className="mt-6 text-[15px] leading-[1.8] text-muted-foreground">
             Black Monarchy is a South African label built on the idea that what you wear is a declaration. Every piece is designed to carry weight — in fabric, in fit and in meaning.
           </p>
