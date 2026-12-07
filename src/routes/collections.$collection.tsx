@@ -54,12 +54,12 @@ function CollectionPage() {
         {/* Crisp dark bottom vignette for legibility */}
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
 
-        {/* Lowered Collection Heading with spacing above the overlap */}
+        {/* Lowered Collection Heading with Cinzel serif font */}
         <div className="absolute inset-x-0 bottom-10 mx-auto max-w-[1440px] px-4 md:bottom-12 md:px-8">
           <p className="text-[10px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {col.label}
           </p>
-          <h1 className="rise mt-1 text-2xl font-bold uppercase tracking-tight text-white drop-shadow-sm sm:text-3xl md:text-4xl">
+          <h1 className="rise mt-1 font-serif text-3xl font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm sm:text-4xl md:text-5xl">
             {col.name}
           </h1>
         </div>
@@ -216,6 +216,7 @@ function CollectionPage() {
     </div>
   );
 }
+
 
 
 
