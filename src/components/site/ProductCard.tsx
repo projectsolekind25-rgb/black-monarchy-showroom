@@ -15,9 +15,8 @@ export function ProductCard({ product }: { product: Product }) {
         alt={product.name}
       />
 
-      {/* Systemic-style left-aligned placement */}
       <div className="mt-2.5 flex flex-col items-start text-left">
-        <h2 className="text-[13px] font-normal leading-snug tracking-tight text-foreground sm:text-sm">
+        <h2 className="font-serif text-xs font-normal uppercase leading-snug tracking-[0.08em] text-foreground sm:text-[13px]">
           {product.name}
         </h2>
 
