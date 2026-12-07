@@ -152,7 +152,7 @@ export function SiteFooter() {
         <div className="flex items-center gap-5">
           <span className="flex items-center gap-2.5 font-serif text-sm font-semibold uppercase tracking-[0.16em]">
             <MenuBrandMark className="size-8" />
-            <span className="whitespace-nowrap">Black Monarchy ©</span>
+            <span className="whitespace-nowrap">Black Monarchy</span>
           </span>
           <PaymentLogos className="hidden sm:flex" />
         </div>
