@@ -11,7 +11,7 @@ import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, What
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
 
-/** Header emblem: pure white over hero photos; theme-adaptive (black on light, white on dark) elsewhere. */
+/** Header emblem: pure white over hero photos; theme-adaptive elsewhere. */
 function BrandMark({
   className = "",
   priority = false,
@@ -24,7 +24,7 @@ function BrandMark({
   return (
     <img
       src={logoAsset.url}
-      alt=""
+      alt="Black Monarchy"
       width={160}
       height={160}
       loading={priority ? "eager" : "lazy"}
@@ -34,8 +34,8 @@ function BrandMark({
   );
 }
 
-/** Theme-aware emblem for drawers and footer (black in light mode, white in dark mode). */
-function FooterBrandMark({ className = "" }: { className?: string }) {
+/** Theme-aware emblem for slide-out menu and footer (black in light mode, white in dark mode). */
+function MenuBrandMark({ className = "" }: { className?: string }) {
   return (
     <img
       src={logoAsset.url}
@@ -75,11 +75,9 @@ export function SiteHeader() {
 
   const isHome = location.pathname === "/";
   const isProduct = location.pathname.startsWith("/products/");
-  // Forced white over photography on home or collection heroes
   const isHero = isHome || location.pathname.startsWith("/collections");
   const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isProduct ? "text-header-photo" : isHero ? "text-white" : "text-foreground"}`;
   const rightCls = isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground";
-  const brandCls = isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground";
 
   return (
     <header className="fixed inset-x-0 top-0 z-40 bg-transparent">
@@ -89,17 +87,19 @@ export function SiteHeader() {
             <SheetTrigger className={`${linkCls} flex items-center gap-2`} aria-label="Open menu">
               <MenuIcon className="size-5" />
             </SheetTrigger>
-            <SheetContent side="left" className="w-[86vw] max-w-sm border-border p-5 pt-7">
+            <SheetContent side="left" className="w-[86vw] max-w-sm border-border p-5 pt-8">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              {/* Brand logo & text inside the slide-out menu drawer */}
+              
+              {/* Brand logo & text inside the slide-out menu */}
               <Link
                 to="/"
                 onClick={close}
-                className="mb-5 flex items-center gap-2.5 px-3 font-serif text-sm font-semibold uppercase tracking-[0.18em] text-foreground"
+                className="press mb-6 flex items-center gap-3 px-3 font-serif text-sm font-semibold uppercase tracking-[0.16em] text-foreground"
               >
-                <FooterBrandMark className="size-7" />
+                <MenuBrandMark className="size-8" />
                 <span className="whitespace-nowrap">Black Monarchy</span>
               </Link>
+
               <nav aria-label="Menu" className="overflow-y-auto">
                 <Link to="/" onClick={close} className={itemCls}>Home</Link>
                 <p className={groupCls}>Collections</p>
@@ -124,14 +124,9 @@ export function SiteHeader() {
           <Link to="/about" className={`${linkCls} hidden md:inline`}>About</Link>
         </div>
 
-        {/* Center: official emblem + logo text */}
-        <Link
-          to="/"
-          aria-label="Black Monarchy — home"
-          className={`press flex items-center gap-2 font-serif text-[11px] font-semibold uppercase tracking-[0.18em] sm:text-xs md:text-sm ${brandCls}`}
-        >
-          <BrandMark className="size-6 sm:size-7" priority forceWhite={isHero || isProduct} />
-          <span className="whitespace-nowrap">Black Monarchy</span>
+        {/* Center top header: emblem only */}
+        <Link to="/" aria-label="Black Monarchy — home" className="press flex items-center justify-center">
+          <BrandMark className="size-8" priority forceWhite={isHero || isProduct} />
         </Link>
 
         <div className="flex items-center gap-5 justify-self-end">
@@ -156,7 +151,7 @@ export function SiteFooter() {
       <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
         <div className="flex items-center gap-5">
           <span className="flex items-center gap-2.5 font-serif text-sm font-semibold uppercase tracking-[0.16em]">
-            <FooterBrandMark className="size-8" />
+            <MenuBrandMark className="size-8" />
             <span className="whitespace-nowrap">Black Monarchy ©</span>
           </span>
           <PaymentLogos className="hidden sm:flex" />
@@ -174,6 +169,7 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
 
