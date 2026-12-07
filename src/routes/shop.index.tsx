@@ -18,9 +18,8 @@ function Shop() {
         {CATEGORIES.map((c, i) => (
           <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} data-cat={c.slug} className={`press group block ${i === 0 ? "md:col-span-2 lg:col-span-1" : ""}`}>
             <ImageSlot ratio="3/4" label={c.name} src={CATEGORY_IMAGES[c.slug]} alt={c.name} />
-            <div className="mt-4 flex items-baseline justify-between">
+            <div className="mt-4">
               <h2 className="font-serif text-2xl font-normal uppercase tracking-[0.12em]">{c.name}</h2>
-              <span className="text-xs text-accent-cat">{c.kicker}</span>
             </div>
           </Link>
         ))}
@@ -28,4 +27,5 @@ function Shop() {
     </div>
   );
 }
+
 
