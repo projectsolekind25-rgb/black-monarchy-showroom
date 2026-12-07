@@ -85,7 +85,7 @@ function ProductPage() {
         )}
       </section>
       <div className="px-5 pt-4 md:px-10 md:pt-24 lg:px-16">
-        <h1 className="text-xl font-extrabold uppercase leading-tight md:text-2xl lg:text-3xl">
+        <h1 className="font-serif text-xl font-normal uppercase leading-tight tracking-[0.1em] md:text-2xl lg:text-3xl">
           {product.name}
         </h1>
         <p className="mt-1 text-lg font-semibold">{formatRand(product.price)}</p>
@@ -108,51 +108,63 @@ function ProductPage() {
                 variant={size === option ? "default" : "outline"}
                 aria-pressed={size === option}
                 aria-label={`Size ${option}`}
-                className="press size-10 rounded-full text-xs shadow-none"
-                onClick={() => {
-                  setSize(option);
-                  setAdded(false);
-                }}
+                onClick={() => setSize(option)}
+                className="h-10 min-w-12 px-3 text-xs uppercase"
               >
                 {option}
               </Button>
             ))}
           </div>
         </fieldset>
-        <PaymentMethods className="mt-5" />
-        <Button
-          disabled={!size}
-          className="press mt-4 h-12 w-full rounded-full text-sm font-bold uppercase tracking-wide shadow-none"
-          onClick={() => {
-            if (!size) return;
-            addToCart({
-              id: product.id,
-              name: product.name,
-              price: product.price,
-              size,
-              image: current ?? product.image,
-              slug: product.slug,
-            });
-            setAdded(true);
-          }}
-        >
-          {added ? <Check /> : null} {added ? "Added to Cart" : size ? "Add to Cart" : "Select a Size"}
-        </Button>
-        {added && (
-          <Button asChild variant="outline" className="press mt-3 h-12 w-full rounded-full shadow-none">
-            <Link to="/cart">View Cart</Link>
+        <div className="mt-5">
+          <PaymentMethods />
+        </div>
+        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
+          {product.description}
+        </p>
+        <div className="mt-8 flex gap-3">
+          <Button
+            size="lg"
+            className="press h-12 flex-1 rounded-full text-sm uppercase tracking-widest"
+            disabled={!size}
+            onClick={() => {
+              if (!size) return;
+              addToCart({
+                id: product.id,
+                name: product.name,
+                price: product.price,
+                size,
+                image: product.image,
+                slug: product.slug,
+              });
+              setAdded(true);
+              setTimeout(() => setAdded(false), 2400);
+            }}
+          >
+            {added ? (
+              <span className="inline-flex items-center gap-2">
+                <Check className="size-4" /> Added to bag
+              </span>
+            ) : size ? (
+              `Add to Bag — Size ${size}`
+            ) : (
+              "Select a Size"
+            )}
           </Button>
-        )}
-        <p role="status" className="mt-3 min-h-5 text-xs text-muted-foreground">
-          {added
-            ? "Your cart has been updated. Checkout is not available yet."
-            : "Checkout is not available yet."}
-        </p>
-        <p className="mt-6 max-w-sm border-t border-border pt-5 text-sm leading-relaxed text-muted-foreground">
-          The EXODUS tee from Black Monarchy’s 24/25 collection.
-        </p>
+          <Link
+            to="/cart"
+            className="press inline-flex h-12 items-center rounded-full border border-border px-6 text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground"
+          >
+            View Bag
+          </Link>
+        </div>
+        <div className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
+          <p>Exodus Collection 24/25 · Limited production run</p>
+          <p className="mt-1">Free standard courier within South Africa on orders over R1,500.</p>
+        </div>
       </div>
     </div>
   );
 }
+
 
