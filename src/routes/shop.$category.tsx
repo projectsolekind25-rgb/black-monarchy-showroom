@@ -30,7 +30,7 @@ function CategoryPage() {
         <div className="absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 md:px-8">
           <span className="text-xs font-medium tracking-[0.3em] text-accent-cat">{cat.kicker} / {CATEGORIES.length.toString().padStart(2, "0")}</span>
-          <h1 className="rise mt-3 text-[15vw] font-extrabold uppercase md:text-[10vw] lg:text-[8.5rem]">{cat.name}</h1>
+          <h1 className="rise mt-3 font-serif text-[12vw] font-normal uppercase tracking-[0.12em] md:text-[8vw] lg:text-[7rem]">{cat.name}</h1>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{cat.blurb}</p>
         </div>
       </section>
