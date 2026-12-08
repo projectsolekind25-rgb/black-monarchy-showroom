@@ -1,7 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
 import { useState } from "react";
 import { pageHead } from "@/components/site/PageHead";
-import { PREVIEW_PRODUCTS, type Product } from "@/lib/products";
+import { PRODUCTS, type Product } from "@/lib/products";
+import type { CategorySlug } from "@/lib/catalog";
 
 export const Route = createFileRoute("/admin")({
   head: () => pageHead("Admin Portal — Black Monarchy", "Black Monarchy store management."),
@@ -45,13 +46,13 @@ const INITIAL_ORDERS = [
 
 function AdminDashboard() {
   const [tab, setTab] = useState<"overview" | "products" | "orders" | "settings">("overview");
-  const [products, setProducts] = useState<Product[]>(PREVIEW_PRODUCTS);
+  const [products, setProducts] = useState<Product[]>(PRODUCTS);
   const [orders] = useState(INITIAL_ORDERS);
 
   // New product form state
   const [newName, setNewName] = useState("");
   const [newPrice, setNewPrice] = useState("");
-  const [newCategory, setNewCategory] = useState<"mens" | "womens" | "accessories">("mens");
+  const [newCategory, setNewCategory] = useState<CategorySlug>("mens");
   const [isAdding, setIsAdding] = useState(false);
 
   const handleAddProduct = (e: React.FormEvent) => {
@@ -63,8 +64,9 @@ function AdminDashboard() {
       slug: newName.toLowerCase().replace(/[^a-z0-9]+/g, "-"),
       name: newName,
       price: parseFloat(newPrice),
-      category: newCategory,
-      collection: "exodus",
+      category_id: newCategory,
+      collection_id: "exodus-24-25",
+      image: "",
       description: "Editorial Black Monarchy piece.",
       sizes: ["S", "M", "L", "XL"],
     };
@@ -231,7 +233,7 @@ function AdminDashboard() {
                   <label className="block text-[10px] uppercase tracking-wider text-muted-foreground">Category</label>
                   <select
                     value={newCategory}
-                    onChange={(e) => setNewCategory(e.target.value as any)}
+                    onChange={(e) => setNewCategory(e.target.value as CategorySlug)}
                     className="mt-1 w-full border border-border bg-background p-2.5 text-xs text-foreground"
                   >
                     <option value="mens">Men's wear</option>
@@ -278,7 +280,7 @@ function AdminDashboard() {
                         </div>
                       </div>
                     </td>
-                    <td className="p-4 uppercase text-[10px] tracking-wider text-muted-foreground">{p.category}</td>
+                    <td className="p-4 uppercase text-[10px] tracking-wider text-muted-foreground">{p.category_id}</td>
                     <td className="p-4 font-semibold">{rand(p.price)}</td>
                     <td className="p-4 text-muted-foreground">{p.sizes?.join(", ") || "One Size"}</td>
                     <td className="p-4 text-right">
@@ -367,3 +369,4 @@ function AdminDashboard() {
     </div>
   );
 }
+
