@@ -117,6 +117,7 @@ export function SiteHeader() {
                 <Link to="/wishlist" onClick={close} className={itemCls}>Wishlist</Link>
                 <Link to="/profile" onClick={close} className={itemCls}>Profile</Link>
                 <Link to="/cart" onClick={close} className={itemCls}>Cart</Link>
+                <Link to="/admin" onClick={close} className={itemCls}>Admin</Link>
               </nav>
             </SheetContent>
           </Sheet>
@@ -169,6 +170,7 @@ export function SiteFooter() {
     </footer>
   );
 }
+
 
 
 
