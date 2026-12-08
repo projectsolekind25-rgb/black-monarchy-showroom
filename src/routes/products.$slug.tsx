@@ -119,9 +119,9 @@ function ProductPage() {
         <div className="mt-5">
           <PaymentMethods />
         </div>
-        <p className="mt-5 text-sm leading-relaxed text-muted-foreground">
-          {product.description}
-        </p>
+        {product.description && (
+          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+        )}
         <div className="mt-8 flex gap-3">
           <Button
             size="lg"

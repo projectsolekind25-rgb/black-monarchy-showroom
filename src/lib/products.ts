@@ -15,6 +15,8 @@ export type Product = {
   sizes: readonly string[];
   /** Editorial tag on the product photo, e.g. the model's height and size worn. */
   modelNote?: string;
+  /** Short product story shown beneath the size picker on the detail page. */
+  description?: string;
 };
 
 export const PRODUCTS: Product[] = [
@@ -28,6 +30,8 @@ export const PRODUCTS: Product[] = [
     image: HERO_IMAGE,
     sizes: ["S", "M", "L", "XL"],
     modelNote: "Lucius is 180cm and wears M",
+    description:
+      "The collection's namesake. A heavyweight cotton tee with the arch printed across the chest, cut boxy through the body so it sits straight off the shoulder.",
   },
   {
     id: "monarchy-heavy-tee",
@@ -39,6 +43,8 @@ export const PRODUCTS: Product[] = [
     image: CATEGORY_IMAGES.mens,
     sizes: ["S", "M", "L", "XL"],
     modelNote: "Models wear L and XL",
+    description:
+      "A denser cotton built to hold its shape wash after wash. Minimal branding, a firmer collar, and a fit that reads the same on the hanger as it does on the body.",
   },
   {
     id: "arch-graphic-tee",
@@ -50,6 +56,8 @@ export const PRODUCTS: Product[] = [
     image: CATEGORY_IMAGES.womens,
     sizes: ["XS", "S", "M", "L"],
     modelNote: "Model is 172cm and wears S",
+    description:
+      "The arch monogram printed large and soft-washed so it settles into the cotton rather than sitting on top of it. Cut slightly longer through the body with a narrower sleeve.",
   },
   {
     id: "monarchy-trucker-cap",
@@ -60,6 +68,8 @@ export const PRODUCTS: Product[] = [
     price: 550,
     image: CATEGORY_IMAGES.accessories,
     sizes: ["One Size"],
+    description:
+      "A six-panel trucker with a structured front, breathable mesh back and an adjustable clip closure. Embroidered arch monogram, pre-curved brim.",
   },
 ];
 
