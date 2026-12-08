@@ -1,3 +1,4 @@
+
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import {
   Outlet,
@@ -128,7 +129,9 @@ function RootShell({ children }: { children: ReactNode }) {
 function RootComponent() {
   const { queryClient } = Route.useRouteContext();
   const location = useLocation();
-  const isAdmin = location.pathname.startsWith("/admin");
+  const isAdmin =
+    location.pathname.includes("/admin") ||
+    (typeof window !== "undefined" && window.location.pathname.includes("/admin"));
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -140,5 +143,4 @@ function RootComponent() {
     </QueryClientProvider>
   );
 }
-
 
