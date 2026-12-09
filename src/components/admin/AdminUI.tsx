@@ -11,10 +11,10 @@ export function PageHeader({
   actions?: ReactNode;
 }) {
   return (
-    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8">
+    <div className="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between mb-8 font-sans">
       <div>
-        <h1 className="font-serif text-2xl font-bold uppercase tracking-[0.08em] md:text-3xl">{title}</h1>
-        {subtitle && <p className="mt-1 text-xs uppercase tracking-[0.15em] text-muted-foreground">{subtitle}</p>}
+        <h1 className="text-2xl font-bold tracking-tight md:text-3xl">{title}</h1>
+        {subtitle && <p className="mt-1 text-xs font-medium text-muted-foreground">{subtitle}</p>}
       </div>
       {actions && <div className="flex items-center gap-3">{actions}</div>}
     </div>
@@ -23,7 +23,9 @@ export function PageHeader({
 
 export function Panel({ className, children }: { className?: string; children: ReactNode }) {
   return (
-    <div className={cn("border border-border bg-card", className)}>{children}</div>
+    <div className={cn("rounded-2xl border border-border/80 bg-card/60 shadow-xs overflow-hidden", className)}>
+      {children}
+    </div>
   );
 }
 
@@ -39,24 +41,24 @@ export function KpiCard({
   icon?: ReactNode;
 }) {
   return (
-    <div className="border border-border bg-card p-5 transition-colors hover:border-foreground/30">
+    <div className="rounded-2xl border border-border/80 bg-card/60 p-5 shadow-xs transition-colors hover:border-foreground/30 font-sans">
       <div className="flex items-start justify-between">
-        <p className="text-[10px] uppercase tracking-[0.18em] text-muted-foreground font-semibold">
+        <p className="text-xs font-medium text-muted-foreground">
           {label}
         </p>
         {icon && <span className="text-muted-foreground">{icon}</span>}
       </div>
-      <p className="mt-3 text-2xl md:text-3xl font-semibold tracking-tight tabular-nums">{value}</p>
+      <p className="mt-3 text-2xl md:text-3xl font-bold tracking-tight tabular-nums">{value}</p>
       {hint && <p className="mt-1.5 text-xs text-muted-foreground">{hint}</p>}
     </div>
   );
 }
 
 const TONE: Record<string, string> = {
-  neutral: "border-border text-muted-foreground bg-muted/20",
-  positive: "border-foreground/30 text-foreground bg-foreground/5",
-  warning: "border-amber-500/40 text-amber-500 bg-amber-500/5",
-  danger: "border-destructive/40 text-destructive bg-destructive/5",
+  neutral: "border-border text-muted-foreground bg-muted/40",
+  positive: "border-emerald-500/30 text-emerald-600 dark:text-emerald-400 bg-emerald-500/10",
+  warning: "border-amber-500/30 text-amber-600 dark:text-amber-400 bg-amber-500/10",
+  danger: "border-destructive/30 text-destructive bg-destructive/10",
 };
 
 export function StatusBadge({
@@ -69,8 +71,8 @@ export function StatusBadge({
   return (
     <span
       className={cn(
-        "inline-flex items-center border px-2.5 py-1 text-[10px] uppercase tracking-[0.14em] font-semibold whitespace-nowrap",
-        TONE[tone] || TONE.neutral,
+        "inline-flex items-center rounded-full border px-2.5 py-0.5 text-[11px] font-medium tracking-wide whitespace-nowrap",
+        TONE[tone] ?? TONE["neutral"],
       )}
     >
       {label}
@@ -139,8 +141,8 @@ export function stockTone(s: StockStatus): "neutral" | "positive" | "warning" | 
 
 export function EmptyState({ title, description }: { title: string; description?: string }) {
   return (
-    <div className="py-16 text-center">
-      <p className="text-sm font-semibold uppercase tracking-wider">{title}</p>
+    <div className="py-16 text-center font-sans">
+      <p className="text-sm font-semibold tracking-tight">{title}</p>
       {description && <p className="mt-2 text-xs text-muted-foreground">{description}</p>}
     </div>
   );
@@ -148,13 +150,13 @@ export function EmptyState({ title, description }: { title: string; description?
 
 export function TableSkeleton({ rows = 5 }: { rows?: number }) {
   return (
-    <div className="divide-y divide-border">
+    <div className="divide-y divide-border/60">
       {Array.from({ length: rows }).map((_, i) => (
         <div key={i} className="flex items-center gap-4 px-5 py-4">
-          <div className="h-3 w-1/5 animate-pulse bg-muted-foreground/10" />
-          <div className="h-3 w-1/4 animate-pulse bg-muted-foreground/10" />
-          <div className="h-3 w-1/6 animate-pulse bg-muted-foreground/10" />
-          <div className="ml-auto h-3 w-16 animate-pulse bg-muted-foreground/10" />
+          <div className="h-3 w-1/5 animate-pulse rounded bg-muted-foreground/10" />
+          <div className="h-3 w-1/4 animate-pulse rounded bg-muted-foreground/10" />
+          <div className="h-3 w-1/6 animate-pulse rounded bg-muted-foreground/10" />
+          <div className="ml-auto h-3 w-16 animate-pulse rounded bg-muted-foreground/10" />
         </div>
       ))}
     </div>
@@ -174,8 +176,8 @@ export function Pagination({
 }) {
   if (pageCount <= 1) return null;
   return (
-    <div className="mt-5 flex items-center justify-between border-t border-border pt-4">
-      <p className="text-xs text-muted-foreground uppercase tracking-wider">
+    <div className="mt-5 flex items-center justify-between border-t border-border/60 pt-4 font-sans">
+      <p className="text-xs text-muted-foreground">
         Page {page} of {pageCount}
         {typeof total === "number" ? ` · ${total} total` : ""}
       </p>
@@ -183,14 +185,14 @@ export function Pagination({
         <button
           disabled={page === 1}
           onClick={() => onChange(page - 1)}
-          className="press border border-border px-4 py-2 text-[11px] uppercase tracking-wider disabled:opacity-30"
+          className="press rounded-xl border border-border px-4 py-2 text-xs font-medium disabled:opacity-30"
         >
           Previous
         </button>
         <button
           disabled={page >= pageCount}
           onClick={() => onChange(page + 1)}
-          className="press border border-border px-4 py-2 text-[11px] uppercase tracking-wider disabled:opacity-30"
+          className="press rounded-xl border border-border px-4 py-2 text-xs font-medium disabled:opacity-30"
         >
           Next
         </button>
@@ -201,8 +203,9 @@ export function Pagination({
 
 /** Download rows as a CSV file. */
 export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
-  if (!rows.length) return;
-  const headers = Object.keys(rows[0]);
+  const firstRow = rows[0];
+  if (!rows.length || !firstRow) return;
+  const headers = Object.keys(firstRow);
   const escape = (v: unknown) => {
     const s = v === null || v === undefined ? "" : String(v);
     return /[",\n]/.test(s) ? `"${s.replace(/"/g, '""')}"` : s;
@@ -219,3 +222,4 @@ export function downloadCsv(filename: string, rows: Record<string, unknown>[]) {
   a.click();
   URL.revokeObjectURL(url);
 }
+
