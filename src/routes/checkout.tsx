@@ -1,22 +1,16 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { useState, useEffect } from "react";
-import { ChevronDown, ChevronUp, ShieldCheck, ArrowLeft } from "lucide-react";
+import { createFileRoute, Link, useSearch } from "@tanstack/react-router";
+import { useState } from "react";
+import { ChevronDown, ChevronUp, ArrowLeft, ShieldCheck, Truck, Store } from "lucide-react";
 import { pageHead } from "@/components/site/PageHead";
 import { cartTotal, useCart } from "@/lib/cart";
 import { initiatePayfastCheckout } from "@/lib/payfast";
 
-// Payment mark assets approved by PayFast
+// Payment logos
 import payfastLogo from "@/assets/payfast-logo.svg.asset.json";
 import visaLogo from "@/assets/pay-visa.svg.asset.json";
 import mastercardLogo from "@/assets/pay-mastercard.svg.asset.json";
 import capitecLogo from "@/assets/pay-capitec.svg.asset.json";
 import appleLogo from "@/assets/pay-apple.svg.asset.json";
-import googleLogo from "@/assets/pay-google.svg.asset.json";
-import samsungLogo from "@/assets/pay-samsung.svg.asset.json";
-import instantEftLogo from "@/assets/pay-instant-eft.svg.asset.json";
-import snapscanLogo from "@/assets/pay-snapscan.svg.asset.json";
-import zapperLogo from "@/assets/pay-zapper.svg.asset.json";
-import payflexLogo from "@/assets/payflex-logo.svg.asset.json";
 
 export const Route = createFileRoute("/checkout")({
   head: () => pageHead("Checkout — Black Monarchy", "Secure checkout powered by PayFast."),
@@ -50,17 +44,20 @@ const PROMO_CODES: Record<string, number> = {
 
 export default function CheckoutPage() {
   const items = useCart();
+  const search = useSearch({ strict: false }) as { status?: string; orderId?: string };
+  const paymentStatus = search.status;
+  const orderParam = search.orderId;
+
   const [summaryOpen, setSummaryOpen] = useState(true);
   const [deliveryMethod, setDeliveryMethod] = useState<DeliveryMethod>("courier_guy");
 
   // Contact fields
   const [email, setEmail] = useState("");
-  const [marketingConsent, setMarketingConsent] = useState(true);
-
-  // Delivery fields
+  const [phone, setPhone] = useState("");
   const [firstName, setFirstName] = useState("");
   const [lastName, setLastName] = useState("");
-  const [phone, setPhone] = useState("");
+
+  // Courier Guy Address
   const [address, setAddress] = useState("");
   const [apartment, setApartment] = useState("");
   const [suburb, setSuburb] = useState("");
@@ -68,66 +65,83 @@ export default function CheckoutPage() {
   const [province, setProvince] = useState("Gauteng");
   const [postalCode, setPostalCode] = useState("");
 
-  // PAXI specific
+  // PEP PAXI Address
   const [paxiStore, setPaxiStore] = useState("");
+  const [paxiCode, setPaxiCode] = useState("");
 
-  // Discounts
+  // Discount code
   const [discountCode, setDiscountCode] = useState("");
   const [appliedDiscount, setAppliedDiscount] = useState<{ code: string; percent: number } | null>(null);
   const [discountError, setDiscountError] = useState("");
 
-  // Status
+  const [formError, setFormError] = useState("");
   const [isProcessing, setIsProcessing] = useState(false);
-  const [paymentStatus, setPaymentStatus] = useState<string | null>(null);
-  const [orderParam, setOrderParam] = useState<string | null>(null);
-
-  useEffect(() => {
-    if (typeof window !== "undefined") {
-      const urlParams = new URLSearchParams(window.location.search);
-      const status = urlParams.get("status");
-      const order = urlParams.get("orderId");
-      if (status) setPaymentStatus(status);
-      if (order) setOrderParam(order);
-    }
-  }, []);
 
   const subtotal = cartTotal(items);
-  const shippingFee = subtotal >= 1500 ? 0 : DELIVERY_RATES[deliveryMethod].price;
-  const discountAmount = appliedDiscount ? subtotal * appliedDiscount.percent : 0;
-  const finalTotal = Math.max(0, subtotal - discountAmount + shippingFee);
+  const discountAmount = appliedDiscount ? Math.round(subtotal * appliedDiscount.percent) : 0;
+  const discountedSubtotal = Math.max(0, subtotal - discountAmount);
+  const selectedDelivery = DELIVERY_RATES[deliveryMethod];
+  const shippingFee = discountedSubtotal >= 1500 ? 0 : selectedDelivery.price;
+  const finalTotal = discountedSubtotal + shippingFee;
 
   const applyDiscount = () => {
     setDiscountError("");
-    const clean = discountCode.trim().toUpperCase();
-    if (!clean) return;
-    if (PROMO_CODES[clean]) {
-      setAppliedDiscount({ code: clean, percent: PROMO_CODES[clean] });
+    const cleaned = discountCode.trim().toUpperCase();
+    if (!cleaned) return;
+    const rate = PROMO_CODES[cleaned];
+    if (rate !== undefined) {
+      setAppliedDiscount({ code: cleaned, percent: rate });
     } else {
-      setDiscountError("Invalid code");
+      setDiscountError("Invalid promo code");
     }
   };
 
   const handleCheckout = () => {
-    if (items.length === 0) return;
+    setFormError("");
+
+    if (!email.trim() || !email.includes("@")) {
+      setFormError("Please enter a valid email address.");
+      return;
+    }
+    if (!phone.trim()) {
+      setFormError("Please enter your mobile phone number for delivery notifications.");
+      return;
+    }
+    if (!firstName.trim() || !lastName.trim()) {
+      setFormError("Please provide your first and last name.");
+      return;
+    }
+
+    if (deliveryMethod === "courier_guy") {
+      if (!address.trim() || !city.trim() || !postalCode.trim()) {
+        setFormError("Please provide your full delivery address, city, and postal code for The Courier Guy.");
+        return;
+      }
+    } else {
+      if (!paxiStore.trim()) {
+        setFormError("Please provide your nearest PEP store name or PAXI collection code.");
+        return;
+      }
+    }
+
     setIsProcessing(true);
 
     const orderId = `BM-${Date.now().toString().slice(-6)}`;
-    const summary = items.map((i) => `${i.name}${i.size ? ` (${i.size})` : ""} x${i.qty}`).join(", ");
+    const summary = items.map((i) => `${i.qty}x ${i.name}${i.size ? ` (${i.size})` : ""}`).join(", ");
 
     try {
-      const existing = JSON.parse(localStorage.getItem("bm_admin_orders") || "[]");
+      const existing = JSON.parse(localStorage.getItem("bm_admin_orders") || "[]") as Array<Record<string, unknown>>;
       const newOrder = {
         id: orderId,
-        order_number: orderId,
         created_at: new Date().toISOString(),
-        customer_name: `${firstName || "Customer"} ${lastName || "Guest"}`.trim(),
-        customer_email: email || "customer@blackmonarchy.com",
-        customer_phone: phone || "+27 00 000 0000",
+        customer_name: `${firstName} ${lastName}`.trim(),
+        customer_email: email,
+        customer_phone: phone,
         delivery_method: deliveryMethod === "courier_guy" ? "The Courier Guy" : "PEP PAXI",
         shipping_address:
           deliveryMethod === "courier_guy"
-            ? `${address}, ${apartment ? `${apartment}, ` : ""}${suburb}, ${city}, ${province} ${postalCode}`
-            : `PEP PAXI: ${paxiStore}, ${city}, ${province}`,
+            ? `${address}, ${apartment ? `${apartment}, ` : ""}${suburb ? `${suburb}, ` : ""}${city}, ${province} ${postalCode}`
+            : `PEP PAXI: ${paxiStore}${paxiCode ? ` (${paxiCode})` : ""}, ${city || province}`,
         items: items.map((i) => ({
           name: i.name,
           size: i.size || "Standard",
@@ -140,17 +154,19 @@ export default function CheckoutPage() {
       };
       localStorage.setItem("bm_admin_orders", JSON.stringify([newOrder, ...existing]));
     } catch {
-      // Ignore local storage error
+      // Local storage fallback
     }
 
-    initiatePayfastCheckout({
+    const checkoutPayload: Parameters<typeof initiatePayfastCheckout>[0] = {
       amount: finalTotal,
       itemName: `Black Monarchy: ${summary}`,
       orderId,
-      email: email || undefined,
-      firstName: firstName || undefined,
-      lastName: lastName || undefined,
-    });
+    };
+    if (email) checkoutPayload.email = email;
+    if (firstName) checkoutPayload.firstName = firstName;
+    if (lastName) checkoutPayload.lastName = lastName;
+
+    initiatePayfastCheckout(checkoutPayload);
   };
 
   if (items.length === 0 && !paymentStatus) {
@@ -183,7 +199,7 @@ export default function CheckoutPage() {
         <div className="mb-8 border border-primary bg-primary/5 p-6 text-foreground">
           <p className="font-serif text-lg font-semibold uppercase tracking-wider">Payment Received</p>
           <p className="mt-2 text-sm text-muted-foreground">
-            Your PayFast payment simulation for order {orderParam ?? ""} was received. We have logged your order.
+            Your PayFast payment for order {orderParam ?? ""} was received. We have logged your order.
           </p>
         </div>
       )}
@@ -242,7 +258,7 @@ export default function CheckoutPage() {
             <div className="mt-4 flex gap-2">
               <input
                 type="text"
-                placeholder="Discount code or gift card"
+                placeholder="Discount code"
                 value={discountCode}
                 onChange={(e) => setDiscountCode(e.target.value)}
                 className="h-11 flex-1 border border-border bg-background px-3 text-xs tracking-wider uppercase placeholder:normal-case placeholder:tracking-normal placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
@@ -275,7 +291,7 @@ export default function CheckoutPage() {
                 </div>
               )}
               <div className="flex justify-between text-muted-foreground">
-                <span>Shipping</span>
+                <span>Shipping ({selectedDelivery.name})</span>
                 <span className="font-medium text-foreground">
                   {shippingFee === 0 ? "FREE" : rand(shippingFee)}
                 </span>
@@ -289,245 +305,259 @@ export default function CheckoutPage() {
         )}
       </section>
 
-      {/* Express Checkout */}
-      <section className="mt-8">
-        <p className="text-center text-xs uppercase tracking-widest text-muted-foreground">Express checkout</p>
-        <div className="mt-3 grid grid-cols-2 gap-2.5 sm:grid-cols-3">
-          <button
-            type="button"
-            onClick={handleCheckout}
-            className="press flex h-12 items-center justify-center gap-2 rounded border border-border bg-[#0082c3] px-3 text-xs font-bold text-white hover:opacity-90"
-          >
-            <img src={capitecLogo.url} alt="Capitec Pay" className="h-5 w-auto brightness-0 invert" />
-            <span>Capitec Pay</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleCheckout}
-            className="press flex h-12 items-center justify-center gap-2 rounded border border-foreground bg-black px-3 text-xs font-bold text-white hover:opacity-90 dark:border-border"
-          >
-            <img src={appleLogo.url} alt="Apple Pay" className="h-5 w-auto brightness-0 invert" />
-            <span>Pay</span>
-          </button>
-          <button
-            type="button"
-            onClick={handleCheckout}
-            className="press col-span-2 flex h-12 items-center justify-center gap-2 rounded border border-border bg-card px-3 text-xs font-bold text-foreground hover:bg-muted sm:col-span-1"
-          >
-            <img src={googleLogo.url} alt="Google Pay" className="h-4 w-auto" />
-            <span>PayFast</span>
-          </button>
-        </div>
-
-        <div className="relative my-7 text-center">
-          <div className="absolute inset-0 flex items-center">
-            <div className="w-full border-t border-border" />
-          </div>
-          <span className="relative bg-background px-3 text-[11px] uppercase tracking-widest text-muted-foreground">
-            OR
-          </span>
-        </div>
-      </section>
-
-      {/* Contact */}
-      <section className="space-y-3">
-        <div className="flex items-center justify-between">
-          <h2 className="text-sm font-bold uppercase tracking-wider">Contact</h2>
-          <Link to="/profile" className="text-xs text-muted-foreground underline hover:text-foreground">
-            Sign in
-          </Link>
-        </div>
-        <input
-          type="email"
-          placeholder="Email address"
-          required
-          value={email}
-          onChange={(e) => setEmail(e.target.value)}
-          className="h-11 w-full border border-border bg-background px-3.5 text-xs text-foreground placeholder:text-muted-foreground focus:border-foreground focus:outline-none"
-        />
-        <label className="flex items-center gap-2 text-xs text-muted-foreground cursor-pointer">
-          <input
-            type="checkbox"
-            checked={marketingConsent}
-            onChange={(e) => setMarketingConsent(e.target.checked)}
-            className="accent-foreground size-4"
-          />
-          <span>Email me with news and limited collection drops</span>
-        </label>
-      </section>
-
-      {/* Delivery */}
+      {/* Customer Contact */}
       <section className="mt-8 space-y-4">
-        <h2 className="text-sm font-bold uppercase tracking-wider">Delivery</h2>
+        <h2 className="font-serif text-lg font-semibold uppercase tracking-wider">Contact</h2>
+        <div className="space-y-3">
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-muted-foreground">Email Address</label>
+            <input
+              type="email"
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="you@domain.co.za"
+              className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-muted-foreground">Mobile Phone (for delivery SMS)</label>
+            <input
+              type="tel"
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
+              placeholder="082 123 4567"
+              className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+            />
+          </div>
+        </div>
+      </section>
 
-        <div className="grid grid-cols-1 gap-2.5 sm:grid-cols-2">
-          {(["courier_guy", "pep_paxi"] as DeliveryMethod[]).map((method) => {
-            const opt = DELIVERY_RATES[method];
-            const isSelected = deliveryMethod === method;
-            return (
-              <button
-                key={method}
-                type="button"
-                onClick={() => setDeliveryMethod(method)}
-                className={`press flex flex-col justify-between border p-3.5 text-left transition-colors ${
-                  isSelected ? "border-foreground bg-accent/40" : "border-border bg-background"
-                }`}
-              >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <span className="text-xs font-bold uppercase tracking-wider">{opt.name}</span>
-                    <span className="text-xs font-semibold">{rand(opt.price)}</span>
-                  </div>
-                  <p className="mt-1 text-[11px] text-muted-foreground">{opt.description}</p>
+      {/* Delivery Method Picker */}
+      <section className="mt-8 space-y-4">
+        <div className="flex items-center justify-between">
+          <h2 className="font-serif text-lg font-semibold uppercase tracking-wider">Delivery Method</h2>
+          <span className="text-[11px] text-muted-foreground">South Africa only</span>
+        </div>
+
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          {/* The Courier Guy */}
+          <button
+            type="button"
+            onClick={() => setDeliveryMethod("courier_guy")}
+            className={`press flex flex-col justify-between border p-4 text-left transition-all ${
+              deliveryMethod === "courier_guy"
+                ? "border-foreground bg-foreground/5 shadow-sm"
+                : "border-border hover:border-foreground/40"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Truck className="size-4" />
+                  <span className="text-xs font-bold uppercase tracking-wider">The Courier Guy</span>
                 </div>
-                <p className="mt-2 text-[10px] uppercase tracking-wider text-muted-foreground">{opt.eta}</p>
-              </button>
-            );
-          })}
-        </div>
+                <span className="font-serif text-xs font-bold">R 100.00</span>
+              </div>
+              <p className="mt-2 text-[11px] text-muted-foreground">Door-to-door courier · 2–4 business days</p>
+            </div>
+            <p className="mt-3 text-[10px] text-muted-foreground">Delivered directly to your home or office address</p>
+          </button>
 
-        <div className="grid grid-cols-2 gap-2.5">
-          <input
-            type="text"
-            placeholder="First name"
-            value={firstName}
-            onChange={(e) => setFirstName(e.target.value)}
-            className="h-11 border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-          />
-          <input
-            type="text"
-            placeholder="Last name"
-            value={lastName}
-            onChange={(e) => setLastName(e.target.value)}
-            className="h-11 border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-          />
+          {/* PEP PAXI */}
+          <button
+            type="button"
+            onClick={() => setDeliveryMethod("pep_paxi")}
+            className={`press flex flex-col justify-between border p-4 text-left transition-all ${
+              deliveryMethod === "pep_paxi"
+                ? "border-foreground bg-foreground/5 shadow-sm"
+                : "border-border hover:border-foreground/40"
+            }`}
+          >
+            <div>
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <Store className="size-4" />
+                  <span className="text-xs font-bold uppercase tracking-wider">PEP PAXI</span>
+                </div>
+                <span className="font-serif text-xs font-bold">R 60.00</span>
+              </div>
+              <p className="mt-2 text-[11px] text-muted-foreground">Counter-to-counter · 7–9 business days</p>
+            </div>
+            <p className="mt-3 text-[10px] text-muted-foreground">Collect at your nearest PEP store with SMS pin</p>
+          </button>
         </div>
+      </section>
 
-        <input
-          type="tel"
-          placeholder={deliveryMethod === "pep_paxi" ? "Mobile Phone (Required for PEP SMS PIN)" : "Phone number"}
-          required
-          value={phone}
-          onChange={(e) => setPhone(e.target.value)}
-          className="h-11 w-full border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-        />
+      {/* Shipping Address Inputs */}
+      <section className="mt-8 space-y-4">
+        <h2 className="font-serif text-lg font-semibold uppercase tracking-wider">
+          {deliveryMethod === "courier_guy" ? "Delivery Address" : "PEP Store Collection Point"}
+        </h2>
+
+        <div className="grid grid-cols-2 gap-3">
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-muted-foreground">First Name</label>
+            <input
+              type="text"
+              value={firstName}
+              onChange={(e) => setFirstName(e.target.value)}
+              className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+            />
+          </div>
+          <div>
+            <label className="block text-xs uppercase tracking-wider text-muted-foreground">Last Name</label>
+            <input
+              type="text"
+              value={lastName}
+              onChange={(e) => setLastName(e.target.value)}
+              className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+            />
+          </div>
+        </div>
 
         {deliveryMethod === "courier_guy" ? (
-          <>
-            <input
-              type="text"
-              placeholder="Street address (House / Building / Street)"
-              value={address}
-              onChange={(e) => setAddress(e.target.value)}
-              className="h-11 w-full border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-            />
-            <input
-              type="text"
-              placeholder="Apartment, suite, unit (optional)"
-              value={apartment}
-              onChange={(e) => setApartment(e.target.value)}
-              className="h-11 w-full border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-            />
-            <div className="grid grid-cols-3 gap-2.5">
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-muted-foreground">Street Address</label>
               <input
                 type="text"
-                placeholder="Suburb"
-                value={suburb}
-                onChange={(e) => setSuburb(e.target.value)}
-                className="h-11 border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-              />
-              <input
-                type="text"
-                placeholder="City"
-                value={city}
-                onChange={(e) => setCity(e.target.value)}
-                className="h-11 border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-              />
-              <input
-                type="text"
-                placeholder="Postal code"
-                value={postalCode}
-                onChange={(e) => setPostalCode(e.target.value)}
-                className="h-11 border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
+                value={address}
+                onChange={(e) => setAddress(e.target.value)}
+                placeholder="123 Monarchy Way"
+                className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
               />
             </div>
-          </>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">Apartment / Suite</label>
+                <input
+                  type="text"
+                  value={apartment}
+                  onChange={(e) => setApartment(e.target.value)}
+                  placeholder="Unit 4B (Optional)"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">Suburb</label>
+                <input
+                  type="text"
+                  value={suburb}
+                  onChange={(e) => setSuburb(e.target.value)}
+                  placeholder="Sandton"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+            </div>
+            <div className="grid grid-cols-3 gap-3">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">City</label>
+                <input
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="Johannesburg"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">Province</label>
+                <select
+                  value={province}
+                  onChange={(e) => setProvince(e.target.value)}
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-2 text-xs focus:border-foreground focus:outline-none"
+                >
+                  <option value="Gauteng">Gauteng</option>
+                  <option value="Western Cape">Western Cape</option>
+                  <option value="KwaZulu-Natal">KwaZulu-Natal</option>
+                  <option value="Eastern Cape">Eastern Cape</option>
+                  <option value="Free State">Free State</option>
+                  <option value="Mpumalanga">Mpumalanga</option>
+                  <option value="Limpopo">Limpopo</option>
+                  <option value="North West">North West</option>
+                  <option value="Northern Cape">Northern Cape</option>
+                </select>
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">Postal Code</label>
+                <input
+                  type="text"
+                  value={postalCode}
+                  onChange={(e) => setPostalCode(e.target.value)}
+                  placeholder="2196"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+            </div>
+          </div>
         ) : (
-          <div className="space-y-2.5">
-            <input
-              type="text"
-              placeholder="Nearest PEP Store name & 6-digit PAXI Code (e.g. PEP Mall of Africa - P1042)"
-              value={paxiStore}
-              onChange={(e) => setPaxiStore(e.target.value)}
-              className="h-11 w-full border border-border bg-background px-3.5 text-xs focus:border-foreground focus:outline-none"
-            />
+          <div className="space-y-3">
+            <div>
+              <label className="block text-xs uppercase tracking-wider text-muted-foreground">PEP Store Name & Location</label>
+              <input
+                type="text"
+                value={paxiStore}
+                onChange={(e) => setPaxiStore(e.target.value)}
+                placeholder="e.g. PEP Mall of Africa / PEP Rosebank"
+                className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+              />
+            </div>
+            <div className="grid grid-cols-2 gap-3">
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">PAXI Collection Code (Optional)</label>
+                <input
+                  type="text"
+                  value={paxiCode}
+                  onChange={(e) => setPaxiCode(e.target.value)}
+                  placeholder="e.g. P1234"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+              <div>
+                <label className="block text-xs uppercase tracking-wider text-muted-foreground">Town / City</label>
+                <input
+                  type="text"
+                  value={city}
+                  onChange={(e) => setCity(e.target.value)}
+                  placeholder="e.g. Midrand"
+                  className="mt-1.5 h-11 w-full border border-border bg-background px-3 text-sm focus:border-foreground focus:outline-none"
+                />
+              </div>
+            </div>
             <p className="text-[11px] text-muted-foreground">
-              You will receive an SMS from PEP PAXI with your collection PIN once your parcel arrives at your chosen store.
+              You will receive an SMS from PAXI with your collection OTP when the parcel arrives at your chosen PEP store.
             </p>
           </div>
         )}
       </section>
 
-      {/* Payment Options PayFast Approves */}
-      <section className="mt-8 space-y-4">
-        <div>
-          <h2 className="text-sm font-bold uppercase tracking-wider">Payment</h2>
-          <p className="mt-1 text-xs text-muted-foreground">
-            All transactions are secure, encrypted, and processed by PayFast South Africa.
-          </p>
+      {/* PayFast Payment Portal Notice & Proceed */}
+      <section className="mt-10 border border-border bg-card/40 p-5 sm:p-6">
+        <div className="flex items-center justify-between border-b border-border pb-4">
+          <div className="flex items-center gap-2">
+            <ShieldCheck className="size-4 text-emerald-600 dark:text-emerald-400" />
+            <span className="text-xs font-bold uppercase tracking-wider">PayFast Secure Checkout</span>
+          </div>
+          <img src={payfastLogo.url} alt="PayFast" className="h-4 w-auto" />
         </div>
 
-        <div className="border border-border bg-card/50 p-4 space-y-4 sm:p-5">
-          <div className="flex items-center justify-between border-b border-border pb-3">
-            <div className="flex items-center gap-2">
-              <ShieldCheck className="size-4 text-emerald-500" />
-              <span className="text-xs font-bold uppercase tracking-wider">PayFast Secure Checkout</span>
-            </div>
-            <img src={payfastLogo.url} alt="PayFast" className="h-4 w-auto" />
-          </div>
-
-          <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 text-xs">
-            <div className="space-y-1.5 border border-border/80 bg-background/50 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Credit & Cheque Cards</p>
-              <div className="flex items-center gap-2">
-                <img src={visaLogo.url} alt="Visa" className="h-4 w-auto" />
-                <img src={mastercardLogo.url} alt="Mastercard" className="h-4 w-auto" />
-                <span className="text-[10px] text-muted-foreground">Visa, Mastercard, Amex</span>
-              </div>
-            </div>
-
-            <div className="space-y-1.5 border border-border/80 bg-background/50 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Instant EFT / Capitec</p>
-              <div className="flex items-center gap-2">
-                <img src={capitecLogo.url} alt="Capitec Pay" className="h-4 w-auto" />
-                <img src={instantEftLogo.url} alt="Instant EFT" className="h-3.5 w-auto" />
-                <span className="text-[10px] text-muted-foreground">FNB, Standard, Absa, Nedbank</span>
-              </div>
-            </div>
-
-            <div className="space-y-1.5 border border-border/80 bg-background/50 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">Mobile Wallets</p>
-              <div className="flex items-center gap-2">
-                <img src={appleLogo.url} alt="Apple Pay" className="h-4 w-auto" />
-                <img src={googleLogo.url} alt="Google Pay" className="h-3.5 w-auto" />
-                <img src={samsungLogo.url} alt="Samsung Pay" className="h-3.5 w-auto" />
-              </div>
-            </div>
-
-            <div className="space-y-1.5 border border-border/80 bg-background/50 p-3">
-              <p className="text-[11px] font-semibold uppercase tracking-wider text-muted-foreground">QR Apps & Payflex</p>
-              <div className="flex items-center gap-2">
-                <img src={snapscanLogo.url} alt="SnapScan" className="h-4 w-auto" />
-                <img src={zapperLogo.url} alt="Zapper" className="h-4 w-auto" />
-                <img src={payflexLogo.url} alt="Payflex" className="h-3.5 w-auto" />
-              </div>
-            </div>
-          </div>
-
-          <p className="text-[11px] text-muted-foreground">
-            After clicking &ldquo;Pay with PayFast&rdquo;, you will be securely redirected to PayFast to choose your preferred payment method from the options above.
-          </p>
+        <div className="mt-4 flex flex-wrap items-center gap-2">
+          <img src={visaLogo.url} alt="Visa" className="h-3.5 w-auto" />
+          <img src={mastercardLogo.url} alt="Mastercard" className="h-3.5 w-auto" />
+          <img src={capitecLogo.url} alt="Capitec Pay" className="h-3.5 w-auto" />
+          <img src={appleLogo.url} alt="Apple Pay" className="h-3.5 w-auto" />
+          <span className="text-[11px] text-muted-foreground">Instant EFT, Samsung Pay, Zapper, SnapScan</span>
         </div>
+
+        <p className="mt-3 text-xs text-muted-foreground">
+          When you click below, you will be securely redirected to PayFast&apos;s encrypted payment gateway to choose your preferred payment method and complete your purchase.
+        </p>
+
+        {formError && (
+          <div className="mt-4 border border-destructive/50 bg-destructive/10 p-3 text-xs text-destructive">
+            {formError}
+          </div>
+        )}
 
         <button
           type="button"
@@ -541,4 +571,5 @@ export default function CheckoutPage() {
     </div>
   );
 }
+
 
