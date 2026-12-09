@@ -98,6 +98,8 @@ function ProductPage() {
         <div className="mt-2">
           <PayflexNote total={product.price} />
         </div>
+
+        {/* Size Selection */}
         <fieldset className="mt-5">
           <legend className="mb-2 text-xs font-semibold uppercase tracking-[0.2em]">Size</legend>
           <div className="flex flex-wrap gap-2">
@@ -116,16 +118,17 @@ function ProductPage() {
             ))}
           </div>
         </fieldset>
+
+        {/* Payment Badges */}
         <div className="mt-5">
           <PaymentMethods />
         </div>
-        {product.description && (
-          <p className="mt-5 text-sm leading-relaxed text-muted-foreground">{product.description}</p>
-        )}
-        <div className="mt-8 flex gap-3">
+
+        {/* Actions: Add to Bag & View Bag */}
+        <div className="mt-6 flex items-center gap-3">
           <Button
             size="lg"
-            className="press h-12 flex-1 rounded-full text-sm uppercase tracking-widest"
+            className="press h-12 flex-1 rounded-full px-4 text-xs font-medium uppercase tracking-wider truncate sm:text-sm"
             disabled={!size}
             onClick={() => {
               if (!size) return;
@@ -153,12 +156,20 @@ function ProductPage() {
           </Button>
           <Link
             to="/cart"
-            className="press inline-flex h-12 items-center rounded-full border border-border px-6 text-sm uppercase tracking-widest text-muted-foreground hover:text-foreground"
+            className="press inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-border px-5 text-xs font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground sm:text-sm"
           >
             View Bag
           </Link>
         </div>
-        <div className="mt-10 border-t border-border pt-6 text-xs text-muted-foreground">
+
+        {/* Product Description: Moved below size & add to bag */}
+        {product.description && (
+          <div className="mt-6 border-t border-border pt-6">
+            <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
+          </div>
+        )}
+
+        <div className="mt-8 border-t border-border pt-6 text-xs text-muted-foreground">
           <p>Exodus Collection 24/25 · Limited production run</p>
           <p className="mt-1">Free standard courier within South Africa on orders over R1,500.</p>
         </div>
