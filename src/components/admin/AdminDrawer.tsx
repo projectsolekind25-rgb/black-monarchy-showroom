@@ -1,5 +1,5 @@
-import { ReactNode } from "react";
-import { X } from "lucide-react";
+import { ReactNode, useState } from "react";
+import { X, Upload, Link as LinkIcon, Trash2 } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 /** Slide-over panel with soft Apple-like curved corners and clean modern typography. */
@@ -110,6 +110,35 @@ export function Field({
   );
 }
 
+export function FieldTextarea({
+  label,
+  value,
+  onChange,
+  placeholder,
+  rows = 3,
+}: {
+  label: string;
+  value: string;
+  onChange: (v: string) => void;
+  placeholder?: string;
+  rows?: number;
+}) {
+  return (
+    <label className="block">
+      <span className="mb-1 block text-xs font-medium text-muted-foreground">
+        {label}
+      </span>
+      <textarea
+        rows={rows}
+        value={value}
+        placeholder={placeholder}
+        onChange={(e) => onChange(e.target.value)}
+        className={cn(fieldClass, "resize-none")}
+      />
+    </label>
+  );
+}
+
 export function DrawerToggle({
   label,
   checked,
@@ -197,3 +226,121 @@ export function GhostButton({
     </button>
   );
 }
+
+/** Dual-mode image selector: attach local photo or enter an image URL with live preview. */
+export function ImageUploadField({
+  value,
+  onChange,
+  label = "Garment Photography",
+}: {
+  value: string;
+  onChange: (url: string) => void;
+  label?: string;
+}) {
+  const [mode, setMode] = useState<"attach" | "link">("attach");
+  const [urlInput, setUrlInput] = useState(value && !value.startsWith("data:") ? value : "");
+
+  return (
+    <div className="space-y-2">
+      <div className="flex items-center justify-between">
+        <label className="text-xs font-medium text-muted-foreground">{label}</label>
+        <div className="flex rounded-lg border border-border bg-muted/40 p-0.5 text-[10px] font-medium">
+          <button
+            type="button"
+            onClick={() => setMode("attach")}
+            className={cn(
+              "flex items-center gap-1 rounded-md px-2 py-1 transition-colors",
+              mode === "attach" ? "bg-background text-foreground shadow-xs font-semibold" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <Upload className="size-3" /> Attach File
+          </button>
+          <button
+            type="button"
+            onClick={() => setMode("link")}
+            className={cn(
+              "flex items-center gap-1 rounded-md px-2 py-1 transition-colors",
+              mode === "link" ? "bg-background text-foreground shadow-xs font-semibold" : "text-muted-foreground hover:text-foreground"
+            )}
+          >
+            <LinkIcon className="size-3" /> Image Link
+          </button>
+        </div>
+      </div>
+
+      {mode === "attach" ? (
+        <label className="flex flex-col items-center justify-center rounded-xl border-2 border-dashed border-border p-4 text-center cursor-pointer transition-colors hover:border-foreground/40 bg-muted/10">
+          <Upload className="size-5 text-muted-foreground mb-1" />
+          <span className="text-xs font-semibold text-foreground">Attach photo from device</span>
+          <span className="text-[10px] text-muted-foreground mt-0.5">JPEG, PNG, WebP (camera roll or files)</span>
+          <input
+            type="file"
+            accept="image/*"
+            className="hidden"
+            onChange={(e) => {
+              const file = e.target.files?.[0];
+              if (!file) return;
+              const reader = new FileReader();
+              reader.onload = () => {
+                if (typeof reader.result === "string") {
+                  onChange(reader.result);
+                }
+              };
+              reader.readAsDataURL(file);
+            }}
+          />
+        </label>
+      ) : (
+        <div className="space-y-1.5">
+          <div className="flex gap-2">
+            <input
+              type="url"
+              placeholder="https://example.com/garment.jpg"
+              value={urlInput}
+              onChange={(e) => setUrlInput(e.target.value)}
+              className="flex-1 rounded-xl border border-border bg-background px-3 py-2 text-xs outline-none focus:border-foreground"
+            />
+            <button
+              type="button"
+              onClick={() => {
+                if (urlInput.trim()) onChange(urlInput.trim());
+              }}
+              className="rounded-xl border border-foreground bg-foreground px-3 py-2 text-xs font-semibold text-background hover:bg-background hover:text-foreground transition-colors"
+            >
+              Apply
+            </button>
+          </div>
+          <p className="text-[10px] text-muted-foreground">Paste direct web URL to an image asset.</p>
+        </div>
+      )}
+
+      {value && (
+        <div className="flex items-center gap-3 rounded-xl border border-border bg-card p-2.5">
+          <img
+            src={value}
+            alt="Preview"
+            className="size-12 rounded-lg object-cover border border-border shrink-0"
+          />
+          <div className="flex-1 min-w-0">
+            <p className="text-xs font-medium truncate">Selected Image</p>
+            <p className="text-[10px] text-muted-foreground font-mono truncate">
+              {value.startsWith("data:") ? "Device File Attachment" : value}
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              onChange("");
+              setUrlInput("");
+            }}
+            className="rounded-lg p-1.5 text-muted-foreground hover:text-destructive hover:bg-destructive/10 transition-colors"
+            title="Remove image"
+          >
+            <Trash2 className="size-4" />
+          </button>
+        </div>
+      )}
+    </div>
+  );
+}
+
