@@ -16,6 +16,7 @@ import appCss from "../styles.css?url";
 import displayFont from "@fontsource-variable/bricolage-grotesque/files/bricolage-grotesque-latin-wght-normal.woff2?url";
 import textFont from "@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2?url";
 import { SiteHeader, SiteFooter } from "../components/site/SiteChrome";
+import { CartDrawer } from "../components/site/CartDrawer";
 import { reportLovableError } from "../lib/lovable-error-reporting";
 import { SITE_BASE } from "../lib/site-base";
 
@@ -140,7 +141,9 @@ function RootComponent() {
         <Outlet />
       </main>
       {!isAdmin && <SiteFooter />}
+      {!isAdmin && <CartDrawer />}
     </QueryClientProvider>
   );
 }
+
 
