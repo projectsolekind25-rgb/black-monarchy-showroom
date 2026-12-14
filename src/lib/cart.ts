@@ -24,6 +24,7 @@ function load() {
     items = [];
   }
 }
+
 function save(next: CartItem[]) {
   items = next;
   localStorage.setItem(KEY, JSON.stringify(items));
@@ -42,6 +43,19 @@ export function addToCart(item: Omit<CartItem, "qty">) {
       : [...items, { ...item, qty: 1 }],
   );
 }
+
+export function updateQty(id: string, size: string | undefined, delta: number) {
+  load();
+  const found = items.find((i) => i.id === item.id && i.size === size);
+  if (!found) return;
+  const nextQty = found.qty + delta;
+  if (nextQty <= 0) {
+    removeFromCart(id, size);
+  } else {
+    save(items.map((i) => (i === found ? { ...i, qty: nextQty } : i)));
+  }
+}
+
 export function removeFromCart(id: string, size?: string) {
   load();
   save(items.filter((i) => !(i.id === id && i.size === size)));
@@ -61,4 +75,35 @@ export function useCart() {
     () => EMPTY,
   );
 }
+
+// Global slide-out drawer state
+let drawerOpen = false;
+const drawerListeners = new Set<() => void>();
+
+export function openCartDrawer() {
+  drawerOpen = true;
+  drawerListeners.forEach((l) => l());
+}
+
+export function closeCartDrawer() {
+  drawerOpen = false;
+  drawerListeners.forEach((l) => l());
+}
+
+export function setCartDrawerOpen(open: boolean) {
+  drawerOpen = open;
+  drawerListeners.forEach((l) => l());
+}
+
+export function useCartDrawer() {
+  return useSyncExternalStore(
+    (l) => {
+      drawerListeners.add(l);
+      return () => drawerListeners.delete(l);
+    },
+    () => drawerOpen,
+    () => false,
+  );
+}
+
 
