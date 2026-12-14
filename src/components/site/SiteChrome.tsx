@@ -1,7 +1,7 @@
 import { Link, useLocation } from "@tanstack/react-router";
 import { useState } from "react";
 import { Sheet, SheetContent, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
-import { cartCount, useCart } from "@/lib/cart";
+import { cartCount, useCart, openCartDrawer } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
@@ -49,11 +49,17 @@ function MenuBrandMark({ className = "" }: { className?: string }) {
   );
 }
 
-function CartLink({ isHero = false, isProduct = false }: { isHero?: boolean; isProduct?: boolean }) {
+function CartButton({ isHero = false, isProduct = false }: { isHero?: boolean; isProduct?: boolean }) {
   const count = cartCount(useCart());
   const linkCls = `press text-[13px] tracking-wide hover:opacity-80 ${isProduct ? "text-header-photo md:text-foreground" : isHero ? "text-white" : "text-foreground"}`;
+
   return (
-    <Link to="/cart" className={`${linkCls} relative`} aria-label={`Cart, ${count} items`}>
+    <button
+      type="button"
+      onClick={openCartDrawer}
+      className={`${linkCls} relative`}
+      aria-label={`Open shopping bag, ${count} items`}
+    >
       <BagIcon className="size-5" />
       {count > 0 && (
         <span
@@ -64,7 +70,7 @@ function CartLink({ isHero = false, isProduct = false }: { isHero?: boolean; isP
           {count}
         </span>
       )}
-    </Link>
+    </button>
   );
 }
 
@@ -89,7 +95,7 @@ export function SiteHeader() {
             </SheetTrigger>
             <SheetContent side="left" className="w-[86vw] max-w-sm border-border p-5 pt-8">
               <SheetTitle className="sr-only">Menu</SheetTitle>
-              
+
               {/* Brand logo & text inside the slide-out menu */}
               <Link
                 to="/"
@@ -104,19 +110,43 @@ export function SiteHeader() {
                 <Link to="/" onClick={close} className={itemCls}>Home</Link>
                 <p className={groupCls}>Collections</p>
                 {COLLECTIONS.map((c) => (
-                  <Link key={c.slug} to="/collections/$collection" params={{ collection: c.slug }} onClick={close} className={itemCls}>
-                    {c.label}<span className="ml-2 text-xs text-muted-foreground">{c.name}</span>
+                  <Link
+                    key={c.slug}
+                    to="/collections/$collection"
+                    params={{ collection: c.slug }}
+                    onClick={close}
+                    className={itemCls}
+                  >
+                    {c.label}
+                    <span className="ml-2 text-xs text-muted-foreground">{c.name}</span>
                   </Link>
                 ))}
                 <p className={groupCls}>Shop</p>
                 {CATEGORIES.map((c) => (
-                  <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} onClick={close} className={itemCls}>{c.name}</Link>
+                  <Link
+                    key={c.slug}
+                    to="/shop/$category"
+                    params={{ category: c.slug }}
+                    onClick={close}
+                    className={itemCls}
+                  >
+                    {c.name}
+                  </Link>
                 ))}
                 <p className={groupCls}>More</p>
                 <Link to="/about" onClick={close} className={itemCls}>About</Link>
                 <Link to="/wishlist" onClick={close} className={itemCls}>Wishlist</Link>
                 <Link to="/profile" onClick={close} className={itemCls}>Profile</Link>
-                <Link to="/cart" onClick={close} className={itemCls}>Cart</Link>
+                <button
+                  type="button"
+                  onClick={() => {
+                    close();
+                    openCartDrawer();
+                  }}
+                  className={`w-full text-left ${itemCls}`}
+                >
+                  Bag
+                </button>
                 <Link to="/admin" onClick={close} className={itemCls}>Admin</Link>
               </nav>
             </SheetContent>
@@ -132,9 +162,13 @@ export function SiteHeader() {
 
         <div className="flex items-center gap-5 justify-self-end">
           <ThemeToggle className={rightCls} />
-          <Link to="/wishlist" className={`press ${rightCls} hidden md:inline`} aria-label="Wishlist"><HeartIcon className="size-5" /></Link>
-          <Link to="/profile" className={`press ${rightCls} hidden md:inline`} aria-label="Profile"><UserIcon className="size-5" /></Link>
-          <CartLink isHero={isHero} isProduct={isProduct} />
+          <Link to="/wishlist" className={`press ${rightCls} hidden md:inline`} aria-label="Wishlist">
+            <HeartIcon className="size-5" />
+          </Link>
+          <Link to="/profile" className={`press ${rightCls} hidden md:inline`} aria-label="Profile">
+            <UserIcon className="size-5" />
+          </Link>
+          <CartButton isHero={isHero} isProduct={isProduct} />
         </div>
       </div>
     </header>
@@ -160,7 +194,13 @@ export function SiteFooter() {
         <ul className="flex gap-6">
           {items.map(({ href, label, Icon }) => (
             <li key={label}>
-              <a href={href} target="_blank" rel="noreferrer" aria-label={label} className="press block text-muted-foreground hover:text-foreground">
+              <a
+                href={href}
+                target="_blank"
+                rel="noreferrer"
+                aria-label={label}
+                className="press block text-muted-foreground hover:text-foreground"
+              >
                 <Icon className="size-5" />
               </a>
             </li>
