@@ -1,11 +1,11 @@
 import { useState } from "react";
-import { createFileRoute, Link, notFound } from "@tanstack/react-router";
+import { createFileRoute, notFound } from "@tanstack/react-router";
 import { Check } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { pageHead } from "@/components/site/PageHead";
 import { PaymentLogos, PaymentMethods, PayflexNote } from "@/components/site/PaymentBadges";
 import { getProduct, formatRand, productImages } from "@/lib/products";
-import { addToCart } from "@/lib/cart";
+import { addToCart, openCartDrawer } from "@/lib/cart";
 
 export const Route = createFileRoute("/products/$slug")({
   loader: ({ params }) => {
@@ -142,6 +142,7 @@ function ProductPage() {
               });
               setAdded(true);
               setTimeout(() => setAdded(false), 2400);
+              openCartDrawer();
             }}
           >
             {added ? (
@@ -154,15 +155,16 @@ function ProductPage() {
               "Select a Size"
             )}
           </Button>
-          <Link
-            to="/cart"
+          <button
+            type="button"
+            onClick={openCartDrawer}
             className="press inline-flex h-12 shrink-0 items-center justify-center whitespace-nowrap rounded-full border border-border px-5 text-xs font-medium uppercase tracking-wider text-muted-foreground hover:text-foreground sm:text-sm"
           >
             View Bag
-          </Link>
+          </button>
         </div>
 
-        {/* Product Description: Moved below size & add to bag */}
+        {/* Product Description */}
         {product.description && (
           <div className="mt-6 border-t border-border pt-6">
             <p className="text-sm leading-relaxed text-muted-foreground">{product.description}</p>
@@ -177,5 +179,6 @@ function ProductPage() {
     </div>
   );
 }
+
 
 
