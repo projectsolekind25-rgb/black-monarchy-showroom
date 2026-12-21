@@ -74,7 +74,6 @@ export default function Index() {
           <div className="mt-2.5 flex items-center gap-3">
             <span className="h-px w-6 bg-border sm:w-8" />
             <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:text-[10px]">
-              Exodus 24/25
             </span>
             <span className="h-px w-6 bg-border sm:w-8" />
           </div>
