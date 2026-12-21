@@ -30,27 +30,27 @@ export default function Index() {
         {/* Subtle dark vignette only in dark mode; zero white fog in light mode */}
         <div className="pointer-events-none absolute inset-0 hidden dark:block dark:bg-linear-to-t dark:from-black/70 dark:via-black/20 dark:to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 md:px-8 md:pb-16">
+        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-8 md:px-8 md:pb-12">
           <p className="rise text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-4 font-serif text-[14vw] font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm md:text-[8.5vw] lg:text-[7.5rem]">
+          <h1 className="rise mt-2 sm:mt-3 font-serif text-[14vw] font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm md:text-[8.5vw] lg:text-[7.5rem]">
             Exodus
           </h1>
           <Link
             to="/collections/$collection"
             params={{ collection: CURRENT_COLLECTION.slug }}
-            className="press rise mt-8 inline-flex h-12 items-center rounded-full bg-white px-7 text-sm font-medium text-black transition-transform hover:opacity-90"
+            className="press rise mt-5 sm:mt-6 inline-flex h-11 sm:h-12 items-center rounded-full bg-white px-6 sm:px-7 text-sm font-medium text-black transition-transform hover:opacity-90"
           >
             Shop Current Collection
           </Link>
         </div>
       </section>
 
-      {/* 2. Editorial Interlude: Logo + Slogan */}
+      {/* 2. Editorial Interlude: Logo + Slogan (tightened vertical spacing) */}
       <section
         aria-label="Brand manifesto"
-        className="relative border-y border-border/60 bg-background py-16 text-center sm:py-20 md:py-24"
+        className="relative border-y border-border/60 bg-background py-8 text-center sm:py-10 md:py-12"
       >
         <div className="mx-auto flex max-w-xl flex-col items-center px-5">
           <img
@@ -60,25 +60,28 @@ export default function Index() {
             height={48}
             loading="lazy"
             decoding="async"
-            className="size-11 object-contain opacity-90 dark:invert sm:size-12"
+            className="size-9 object-contain opacity-90 dark:invert sm:size-10"
           />
 
-          <h2 className="mt-6 font-serif text-xl font-normal uppercase tracking-[0.22em] text-foreground sm:text-2xl md:text-3xl">
+          <h2 className="mt-3.5 font-serif text-lg font-normal uppercase tracking-[0.22em] text-foreground sm:text-2xl md:text-3xl">
             Now Everything Changes
           </h2>
 
-          <div className="mt-4 flex items-center gap-3">
-            <span className="h-px w-8 bg-border" />
-            <span className="text-[10px] uppercase tracking-[0.3em] text-muted-foreground">
-              Exodus 24/25 
+          <div className="mt-2.5 flex items-center gap-3">
+            <span className="h-px w-6 bg-border sm:w-8" />
+            <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:text-[10px]">
+              Exodus 24/25
             </span>
-            <span className="h-px w-8 bg-border" />
+            <span className="h-px w-6 bg-border sm:w-8" />
           </div>
         </div>
       </section>
 
-      {/* 3. Framed Category Grid with Outlines */}
-      <section aria-label="Shop by category" className="mx-auto max-w-[1440px] px-5 py-12 md:px-8 md:py-16">
+      {/* 3. Framed Category Grid with Outlines (tightened top spacing) */}
+      <section
+        aria-label="Shop by category"
+        className="mx-auto max-w-[1440px] px-5 pt-6 pb-12 sm:pt-8 sm:pb-14 md:px-8 md:pt-10 md:pb-16"
+      >
         <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {CATEGORIES.map((c) => (
             <div
@@ -112,7 +115,7 @@ export default function Index() {
 
       {/* 4. Brand Story */}
       <section aria-label="About Black Monarchy" className="border-t border-border bg-background">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-24 md:grid-cols-12 md:px-8">
+        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-24">
           <ImageSlot ratio="4/5" label="About" className="md:col-span-7" />
           <div className="md:col-span-4 md:col-start-9">
             <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Brand Story</p>
