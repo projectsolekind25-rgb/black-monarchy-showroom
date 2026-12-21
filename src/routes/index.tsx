@@ -80,7 +80,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 3. Framed Category Grid with Motion on Cards and Names Only */}
+      {/* 3. Borderless Editorial Category Grid */}
       <section
         aria-label="Shop by category"
         className="mx-auto max-w-[1440px] px-5 pt-6 pb-12 sm:pt-8 sm:pb-14 md:px-8 md:pt-10 md:pb-16"
@@ -92,7 +92,7 @@ export default function Index() {
               to="/shop/$category"
               params={{ category: c.slug }}
               data-cat={c.slug}
-              className="group relative block overflow-hidden rounded-none border border-border bg-slot transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 hover:border-foreground/50 hover:shadow-xl active:scale-[0.99]"
+              className="group relative block overflow-hidden rounded-none bg-slot transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] active:scale-[0.99]"
             >
               <ImageSlot
                 ratio="3/4"
@@ -101,7 +101,7 @@ export default function Index() {
                 className="[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:[&_img]:scale-105"
               />
 
-              {/* Dark bottom shadow for legible text over photography */}
+              {/* Dark bottom gradient for legible text over photography */}
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
 
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
@@ -138,6 +138,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
