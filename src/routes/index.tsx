@@ -80,38 +80,36 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 3. Framed Category Grid with Outlines (tightened top spacing) */}
+      {/* 3. Framed Category Grid with Motion on Cards and Names Only */}
       <section
         aria-label="Shop by category"
         className="mx-auto max-w-[1440px] px-5 pt-6 pb-12 sm:pt-8 sm:pb-14 md:px-8 md:pt-10 md:pb-16"
       >
         <div className="grid gap-4 sm:gap-6 md:grid-cols-3">
           {CATEGORIES.map((c) => (
-            <div
+            <Link
               key={c.slug}
+              to="/shop/$category"
+              params={{ category: c.slug }}
               data-cat={c.slug}
-              className="group relative overflow-hidden rounded-none border border-border bg-slot transition-colors hover:border-foreground/40"
+              className="group relative block overflow-hidden rounded-none border border-border bg-slot transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] hover:-translate-y-1 hover:border-foreground/50 hover:shadow-xl active:scale-[0.99]"
             >
-              <ImageSlot ratio="3/4" src={CATEGORY_IMAGES[c.slug]} alt={c.name} />
+              <ImageSlot
+                ratio="3/4"
+                src={CATEGORY_IMAGES[c.slug]}
+                alt={c.name}
+                className="[&_img]:transition-transform [&_img]:duration-700 [&_img]:ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:[&_img]:scale-105"
+              />
 
               {/* Dark bottom shadow for legible text over photography */}
-              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/75 via-black/20 to-transparent" />
+              <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
 
-              <div className="absolute inset-x-0 bottom-0 flex flex-col items-start justify-end gap-3.5 p-5 sm:flex-row sm:items-end sm:justify-between md:flex-col md:items-start md:p-6 xl:flex-row xl:items-end xl:justify-between">
-                <div className="min-w-0">
-                  <h3 className="font-serif text-2xl font-normal uppercase tracking-[0.14em] text-white sm:text-3xl md:text-2xl xl:text-3xl">
-                    {c.name}
-                  </h3>
-                </div>
-                <Link
-                  to="/shop/$category"
-                  params={{ category: c.slug }}
-                  className="press shrink-0 inline-flex h-10 items-center rounded-full bg-white px-5 text-sm font-medium text-black transition-transform group-hover:scale-[1.02] md:h-11 md:px-6"
-                >
-                  Shop Now
-                </Link>
+              <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
+                <h3 className="inline-block font-serif text-2xl font-normal uppercase tracking-[0.14em] text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-2 group-active:scale-95 sm:text-3xl md:text-2xl xl:text-3xl">
+                  {c.name}
+                </h3>
               </div>
-            </div>
+            </Link>
           ))}
         </div>
       </section>
@@ -140,6 +138,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
