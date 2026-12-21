@@ -47,7 +47,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 2. Editorial Interlude: Logo + Slogan (tightened vertical spacing) */}
+      {/* 2. Editorial Interlude: Bolder Logo + Black Monarchy + Single-line Slogan */}
       <section
         aria-label="Brand manifesto"
         className="relative border-y border-border/60 bg-background py-8 text-center sm:py-10 md:py-12"
@@ -56,14 +56,18 @@ export default function Index() {
           <img
             src={logoAsset.url}
             alt="Black Monarchy"
-            width={48}
-            height={48}
+            width={56}
+            height={56}
             loading="lazy"
             decoding="async"
-            className="size-9 object-contain opacity-90 dark:invert sm:size-10"
+            className="size-11 object-contain dark:invert sm:size-13"
           />
 
-          <h2 className="mt-3.5 font-serif text-lg font-normal uppercase tracking-[0.22em] text-foreground sm:text-2xl md:text-3xl">
+          <p className="mt-2.5 font-serif text-xs font-semibold uppercase tracking-[0.2em] text-foreground sm:text-sm">
+            Black Monarchy
+          </p>
+
+          <h2 className="mt-1.5 font-serif text-[11px] font-normal uppercase tracking-[0.22em] text-foreground/80 whitespace-nowrap sm:text-xs md:text-sm">
             Now Everything Changes
           </h2>
 
