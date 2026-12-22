@@ -47,32 +47,31 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 2. Editorial Interlude: New Stacked Logo + Single-line Slogan */}
+      {/* 2. Editorial Interlude: Smaller Stacked Logo with Circling Buffer + Slogan */}
       <section
         aria-label="Brand manifesto"
         className="relative border-y border-border/60 bg-background py-8 text-center sm:py-10 md:py-12"
       >
         <div className="mx-auto flex max-w-xl flex-col items-center px-5">
-          <img
-            src={`${SITE_BASE}black-monarchy-wordmark.png`}
-            alt="Black Monarchy"
-            width={1232}
-            height={1277}
-            loading="lazy"
-            decoding="async"
-            className="h-auto w-28 object-contain invert dark:invert-0 sm:w-32 md:w-36"
-          />
+          <div className="relative flex size-24 items-center justify-center sm:size-28 md:size-32">
+            <span
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 animate-spin rounded-full border border-foreground/15 border-t-foreground/80 [animation-duration:2.4s]"
+            />
+            <img
+              src={`${SITE_BASE}black-monarchy-wordmark.png`}
+              alt="Black Monarchy"
+              width={1232}
+              height={1277}
+              loading="lazy"
+              decoding="async"
+              className="h-auto w-14 object-contain invert dark:invert-0 sm:w-16 md:w-18"
+            />
+          </div>
 
-          <h2 className="mt-3 font-serif text-[11px] font-normal uppercase tracking-[0.22em] text-foreground/80 whitespace-nowrap sm:text-xs md:text-sm">
+          <h2 className="mt-4 font-serif text-[11px] font-normal uppercase tracking-[0.22em] text-foreground/80 whitespace-nowrap sm:text-xs md:text-sm">
             Now Everything Changes
           </h2>
-
-          <div className="mt-2.5 flex items-center gap-3">
-            <span className="h-px w-6 bg-border sm:w-8" />
-            <span className="text-[9px] uppercase tracking-[0.3em] text-muted-foreground sm:text-[10px]">
-            </span>
-            <span className="h-px w-6 bg-border sm:w-8" />
-          </div>
         </div>
       </section>
 
@@ -134,6 +133,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
