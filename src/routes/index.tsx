@@ -1,9 +1,11 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { useEffect, useState } from "react";
 import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
 import { CATEGORY_IMAGES, HERO_IMAGE } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 import { SITE_BASE } from "@/lib/site-base";
+import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -15,6 +17,15 @@ export const Route = createFileRoute("/")({
 });
 
 export default function Index() {
+  const [showOriginal, setShowOriginal] = useState(false);
+
+  useEffect(() => {
+    const id = window.setInterval(() => {
+      setShowOriginal((prev) => !prev);
+    }, 1800);
+    return () => window.clearInterval(id);
+  }, []);
+
   return (
     <>
       {/* 1. Full-bleed hero section */}
@@ -47,7 +58,7 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 2. Editorial Interlude: Smaller Stacked Logo with Circling Buffer + Slogan */}
+      {/* 2. Editorial Interlude: Alternating Buffering Logo + Slogan */}
       <section
         aria-label="Brand manifesto"
         className="relative border-y border-border/60 bg-background py-8 text-center sm:py-10 md:py-12"
@@ -58,6 +69,8 @@ export default function Index() {
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 animate-spin rounded-full border border-foreground/15 border-t-foreground/80 [animation-duration:2.4s]"
             />
+
+            {/* Uploaded stacked wordmark (shows first) */}
             <img
               src={`${SITE_BASE}black-monarchy-wordmark.png`}
               alt="Black Monarchy"
@@ -65,7 +78,22 @@ export default function Index() {
               height={1277}
               loading="lazy"
               decoding="async"
-              className="h-auto w-14 object-contain invert dark:invert-0 sm:w-16 md:w-18"
+              className={`absolute h-auto w-14 object-contain invert dark:invert-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] sm:w-16 md:w-18 ${
+                showOriginal ? "scale-95 opacity-0" : "scale-100 opacity-100"
+              }`}
+            />
+
+            {/* Original circular emblem (shows after 1.8s) */}
+            <img
+              src={logoAsset.url}
+              alt="Black Monarchy emblem"
+              width={160}
+              height={160}
+              loading="lazy"
+              decoding="async"
+              className={`absolute size-12 object-contain dark:invert transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] sm:size-14 md:size-16 ${
+                showOriginal ? "scale-100 opacity-100" : "scale-95 opacity-0"
+              }`}
             />
           </div>
 
@@ -100,8 +128,12 @@ export default function Index() {
               <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/85 via-black/30 to-transparent transition-opacity duration-300 group-hover:from-black/90" />
 
               <div className="absolute inset-x-0 bottom-0 p-5 md:p-6">
-                <h3 className="inline-block font-serif text-2xl font-normal uppercase tracking-[0.14em] text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-2 group-active:scale-95 sm:text-3xl md:text-2xl xl:text-3xl">
+                <h3 className="relative inline-block pb-1.5 font-serif text-lg font-normal uppercase tracking-[0.16em] text-white transition-transform duration-300 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:translate-x-1.5 group-active:scale-95 sm:text-xl md:text-lg xl:text-xl">
                   {c.name}
+                  <span
+                    aria-hidden="true"
+                    className="absolute inset-x-0 bottom-0 h-px origin-left scale-x-0 bg-white transition-transform duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] group-hover:scale-x-100 group-active:scale-x-100 group-focus-visible:scale-x-100"
+                  />
                 </h3>
               </div>
             </Link>
@@ -133,6 +165,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
