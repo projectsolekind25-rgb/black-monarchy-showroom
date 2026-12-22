@@ -26,31 +26,51 @@ function CategoryPage() {
   return (
     <div data-cat={cat.slug}>
       <section className="relative h-[78svh] min-h-[480px] bg-slot">
-        <img src={CATEGORY_IMAGES[cat.slug]} alt={`${cat.name} — Black Monarchy`} fetchPriority="high" decoding="async" className="absolute inset-0 h-full w-full object-cover" />
-        <div className="absolute inset-0 bg-linear-to-t from-background/80 via-background/10 to-transparent" />
+        <img
+          src={CATEGORY_IMAGES[cat.slug]}
+          alt={`${cat.name} — Black Monarchy`}
+          fetchPriority="high"
+          decoding="async"
+          className="absolute inset-0 h-full w-full object-cover"
+        />
+        <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 md:px-8">
-          <h1 className="rise font-serif text-[12vw] font-normal uppercase tracking-[0.12em] md:text-[8vw] lg:text-[7rem]">{cat.name}</h1>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-muted-foreground">{cat.blurb}</p>
+          <h1 className="rise font-serif text-[12vw] font-normal uppercase tracking-[0.12em] text-white drop-shadow-sm md:text-[8vw] lg:text-[7rem]">
+            {cat.name}
+          </h1>
+          <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 drop-shadow-sm">
+            {cat.blurb}
+          </p>
         </div>
       </section>
 
-     <div className="mx-auto max-w-[1440px] px-3 py-12 md:px-8 md:py-16">
+      <div className="mx-auto max-w-[1440px] px-3 py-12 md:px-8 md:py-16">
         <div className="flex flex-wrap gap-2">
           <span className="rounded-full border border-accent-cat px-4 py-2 text-xs uppercase tracking-widest text-accent-cat">
             {CURRENT_COLLECTION.name} {CURRENT_COLLECTION.season}
           </span>
           {CATEGORIES.filter((c) => c.slug !== cat.slug).map((c) => (
-            <Link key={c.slug} to="/shop/$category" params={{ category: c.slug }} className="press rounded-full border border-border px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground">
+            <Link
+              key={c.slug}
+              to="/shop/$category"
+              params={{ category: c.slug }}
+              className="press rounded-full border border-border px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground"
+            >
               {c.name}
             </Link>
           ))}
         </div>
         <div className="mt-8 grid grid-cols-2 gap-x-2 gap-y-10 md:grid-cols-3 lg:grid-cols-4">
-          {products.map((product) => <ProductCard key={product.id} product={product} />)}
+          {products.map((product) => (
+            <ProductCard key={product.id} product={product} />
+          ))}
         </div>
-        {products.length === 0 && <p className="mt-12 text-sm text-muted-foreground">No products available in this category yet.</p>}
+        {products.length === 0 && (
+          <p className="mt-12 text-sm text-muted-foreground">No products available in this category yet.</p>
+        )}
       </div>
     </div>
   );
 }
+
 
