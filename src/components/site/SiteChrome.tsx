@@ -5,11 +5,40 @@ import { cartCount, useCart, openCartDrawer } from "@/lib/cart";
 import { CATEGORIES, COLLECTIONS, SOCIALS } from "@/lib/catalog";
 import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 import { ThemeToggle } from "./ThemeToggle";
-import { PaymentLogos } from "./PaymentBadges";
+import { PaymentLogos, PaymentMethods } from "./PaymentBadges";
 import { MenuIcon, BagIcon, HeartIcon, InstagramIcon, TikTokIcon, UserIcon, WhatsAppIcon } from "./Icons";
 
 const itemCls = "press block rounded-xl px-3 py-2.5 text-sm hover:bg-secondary";
 const groupCls = "mt-6 mb-2 px-3 text-[10px] uppercase tracking-[0.3em] text-muted-foreground";
+
+type PolicyKey = "terms" | "privacy" | "shipping";
+
+const POLICIES: Record<PolicyKey, { title: string; body: string[] }> = {
+  terms: {
+    title: "Terms & Conditions",
+    body: [
+      "All orders placed with Black Monarchy are subject to availability and confirmation of payment once live checkout launches.",
+      "Prices are listed in South African Rand (ZAR). We reserve the right to update product details, pricing, and collection availability at any time.",
+      "Items shown in preview mode are for catalog viewing only until online payments are activated.",
+    ],
+  },
+  privacy: {
+    title: "Privacy Policy",
+    body: [
+      "We respect your privacy and only collect details needed to process your inquiries and future orders.",
+      "Your personal information is never sold or shared with third parties except trusted delivery and payment partners needed to fulfil your order.",
+      "For any data or privacy requests, reach out via WhatsApp at +27 76 643 2825.",
+    ],
+  },
+  shipping: {
+    title: "Shipping & Returns",
+    body: [
+      "The Courier Guy — R100 door-to-door delivery (2–4 business days).",
+      "PEP PAXI — R60 store collection (7–9 business days).",
+      "Unworn items with original tags may be returned or exchanged within 7 days of delivery. Contact us on WhatsApp to arrange a return.",
+    ],
+  },
+};
 
 /** Header emblem: pure white over hero photos; theme-adaptive elsewhere. */
 function BrandMark({
@@ -100,7 +129,7 @@ export function SiteHeader() {
               <Link
                 to="/"
                 onClick={close}
-                className="press mb-6 flex items-center gap-3 px-3 font-serif text-sm font-semibold uppercase tracking-[0.16em] text-foreground"
+                className="press mb-6 flex items-center gap-2.5 px-3 font-serif text-sm font-semibold uppercase tracking-[0.06em] text-foreground"
               >
                 <MenuBrandMark className="size-8" />
                 <span className="whitespace-nowrap">Black Monarchy</span>
@@ -176,40 +205,100 @@ export function SiteHeader() {
 }
 
 export function SiteFooter() {
-  const items = [
+  const [policy, setPolicy] = useState<PolicyKey | null>(null);
+  const activePolicy = policy ? POLICIES[policy] : null;
+
+  const socials = [
     { href: SOCIALS.instagram, label: "Instagram @blackmonarchy_sa", Icon: InstagramIcon },
-    { href: SOCIALS.tiktok, label: "TikTok", Icon: TikTokIcon },
+    { href: SOCIALS.tiktok, label: "TikTok @blackmonarchy_sa", Icon: TikTokIcon },
     { href: SOCIALS.whatsapp, label: "WhatsApp", Icon: WhatsAppIcon },
   ];
+
+  const policyLinks: { key: PolicyKey; label: string }[] = [
+    { key: "terms", label: "Terms & Conditions" },
+    { key: "privacy", label: "Privacy Policy" },
+    { key: "shipping", label: "Shipping & Returns" },
+  ];
+
   return (
-    <footer className="border-t border-border">
-      <div className="mx-auto flex max-w-[1440px] items-center justify-between px-5 py-10 md:px-8">
-        <div className="flex items-center gap-5">
-          <span className="flex items-center gap-2.5 font-serif text-sm font-semibold uppercase tracking-[0.16em]">
+    <footer className="border-t border-border bg-background">
+      <div className="mx-auto max-w-[1440px] px-5 py-10 md:px-8 md:py-12">
+        {/* Top row: brand & medium-weight social icons */}
+        <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+          <Link
+            to="/"
+            className="press inline-flex items-center gap-2.5 font-serif text-sm font-semibold uppercase tracking-[0.06em] text-foreground"
+          >
             <MenuBrandMark className="size-8" />
             <span className="whitespace-nowrap">Black Monarchy</span>
-          </span>
-          <PaymentLogos className="hidden sm:flex" />
+          </Link>
+
+          <ul className="flex items-center gap-5">
+            {socials.map(({ href, label, Icon }) => (
+              <li key={label}>
+                <a
+                  href={href}
+                  target="_blank"
+                  rel="noreferrer"
+                  aria-label={label}
+                  className="press block text-foreground/85 transition-colors hover:text-foreground"
+                >
+                  <Icon className="size-[22px]" />
+                </a>
+              </li>
+            ))}
+          </ul>
         </div>
-        <ul className="flex gap-6">
-          {items.map(({ href, label, Icon }) => (
-            <li key={label}>
-              <a
-                href={href}
-                target="_blank"
-                rel="noreferrer"
-                aria-label={label}
-                className="press block text-muted-foreground hover:text-foreground"
-              >
-                <Icon className="size-5" />
-              </a>
-            </li>
-          ))}
-        </ul>
+
+        {/* Middle row: small payment method & Payflex badges */}
+        <div className="mt-8 flex flex-wrap items-center gap-2">
+          <PaymentMethods size="sm" />
+          <PaymentLogos size="sm" />
+        </div>
+
+        {/* Bottom row: T&C's & region */}
+        <div className="mt-8 flex flex-col gap-4 border-t border-border/70 pt-6 sm:flex-row sm:items-center sm:justify-between">
+          <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
+            {policyLinks.map(({ key, label }) => (
+              <li key={key}>
+                <button
+                  type="button"
+                  onClick={() => setPolicy(key)}
+                  className="press text-xs text-muted-foreground transition-colors hover:text-foreground"
+                >
+                  {label}
+                </button>
+              </li>
+            ))}
+          </ul>
+
+          <p className="text-[10px] uppercase tracking-[0.24em] text-muted-foreground">
+            South Africa · ZAR (R)
+          </p>
+        </div>
       </div>
+
+      {/* Policy sheet */}
+      <Sheet open={policy !== null} onOpenChange={(next) => !next && setPolicy(null)}>
+        <SheetContent side="bottom" className="mx-auto max-w-2xl rounded-t-3xl border-border p-6 pb-10">
+          {activePolicy && (
+            <>
+              <SheetTitle className="font-serif text-lg font-normal uppercase tracking-[0.12em]">
+                {activePolicy.title}
+              </SheetTitle>
+              <div className="mt-4 space-y-3 text-sm leading-relaxed text-muted-foreground">
+                {activePolicy.body.map((line) => (
+                  <p key={line}>{line}</p>
+                ))}
+              </div>
+            </>
+          )}
+        </SheetContent>
+      </Sheet>
     </footer>
   );
 }
+
 
 
 
