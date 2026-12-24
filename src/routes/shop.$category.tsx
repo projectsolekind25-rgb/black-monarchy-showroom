@@ -1,7 +1,7 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
 import { CATEGORIES, CURRENT_COLLECTION, getCategory } from "@/lib/catalog";
 import { ProductCard } from "@/components/site/ProductCard";
-import { productsForCategory } from "@/lib/products";
+import { productsForCategory, useProducts } from "@/lib/products";
 import { CATEGORY_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 
@@ -22,7 +22,9 @@ export const Route = createFileRoute("/shop/$category")({
 
 function CategoryPage() {
   const cat = Route.useLoaderData();
-  const products = productsForCategory(cat.slug);
+  const allProducts = useProducts();
+  const products = productsForCategory(cat.slug, allProducts);
+
   return (
     <div data-cat={cat.slug}>
       <section className="relative h-[78svh] min-h-[480px] bg-slot">
@@ -72,5 +74,6 @@ function CategoryPage() {
     </div>
   );
 }
+
 
 
