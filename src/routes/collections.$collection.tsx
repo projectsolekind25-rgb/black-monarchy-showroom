@@ -4,7 +4,7 @@ import { CATEGORIES, getCollection, getCategory, type CategorySlug } from "@/lib
 import { COLLECTION_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 import { ProductCard } from "@/components/site/ProductCard";
-import { productsForCollection } from "@/lib/products";
+import { productsForCollection, useProducts } from "@/lib/products";
 
 export const Route = createFileRoute("/collections/$collection")({
   validateSearch: (search: Record<string, unknown>): { cat?: CategorySlug } => {
@@ -34,7 +34,8 @@ function CollectionPage() {
   const [columns, setColumns] = useState<1 | 2>(2);
   const [filterOpen, setFilterOpen] = useState(false);
 
-  const products = productsForCollection(col.slug, cat);
+  const allProducts = useProducts();
+  const products = productsForCollection(col.slug, cat, allProducts);
   const photo = COLLECTION_IMAGES[col.slug];
   const activeCategory = cat ? getCategory(cat) : undefined;
 
@@ -216,6 +217,7 @@ function CollectionPage() {
     </div>
   );
 }
+
 
 
 
