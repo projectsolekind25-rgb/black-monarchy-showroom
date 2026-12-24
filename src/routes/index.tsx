@@ -41,19 +41,19 @@ export default function Index() {
         {/* Subtle dark vignette only in dark mode; zero white fog in light mode */}
         <div className="pointer-events-none absolute inset-0 hidden dark:block dark:bg-linear-to-t dark:from-black/70 dark:via-black/20 dark:to-transparent" />
 
-        <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-8 md:px-8 md:pb-12">
-          <p className="rise text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
+        <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1440px] flex-col items-center px-5 pb-8 text-center md:px-8 md:pb-12">
+          <p className="rise pl-[0.3em] text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-2 sm:mt-3 font-serif text-[14vw] font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm md:text-[8.5vw] lg:text-[7.5rem]">
+          <h1 className="rise mt-2 pl-[0.14em] font-serif text-[14vw] font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm sm:mt-3 md:text-[8.5vw] lg:text-[7.5rem]">
             Exodus
           </h1>
           <Link
             to="/collections/$collection"
             params={{ collection: CURRENT_COLLECTION.slug }}
-            className="press rise mt-5 sm:mt-6 inline-flex h-11 sm:h-12 items-center rounded-full bg-white px-6 sm:px-7 text-sm font-medium text-black transition-transform hover:opacity-90"
+            className="press rise mt-5 inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-medium text-black transition-transform hover:opacity-90 sm:mt-6 sm:h-12 sm:px-7"
           >
-            Shop Current Collection
+            Shop Collection
           </Link>
         </div>
       </section>
@@ -165,6 +165,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
