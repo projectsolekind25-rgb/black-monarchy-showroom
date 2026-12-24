@@ -1201,6 +1201,606 @@ export function AdminDashboard() {
                             />
                           </td>
                         </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* DISCOUNTS MODULE */}
+          {activeSection === "discounts" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Promotion & Discount Codes"
+                subtitle="Campaign vouchers and checkout reductions"
+                actions={
+                  <PrimaryButton onClick={() => setIsNewDiscountOpen(true)}>
+                    <Plus className="size-4" /> Create Promo Code
+                  </PrimaryButton>
+                }
+              />
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Coupon Code</th>
+                        <th className="p-4">Benefit</th>
+                        <th className="p-4">Min. Spend</th>
+                        <th className="p-4">Redemptions</th>
+                        <th className="p-4">Status</th>
+                        <th className="p-4 text-right">Actions</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border font-mono">
+                      {discounts.map((d) => (
+                        <tr key={d.id} className="hover:bg-muted/20">
+                          <td className="p-4 font-bold text-foreground">{d.code}</td>
+                          <td className="p-4">
+                            {d.type === "percent" ? `${d.value}% Off Cart` : `${formatZAR(d.value)} Off`}
+                          </td>
+                          <td className="p-4">{d.minSpend ? formatZAR(d.minSpend) : "None"}</td>
+                          <td className="p-4">
+                            {d.usageCount} / {d.maxUsage ?? "∞"}
+                          </td>
+                          <td className="p-4 font-sans">
+                            <StatusBadge
+                              label={d.status}
+                              tone={d.status === "active" ? "positive" : "neutral"}
+                            />
+                          </td>
+                          <td className="p-4 text-right">
+                            <div className="flex justify-end gap-1.5 font-sans">
+                              <button
+                                onClick={() => setEditingDiscount(d)}
+                                className="press rounded-xl border border-border px-2.5 py-1 text-[10px] uppercase tracking-wider hover:border-foreground"
+                              >
+                                Edit
+                              </button>
+                              <button
+                                onClick={() => {
+                                  setDiscounts((prev) =>
+                                    prev.map((it) =>
+                                      it.id === d.id
+                                        ? { ...it, status: it.status === "active" ? "inactive" : "active" }
+                                        : it,
+                                    ),
+                                  );
+                                  logActivity("Toggled promo code status", d.code);
+                                }}
+                                className="press rounded-xl border border-border px-2.5 py-1 text-[10px] uppercase tracking-wider hover:border-foreground"
+                              >
+                                {d.status === "active" ? "Disable" : "Enable"}
+                              </button>
+                            </div>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* PAYMENTS MODULE */}
+          {activeSection === "payments" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Payments & Merchant Gateway"
+                subtitle="PayFast & Payflex South Africa configuration"
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Panel className="p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-4">
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight">PayFast Gateway</h3>
+                      <p className="text-xs text-muted-foreground">South Africa Primary Card & Instant EFT</p>
+                    </div>
+                    <StatusBadge label="SANDBOX TEST" tone="warning" />
+                  </div>
+                  <div className="space-y-2 text-xs font-mono">
+                    <p className="text-muted-foreground">
+                      Merchant ID: <span className="text-foreground">10000100 (Sandbox)</span>
+                    </p>
+                    <p className="text-muted-foreground">
+                      Settlement Currency: <span className="text-foreground">ZAR (Rands)</span>
+                    </p>
+                    <p className="text-muted-foreground">
+                      Supported Channels: Visa, Mastercard, Capitec Pay, Apple Pay, Instant EFT
+                    </p>
+                  </div>
+                </Panel>
+
+                <Panel className="p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-4">
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight">Payflex Installments</h3>
+                      <p className="text-xs text-muted-foreground">Buy Now Pay Later (4 installments)</p>
+                    </div>
+                    <StatusBadge label="PROMOTIONAL" tone="positive" />
+                  </div>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Displayed on Exodus product and cart pages. Automatically computes 4 × equal installments (e.g. 4 × R 187.50 for Exodus Tee).
+                  </p>
+                </Panel>
+              </div>
+            </div>
+          )}
+
+          {/* EDITABLE SHIPPING MODULE */}
+          {activeSection === "shipping" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Shipping & Courier Integration"
+                subtitle="Configure delivery pricing, turnaround times, and free shipping thresholds"
+                actions={
+                  <PrimaryButton
+                    onClick={() => {
+                      localStorage.setItem("bm_admin_shipping", JSON.stringify(shipping));
+                      logActivity("Saved delivery configuration", "Shipping Rates");
+                      setShippingSaved(true);
+                      setTimeout(() => setShippingSaved(false), 2500);
+                    }}
+                  >
+                    {shippingSaved ? (
+                      <>
+                        <Check className="size-4" /> Rates Saved!
+                      </>
+                    ) : (
+                      <>
+                        <Save className="size-4" /> Save Shipping Rates
+                      </>
+                    )}
+                  </PrimaryButton>
+                }
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                {/* The Courier Guy Settings */}
+                <Panel className="p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-4">
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight">The Courier Guy</h3>
+                      <p className="text-xs text-muted-foreground">Door-to-door residential & business dispatch</p>
+                    </div>
+                    <StatusBadge
+                      label={shipping.courierGuyActive ? formatZAR(shipping.courierGuyRate) : "Inactive"}
+                      tone={shipping.courierGuyActive ? "positive" : "neutral"}
+                    />
+                  </div>
+
+                  <Field
+                    label="Delivery Fee (ZAR)"
+                    type="number"
+                    value={shipping.courierGuyRate}
+                    onChange={(v) => setShipping({ ...shipping, courierGuyRate: parseFloat(v) || 0 })}
+                  />
+
+                  <Field
+                    label="Estimated Transit Time"
+                    value={shipping.courierGuyTime}
+                    onChange={(v) => setShipping({ ...shipping, courierGuyTime: v })}
+                    placeholder="e.g. 2–4 Business Days"
+                  />
+
+                  <DrawerToggle
+                    label="Enable The Courier Guy"
+                    description="Display this carrier option on customer checkout"
+                    checked={shipping.courierGuyActive}
+                    onChange={(chk) => setShipping({ ...shipping, courierGuyActive: chk })}
+                  />
+                </Panel>
+
+                {/* PEP PAXI Settings */}
+                <Panel className="p-6 space-y-4">
+                  <div className="flex items-center justify-between border-b border-border pb-4">
+                    <div>
+                      <h3 className="text-base font-semibold tracking-tight">PEP PAXI</h3>
+                      <p className="text-xs text-muted-foreground">Counter-to-counter store collection</p>
+                    </div>
+                    <StatusBadge
+                      label={shipping.pepPaxiActive ? formatZAR(shipping.pepPaxiRate) : "Inactive"}
+                      tone={shipping.pepPaxiActive ? "positive" : "neutral"}
+                    />
+                  </div>
+
+                  <Field
+                    label="Delivery Fee (ZAR)"
+                    type="number"
+                    value={shipping.pepPaxiRate}
+                    onChange={(v) => setShipping({ ...shipping, pepPaxiRate: parseFloat(v) || 0 })}
+                  />
+
+                  <Field
+                    label="Estimated Transit Time"
+                    value={shipping.pepPaxiTime}
+                    onChange={(v) => setShipping({ ...shipping, pepPaxiTime: v })}
+                    placeholder="e.g. 7–9 Business Days"
+                  />
+
+                  <DrawerToggle
+                    label="Enable PEP PAXI"
+                    description="Allow customers to select counter pickup at 2,800+ PEP stores"
+                    checked={shipping.pepPaxiActive}
+                    onChange={(chk) => setShipping({ ...shipping, pepPaxiActive: chk })}
+                  />
+                </Panel>
+
+                {/* Free Delivery Threshold */}
+                <Panel className="p-6 space-y-4 md:col-span-2">
+                  <h3 className="text-base font-semibold tracking-tight">Complimentary Shipping Promotion</h3>
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <Field
+                      label="Free Shipping Cart Threshold (ZAR)"
+                      type="number"
+                      value={shipping.freeShippingThreshold}
+                      onChange={(v) =>
+                        setShipping({ ...shipping, freeShippingThreshold: parseFloat(v) || 0 })
+                      }
+                      placeholder="e.g. 1500"
+                    />
+
+                    <div className="pt-5">
+                      <DrawerToggle
+                        label="Complimentary Delivery Trigger"
+                        description="Automatically waive shipping fees for cart totals exceeding this value"
+                        checked={shipping.freeShippingEnabled}
+                        onChange={(chk) => setShipping({ ...shipping, freeShippingEnabled: chk })}
+                      />
+                    </div>
+                  </div>
+                </Panel>
+              </div>
+            </div>
+          )}
+
+          {/* ANALYTICS MODULE */}
+          {activeSection === "analytics" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Brand Performance & Metrics"
+                subtitle="Conversion rates and average order values"
+              />
+
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                <KpiCard
+                  label="Average Order Value"
+                  value={formatZAR(orders.length ? totalRevenue / orders.length : 0)}
+                  hint="ZAR per transaction"
+                />
+                <KpiCard label="Repeat Customer Rate" value="33.3%" hint="2 of 6 patrons returned" />
+                <KpiCard label="Checkout Completion" value="87.5%" hint="PayFast handoff conversion" />
+              </div>
+
+              <Panel className="p-6">
+                <h3 className="text-base font-semibold tracking-tight mb-4">Top Performing Exodus Pieces</h3>
+                <div className="space-y-4">
+                  {products.map((p) => (
+                    <div
+                      key={p.id}
+                      className="flex items-center justify-between border-b border-border pb-3 text-xs"
+                    >
+                      <div className="flex items-center gap-3">
+                        <img
+                          src={p.image}
+                          alt={p.name}
+                          className="size-10 object-cover rounded-xl border border-border"
+                        />
+                        <div>
+                          <p className="font-semibold text-foreground">{p.name}</p>
+                          <p className="text-[10px] text-muted-foreground font-mono">{formatZAR(p.price)}</p>
+                        </div>
+                      </div>
+                      <span className="font-mono font-bold text-foreground">Exodus Collection FW 24/25</span>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* ACTIVITY LOG MODULE */}
+          {activeSection === "activity" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Audit Trail & Store Events"
+                subtitle="Recent admin operations and status transitions"
+                actions={
+                  <button
+                    onClick={() => downloadCsv("activity-log.csv", activity)}
+                    className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                  >
+                    Export Log
+                  </button>
+                }
+              />
+
+              <Panel>
+                <div className="divide-y divide-border">
+                  {activity.map((entry) => (
+                    <div key={entry.id} className="flex items-center justify-between p-4 text-xs">
+                      <div className="flex items-center gap-3">
+                        <Clock className="size-4 text-muted-foreground" />
+                        <div>
+                          <p className="font-semibold text-foreground">{entry.action}</p>
+                          <p className="text-[11px] text-muted-foreground">{entry.target}</p>
+                        </div>
+                      </div>
+                      <div className="text-right font-mono text-[11px] text-muted-foreground">
+                        <p>{entry.timestamp}</p>
+                        <p className="text-foreground">{entry.user}</p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* EDITABLE STORE SETTINGS MODULE */}
+          {activeSection === "settings" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Store Operations & Settings"
+                subtitle="Preferences, customer contacts, announcement banner, and staff security PIN"
+                actions={
+                  <PrimaryButton
+                    onClick={() => {
+                      localStorage.setItem("bm_admin_settings", JSON.stringify(settings));
+                      logActivity("Saved store preferences", "General Settings");
+                      setSettingsSaved(true);
+                      setTimeout(() => setSettingsSaved(false), 2500);
+                    }}
+                  >
+                    {settingsSaved ? (
+                      <>
+                        <Check className="size-4" /> Preferences Saved!
+                      </>
+                    ) : (
+                      <>
+                        <Save className="size-4" /> Save Preferences
+                      </>
+                    )}
+                  </PrimaryButton>
+                }
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Panel className="p-6 space-y-4">
+                  <h3 className="text-base font-semibold tracking-tight">Brand & Contact Details</h3>
+                  <Field
+                    label="Brand Name"
+                    value={settings.storeName}
+                    onChange={(v) => setSettings({ ...settings, storeName: v })}
+                  />
+
+                  <Field
+                    label="Official WhatsApp Support Line"
+                    value={settings.whatsapp}
+                    onChange={(v) => setSettings({ ...settings, whatsapp: v })}
+                    placeholder="+27 76 643 2825"
+                  />
+
+                  <Field
+                    label="Support Email"
+                    value={settings.email}
+                    onChange={(v) => setSettings({ ...settings, email: v })}
+                    placeholder="orders@blackmonarchy.co.za"
+                  />
+                </Panel>
+
+                <Panel className="p-6 space-y-4">
+                  <h3 className="text-base font-semibold tracking-tight">Staff Security Code</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">
+                    Set the numeric PIN code required to unlock this administration dashboard.
+                  </p>
+                  <Field
+                    label="Portal Access PIN"
+                    type="password"
+                    value={settings.adminPin}
+                    onChange={(v) => setSettings({ ...settings, adminPin: v })}
+                    placeholder="2026"
+                  />
+                  <div className="flex items-center gap-2 pt-2">
+                    <StatusBadge label="Gate Active" tone="positive" />
+                    <span className="text-[11px] text-muted-foreground">Changes take effect immediately</span>
+                  </div>
+                </Panel>
+
+                <Panel className="p-6 space-y-4 md:col-span-2">
+                  <h3 className="text-base font-semibold tracking-tight">Storefront Announcement Banner</h3>
+                  <FieldTextarea
+                    label="Announcement Text"
+                    value={settings.announcementText}
+                    onChange={(v) => setSettings({ ...settings, announcementText: v })}
+                    placeholder="Header banner message..."
+                    rows={2}
+                  />
+                  <DrawerToggle
+                    label="Display Announcement Banner"
+                    description="Broadcast alert message across the top of the storefront"
+                    checked={settings.announcementActive}
+                    onChange={(chk) => setSettings({ ...settings, announcementActive: chk })}
+                  />
+                </Panel>
+              </div>
+            </div>
+          )}
+        </main>
+      </div>
+
+      {/* SPOTLIGHT SEARCH MODAL */}
+      {searchOpen && (
+        <div className="fixed inset-0 z-[100] flex items-start justify-center p-4 pt-24 font-sans">
+          <div onClick={() => setSearchOpen(false)} className="fixed inset-0 bg-background/80 backdrop-blur-sm" />
+          <div className="w-full max-w-2xl rounded-3xl border border-border bg-card p-6 shadow-2xl relative z-10">
+            <div className="relative">
+              <Search className="absolute left-3.5 top-3 size-4 text-muted-foreground" />
+              <input
+                type="text"
+                value={searchTerm}
+                onChange={(e) => setSearchTerm(e.target.value)}
+                placeholder="Search orders, customers, or garments..."
+                autoFocus
+                className="w-full rounded-xl border border-border bg-background py-2.5 pl-10 pr-4 text-sm outline-none focus:border-foreground"
+              />
+            </div>
+
+            {filteredSearch && (
+              <div className="mt-4 max-h-96 overflow-y-auto space-y-4 text-xs">
+                {filteredSearch.orders.length > 0 && (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+                      Orders
+                    </p>
+                    <div className="space-y-1">
+                      {filteredSearch.orders.map((o) => (
+                        <div
+                          key={o.id}
+                          onClick={() => {
+                            setSelectedOrder(o);
+                            setSearchOpen(false);
+                          }}
+                          className="press flex cursor-pointer items-center justify-between rounded-xl p-2 hover:bg-muted/30"
+                        >
+                          <span className="font-mono font-bold">{o.id}</span>
+                          <span>{o.customer}</span>
+                          <span className="font-mono">{formatZAR(o.total)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+
+                {filteredSearch.products.length > 0 && (
+                  <div>
+                    <p className="text-[10px] uppercase tracking-wider text-muted-foreground font-semibold mb-2">
+                      Garments
+                    </p>
+                    <div className="space-y-1">
+                      {filteredSearch.products.map((p) => (
+                        <div
+                          key={p.id}
+                          onClick={() => {
+                            setEditingProduct(p);
+                            setSearchOpen(false);
+                          }}
+                          className="press flex cursor-pointer items-center justify-between rounded-xl p-2 hover:bg-muted/30"
+                        >
+                          <span className="font-semibold tracking-tight">{p.name}</span>
+                          <span className="font-mono">{formatZAR(p.price)}</span>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+                )}
+              </div>
+            )}
+          </div>
+        </div>
+      )}
+
+      {/* ORDER FULFILLMENT SLIDE-OVER DRAWER */}
+      {selectedOrder && (
+        <AdminDrawer
+          title={`Order ${selectedOrder.id}`}
+          subtitle={`Placed by ${selectedOrder.customer}`}
+          onClose={() => setSelectedOrder(null)}
+          footer={
+            <div className="flex w-full justify-between items-center">
+              <a
+                href={`https://wa.me/${selectedOrder.phone.replace(/[^0-9]/g, "")}?text=Hi%20${encodeURIComponent(selectedOrder.customer)},%20this%20is%20Black%20Monarchy%20regarding%20your%20order%20${selectedOrder.id}.`}
+                target="_blank"
+                rel="noreferrer"
+                className="press flex items-center gap-1.5 rounded-xl border border-border px-3 py-2 text-xs uppercase tracking-wider hover:border-foreground"
+              >
+                <Send className="size-3.5" /> WhatsApp Customer
+              </a>
+              <PrimaryButton
+                onClick={() => {
+                  setOrders((prev) =>
+                    prev.map((o) => (o.id === selectedOrder.id ? selectedOrder : o)),
+                  );
+                  logActivity("Updated order fulfillment", selectedOrder.id);
+                  setSelectedOrder(null);
+                }}
+              >
+                Save Changes
+              </PrimaryButton>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <DrawerSection title="Customer Details">
+              <div className="rounded-xl border border-border p-4 space-y-1.5 text-xs">
+                <p className="font-semibold text-foreground">{selectedOrder.customer}</p>
+                <p className="text-muted-foreground">{selectedOrder.email}</p>
+                <p className="font-mono text-muted-foreground">{selectedOrder.phone}</p>
+                <p className="text-muted-foreground pt-2 border-t border-border">
+                  {selectedOrder.address}
+                </p>
+              </div>
+            </DrawerSection>
+
+            <DrawerSection title="Order Items">
+              <div className="rounded-xl border border-border divide-y divide-border text-xs overflow-hidden">
+                {selectedOrder.items.map((it, idx) => (
+                  <div key={idx} className="flex justify-between p-3">
+                    <div>
+                      <p className="font-semibold tracking-tight">{it.name}</p>
+                      <p className="text-muted-foreground text-[11px]">
+                        Size: {it.size} × {it.qty}
+                      </p>
+                    </div>
+                    <span className="font-mono font-bold text-foreground">
+                      {formatZAR(it.price * it.qty)}
+                    </span>
+                  </div>
+                ))}
+              </div>
+              <div className="flex justify-between font-mono font-bold text-sm pt-2">
+                <span>Total Settled:</span>
+                <span>{formatZAR(selectedOrder.total)}</span>
+              </div>
+            </DrawerSection>
+
+            <DrawerSection title="Courier Dispatch & Tracking">
+              <div className="space-y-4">
+                <label className="block text-xs">
+                  <span className="mb-1 block text-[10px] uppercase tracking-wider text-muted-foreground">
+                    Fulfillment Status
+                  </span>
+                  <select
+                    value={selectedOrder.shippingStatus}
+                    onChange={(e) =>
+                      setSelectedOrder({
+                        ...selectedOrder,
+                        shippingStatus: e.target.value as Order["shippingStatus"],
+                      })
+                    }
+                    className="w-full rounded-xl border border-border bg-background p-2.5 text-xs uppercase tracking-wider outline-none focus:border-foreground"
+                  >
+                    <option value="unfulfilled">Unfulfilled</option>
+                    <option value="dispatched">Dispatched</option>
+                    <option value="delivered">Delivered</option>
+                  </select>
+                </label>
+
+                <Field
+                  label="Assigned Courier"
+                  value={selectedOrder.courier}
+                  onChange={(v) => setSelectedOrder({ ...selectedOrder, courier: v })}
+                />
+
+                <Field
+                  label="Waybill / Tracking Number"
+                  value={selectedOrder.tracking}
+                  onChange={(v) => setSelectedOrder({ ...selectedOrder, tracking: v })}
 
 
 
