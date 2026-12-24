@@ -44,16 +44,6 @@ function ProductPage() {
   const images = productImages(product);
   const hasMultiple = images.length > 1;
 
-  const scrollToSlide = (index: number) => {
-    const el = galleryRef.current;
-    if (!el) return;
-    setActive(index);
-    el.scrollTo({
-      left: index * el.clientWidth,
-      behavior: "smooth",
-    });
-  };
-
   const handleGalleryScroll = () => {
     const el = galleryRef.current;
     if (!el || el.clientWidth === 0) return;
@@ -69,11 +59,7 @@ function ProductPage() {
       className="pb-12 md:grid md:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] md:items-start md:pb-16"
     >
       <section aria-label="Product photos" className="md:sticky md:top-0">
-        <div
-          className={`relative w-full overflow-hidden bg-slot ${
-            hasMultiple ? "md:h-[calc(100svh-11rem)]" : "md:h-[calc(100svh-3.5rem)]"
-          }`}
-        >
+        <div className="relative w-full overflow-hidden bg-slot md:h-[calc(100svh-3.5rem)]">
           {/* Sideways swipe/scroll gallery */}
           <div
             ref={galleryRef}
@@ -112,33 +98,6 @@ function ProductPage() {
             </span>
           )}
         </div>
-
-        {/* Scrollable thumbnail strip when multiple photos exist */}
-        {hasMultiple && (
-          <ul className="flex gap-2 overflow-x-auto px-5 pt-3 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:px-8">
-            {images.map((src, index) => (
-              <li key={`${src}-thumb-${index}`} className="w-16 shrink-0 sm:w-20">
-                <button
-                  type="button"
-                  aria-label={`Show photo ${index + 1}`}
-                  aria-pressed={index === active}
-                  onClick={() => scrollToSlide(index)}
-                  className={`press relative block aspect-square w-full overflow-hidden rounded-none border bg-slot transition-opacity ${
-                    index === active ? "border-foreground opacity-100" : "border-border opacity-60 hover:opacity-90"
-                  }`}
-                >
-                  <img
-                    src={src}
-                    alt=""
-                    loading="lazy"
-                    decoding="async"
-                    className="absolute inset-0 h-full w-full object-cover"
-                  />
-                </button>
-              </li>
-            ))}
-          </ul>
-        )}
       </section>
 
       <div className="px-5 pt-4 md:px-10 md:pt-24 lg:px-16">
@@ -151,9 +110,9 @@ function ProductPage() {
             aria-label={saved ? `Remove ${product.name} from wishlist` : `Save ${product.name} to wishlist`}
             aria-pressed={saved}
             onClick={() => toggleWishlist(product.slug)}
-            className="press grid size-10 shrink-0 place-items-center rounded-full border border-border text-foreground transition-colors hover:border-foreground"
+            className="press grid size-10 shrink-0 place-items-center bg-transparent text-foreground transition-opacity hover:opacity-70 focus-visible:outline-2 focus-visible:outline-ring"
           >
-            <HeartIcon filled={saved} className="size-4" />
+            <HeartIcon filled={saved} className="size-5" />
           </button>
         </div>
 
@@ -248,6 +207,8 @@ function ProductPage() {
     </div>
   );
 }
+
+
 
 
 
