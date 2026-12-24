@@ -601,6 +601,606 @@ export function AdminDashboard() {
         </div>
       </div>
     );
+  }
+
+  return (
+    <div className="min-h-screen bg-background font-sans text-foreground">
+      {/* TOP BAR */}
+      <header className="sticky top-0 z-40 flex h-16 items-center justify-between border-b border-border bg-background/95 px-4 backdrop-blur-md sm:px-6">
+        <div className="flex items-center gap-3">
+          <button
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            className="press rounded-xl border border-border p-2 md:hidden"
+            aria-label="Toggle navigation"
+          >
+            {mobileMenuOpen ? <X className="size-4" /> : <Menu className="size-4" />}
+          </button>
+          <div className="flex items-center gap-2.5">
+            <img
+              src={logoAsset.url}
+              alt="Logo"
+              className="size-7 object-contain invert dark:invert-0"
+            />
+            <span className="font-bold text-sm tracking-tight">{settings.storeName}</span>
+            <span className="hidden sm:inline-block rounded-full border border-border px-2 py-0.5 text-[10px] font-semibold uppercase tracking-wider text-muted-foreground">
+              Admin
+            </span>
+          </div>
+        </div>
+
+        <div className="flex items-center gap-2 sm:gap-3">
+          <button
+            onClick={() => setSearchOpen(true)}
+            className="press flex items-center gap-2 rounded-xl border border-border bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground transition-colors hover:text-foreground"
+          >
+            <Search className="size-3.5" />
+            <span className="hidden sm:inline">Spotlight search...</span>
+            <kbd className="hidden rounded bg-background px-1.5 py-0.5 text-[10px] font-mono border border-border sm:inline-block">
+              ⌘K
+            </kbd>
+          </button>
+
+          <Link
+            to="/"
+            target="_blank"
+            className="press flex items-center gap-1 rounded-xl border border-border px-3 py-1.5 text-xs font-semibold hover:border-foreground transition-colors"
+          >
+            <span className="hidden sm:inline">View Store</span>
+            <ArrowUpRight className="size-3.5" />
+          </Link>
+
+          <button
+            onClick={handleLogout}
+            title="Lock Portal"
+            className="press rounded-xl border border-border p-2 text-muted-foreground hover:text-destructive hover:border-destructive/40 transition-colors"
+          >
+            <LogOut className="size-4" />
+          </button>
+        </div>
+      </header>
+
+      <div className="flex">
+        {/* SIDEBAR NAVIGATION */}
+        <aside
+          className={`fixed inset-y-16 left-0 z-30 w-64 border-r border-border bg-background p-4 transition-transform duration-200 md:static md:translate-x-0 ${
+            mobileMenuOpen ? "translate-x-0 shadow-2xl" : "-translate-x-full md:translate-x-0"
+          }`}
+        >
+          <div className="space-y-1">
+            {NAV_ITEMS.map((item) => {
+              const Icon = item.icon;
+              const isActive = activeSection === item.id;
+              return (
+                <button
+                  key={item.id}
+                  onClick={() => {
+                    setActiveSection(item.id);
+                    setMobileMenuOpen(false);
+                  }}
+                  className={`flex w-full items-center justify-between rounded-xl px-3.5 py-2.5 text-xs font-medium transition-colors ${
+                    isActive
+                      ? "bg-foreground text-background font-semibold shadow-xs"
+                      : "text-muted-foreground hover:bg-muted/40 hover:text-foreground"
+                  }`}
+                >
+                  <div className="flex items-center gap-3">
+                    <Icon className="size-4" />
+                    <span>{item.label}</span>
+                  </div>
+                  {item.id === "orders" && unfulfilledCount > 0 && (
+                    <span
+                      className={`rounded-full px-2 py-0.5 text-[10px] font-bold ${
+                        isActive
+                          ? "bg-background text-foreground"
+                          : "bg-destructive text-destructive-foreground"
+                      }`}
+                    >
+                      {unfulfilledCount}
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </aside>
+
+        {/* MAIN MODULE CONTENT */}
+        <main className="flex-1 overflow-x-hidden p-4 sm:p-6 lg:p-8">
+          {/* DASHBOARD OVERVIEW */}
+          {activeSection === "dashboard" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Store Operations"
+                subtitle="Exodus Collection performance & live sales"
+                actions={
+                  <div className="flex items-center gap-2">
+                    <button
+                      onClick={() => downloadCsv("black-monarchy-orders.csv", orders)}
+                      className="press flex items-center gap-2 rounded-xl border border-border px-3.5 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                    >
+                      Export CSV
+                    </button>
+                    <PrimaryButton onClick={() => setIsNewProductOpen(true)}>
+                      <Plus className="size-4" /> Add Product
+                    </PrimaryButton>
+                  </div>
+                }
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+                <KpiCard
+                  label="Total Sales"
+                  value={formatZAR(totalRevenue)}
+                  hint="All settled transactions"
+                  icon={<CreditCard className="size-4" />}
+                />
+                <KpiCard
+                  label="Total Orders"
+                  value={orders.length}
+                  hint={`${unfulfilledCount} awaiting dispatch`}
+                  icon={<ShoppingBag className="size-4" />}
+                />
+                <KpiCard
+                  label="Units In Inventory"
+                  value={totalUnitsInStock}
+                  hint="Across all pieces & sizes"
+                  icon={<Boxes className="size-4" />}
+                />
+                <KpiCard
+                  label="Subscribers"
+                  value={subscribers.length}
+                  hint="VIP Launch List"
+                  icon={<Mail className="size-4" />}
+                />
+              </div>
+
+              {/* Recent Orders Overview */}
+              <Panel>
+                <div className="flex items-center justify-between border-b border-border p-5">
+                  <div>
+                    <h2 className="text-base font-semibold tracking-tight">Recent Orders</h2>
+                    <p className="text-xs text-muted-foreground">Latest storefront customer orders</p>
+                  </div>
+                  <button
+                    onClick={() => setActiveSection("orders")}
+                    className="text-xs font-semibold uppercase tracking-wider hover:underline"
+                  >
+                    View All →
+                  </button>
+                </div>
+
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Order ID</th>
+                        <th className="p-4">Customer</th>
+                        <th className="p-4">Items</th>
+                        <th className="p-4">Total</th>
+                        <th className="p-4">Payment</th>
+                        <th className="p-4">Fulfillment</th>
+                        <th className="p-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {orders.slice(0, 5).map((order) => (
+                        <tr key={order.id} className="hover:bg-muted/20 transition-colors">
+                          <td className="p-4 font-mono font-bold text-foreground">{order.id}</td>
+                          <td className="p-4">
+                            <p className="font-semibold text-foreground">{order.customer}</p>
+                            <p className="text-[11px] text-muted-foreground">{order.phone}</p>
+                          </td>
+                          <td className="p-4 text-muted-foreground">
+                            {order.items.map((it) => `${it.name} (${it.size}) × ${it.qty}`).join(", ")}
+                          </td>
+                          <td className="p-4 font-mono font-semibold text-foreground">
+                            {formatZAR(order.total)}
+                          </td>
+                          <td className="p-4">
+                            <StatusBadge label={order.paymentStatus} tone={paymentTone(order.paymentStatus)} />
+                          </td>
+                          <td className="p-4">
+                            <StatusBadge label={order.shippingStatus} tone={shippingTone(order.shippingStatus)} />
+                          </td>
+                          <td className="p-4 text-right">
+                            <button
+                              onClick={() => setSelectedOrder(order)}
+                              className="press rounded-xl border border-border px-3 py-1.5 text-[10px] uppercase tracking-wider hover:border-foreground"
+                            >
+                              Manage
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* ORDERS MODULE */}
+          {activeSection === "orders" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Customer Orders"
+                subtitle="Manage order fulfillment, couriers, and tracking numbers"
+                actions={
+                  <button
+                    onClick={() => downloadCsv("black-monarchy-orders.csv", orders)}
+                    className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                  >
+                    Export CSV
+                  </button>
+                }
+              />
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Order ID</th>
+                        <th className="p-4">Date</th>
+                        <th className="p-4">Customer</th>
+                        <th className="p-4">Courier</th>
+                        <th className="p-4">Total</th>
+                        <th className="p-4">Payment</th>
+                        <th className="p-4">Fulfillment</th>
+                        <th className="p-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {orders.map((order) => (
+                        <tr key={order.id} className="hover:bg-muted/20 transition-colors">
+                          <td className="p-4 font-mono font-bold text-foreground">{order.id}</td>
+                          <td className="p-4 text-muted-foreground">
+                            {new Date(order.createdAt).toLocaleDateString("en-ZA")}
+                          </td>
+                          <td className="p-4">
+                            <p className="font-semibold text-foreground">{order.customer}</p>
+                            <p className="text-[11px] text-muted-foreground truncate max-w-xs">
+                              {order.address}
+                            </p>
+                          </td>
+                          <td className="p-4 font-mono text-muted-foreground">
+                            {order.courier}
+                            {order.tracking && (
+                              <span className="block text-[10px] text-foreground font-semibold">
+                                {order.tracking}
+                              </span>
+                            )}
+                          </td>
+                          <td className="p-4 font-mono font-semibold text-foreground">
+                            {formatZAR(order.total)}
+                          </td>
+                          <td className="p-4">
+                            <StatusBadge label={order.paymentStatus} tone={paymentTone(order.paymentStatus)} />
+                          </td>
+                          <td className="p-4">
+                            <StatusBadge label={order.shippingStatus} tone={shippingTone(order.shippingStatus)} />
+                          </td>
+                          <td className="p-4 text-right">
+                            <button
+                              onClick={() => setSelectedOrder(order)}
+                              className="press rounded-xl border border-border px-3 py-1.5 text-[10px] uppercase tracking-wider hover:border-foreground"
+                            >
+                              Dispatch
+                            </button>
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* PRODUCTS MODULE */}
+          {activeSection === "products" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Garment Catalog"
+                subtitle="Exodus pieces, sizes, pricing, and photography"
+                actions={
+                  <div className="flex items-center gap-3">
+                    <button
+                      onClick={() => downloadCsv("products-catalog.csv", products)}
+                      className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                    >
+                      Export Catalog
+                    </button>
+                    <PrimaryButton onClick={() => setIsNewProductOpen(true)}>
+                      <Plus className="size-4" /> Add Product
+                    </PrimaryButton>
+                  </div>
+                }
+              />
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Garment</th>
+                        <th className="p-4">Category</th>
+                        <th className="p-4">Price</th>
+                        <th className="p-4">Total Stock</th>
+                        <th className="p-4">Sizes (S/M/L/XL)</th>
+                        <th className="p-4">Status</th>
+                        <th className="p-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {products.map((p) => {
+                        const totalStock = Object.values(p.stock).reduce((a, b) => a + b, 0);
+                        const statusKey = stockStatus({ stock_quantity: totalStock, low_stock_threshold: 10 });
+                        return (
+                          <tr key={p.id} className="hover:bg-muted/20 transition-colors">
+                            <td className="p-4">
+                              <div className="flex items-center gap-3">
+                                <img
+                                  src={p.image}
+                                  alt={p.name}
+                                  className="size-12 object-cover rounded-xl border border-border shrink-0"
+                                />
+                                <div>
+                                  <p className="text-sm font-semibold tracking-tight">{p.name}</p>
+                                  <p className="text-[10px] font-mono text-muted-foreground">{p.slug}</p>
+                                </div>
+                              </div>
+                            </td>
+                            <td className="p-4 uppercase tracking-wider font-mono text-muted-foreground">
+                              {p.category_id}
+                            </td>
+                            <td className="p-4 font-mono font-bold text-foreground">{formatZAR(p.price)}</td>
+                            <td className="p-4">
+                              <StatusBadge
+                                label={`${totalStock} Units (${STOCK_LABEL[statusKey]})`}
+                                tone={stockTone(statusKey)}
+                              />
+                            </td>
+                            <td className="p-4 font-mono text-muted-foreground">
+                              S: {p.stock.S ?? 0} | M: {p.stock.M ?? 0} | L: {p.stock.L ?? 0} | XL: {p.stock.XL ?? 0}
+                            </td>
+                            <td className="p-4">
+                              <StatusBadge
+                                label={p.status}
+                                tone={p.status === "active" ? "positive" : "neutral"}
+                              />
+                            </td>
+                            <td className="p-4 text-right">
+                              <button
+                                onClick={() => setEditingProduct(p)}
+                                className="press rounded-xl border border-border px-3 py-1.5 text-[10px] uppercase tracking-wider hover:border-foreground"
+                              >
+                                Edit Product
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* INVENTORY MODULE */}
+          {activeSection === "inventory" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Stock & Inventory Control"
+                subtitle="Live unit inventory counts per size with instant adjustment"
+                actions={
+                  <button
+                    onClick={() => downloadCsv("inventory.csv", products)}
+                    className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                  >
+                    Export Inventory CSV
+                  </button>
+                }
+              />
+
+              <div className="grid grid-cols-1 gap-4 sm:grid-cols-3 mb-6">
+                <KpiCard label="Total Units" value={totalUnitsInStock} hint="All sizes combined" />
+                <KpiCard
+                  label="Low Stock Pieces"
+                  value={
+                    products.filter((p) => Object.values(p.stock).reduce((a, b) => a + b, 0) < 10).length
+                  }
+                  hint="Less than 10 units remaining"
+                />
+                <KpiCard label="Active SKUs" value={products.length} hint="EXODUS 24/25 Pieces" />
+              </div>
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Piece Name</th>
+                        <th className="p-4">Size S</th>
+                        <th className="p-4">Size M</th>
+                        <th className="p-4">Size L</th>
+                        <th className="p-4">Size XL</th>
+                        <th className="p-4">Total Remaining</th>
+                        <th className="p-4 text-right">Action</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border font-mono">
+                      {products.map((p) => {
+                        const total = Object.values(p.stock).reduce((a, b) => a + b, 0);
+                        return (
+                          <tr key={p.id} className="hover:bg-muted/20">
+                            <td className="p-4 text-sm font-semibold tracking-tight font-sans">
+                              {p.name}
+                            </td>
+                            <td className="p-4">{p.stock.S ?? 0}</td>
+                            <td className="p-4">{p.stock.M ?? 0}</td>
+                            <td className="p-4">{p.stock.L ?? 0}</td>
+                            <td className="p-4">{p.stock.XL ?? 0}</td>
+                            <td className="p-4 font-bold text-foreground">{total} units</td>
+                            <td className="p-4 text-right">
+                              <button
+                                onClick={() => setEditingProduct(p)}
+                                className="press rounded-xl border border-border px-3 py-1.5 text-[10px] uppercase tracking-wider hover:border-foreground"
+                              >
+                                Adjust Stock
+                              </button>
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* COLLECTIONS MODULE */}
+          {activeSection === "collections" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Collections & Showroom"
+                subtitle="Editorial seasonal drops and runway pieces"
+                actions={
+                  <PrimaryButton onClick={() => setIsEditCollectionOpen(true)}>
+                    <Edit2 className="size-3.5" /> Edit Drop Details
+                  </PrimaryButton>
+                }
+              />
+
+              <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <Panel className="p-6 space-y-4">
+                  <div className="flex items-center justify-between">
+                    <span className="text-[10px] uppercase tracking-widest text-muted-foreground font-mono">
+                      {collection.status} Drop
+                    </span>
+                    <StatusBadge
+                      label={collection.status.toUpperCase()}
+                      tone={collection.status === "active" ? "positive" : "neutral"}
+                    />
+                  </div>
+                  <h3 className="text-xl font-bold tracking-tight">{collection.name}</h3>
+                  <p className="text-xs text-muted-foreground leading-relaxed">{collection.description}</p>
+                  <div className="flex items-center justify-between border-t border-border pt-4 text-xs font-mono">
+                    <span>{products.length} Garments Linked</span>
+                    <span className="text-foreground font-bold">{collection.season}</span>
+                  </div>
+                  <div className="flex gap-2 pt-2">
+                    <Link
+                      to="/collections/$collection"
+                      params={{ collection: "exodus-24-25" }}
+                      target="_blank"
+                      className="press rounded-xl border border-border px-3.5 py-2 uppercase tracking-wider text-[10px] hover:border-foreground transition-colors"
+                    >
+                      View Live Showroom ↗
+                    </Link>
+                    <button
+                      onClick={() => setIsEditCollectionOpen(true)}
+                      className="press rounded-xl border border-border px-3.5 py-2 uppercase tracking-wider text-[10px] hover:border-foreground transition-colors"
+                    >
+                      Edit Drop Information
+                    </button>
+                  </div>
+                </Panel>
+              </div>
+            </div>
+          )}
+
+          {/* CUSTOMERS MODULE */}
+          {activeSection === "customers" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Clientele & Patrons"
+                subtitle="Customer lifetime orders and profiles"
+                actions={
+                  <button
+                    onClick={() => downloadCsv("customers.csv", customers)}
+                    className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                  >
+                    Export Customers CSV
+                  </button>
+                }
+              />
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Customer Name</th>
+                        <th className="p-4">Email</th>
+                        <th className="p-4">Phone</th>
+                        <th className="p-4">Region</th>
+                        <th className="p-4">Orders</th>
+                        <th className="p-4">Total Spent</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {customers.map((c) => (
+                        <tr key={c.id} className="hover:bg-muted/20 transition-colors">
+                          <td className="p-4 font-semibold text-foreground">{c.name}</td>
+                          <td className="p-4 text-muted-foreground">{c.email}</td>
+                          <td className="p-4 font-mono text-muted-foreground">{c.phone}</td>
+                          <td className="p-4">{c.city}</td>
+                          <td className="p-4 font-mono font-bold">{c.ordersCount}</td>
+                          <td className="p-4 font-mono font-bold text-foreground">
+                            {formatZAR(c.totalSpent)}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </Panel>
+            </div>
+          )}
+
+          {/* SUBSCRIBERS MODULE */}
+          {activeSection === "subscribers" && (
+            <div className="space-y-6">
+              <PageHeader
+                title="Mailing List & VIP Launch"
+                subtitle="Newsletter subscribers and launch alerts"
+                actions={
+                  <button
+                    onClick={() => downloadCsv("subscribers.csv", subscribers)}
+                    className="press flex items-center gap-2 rounded-xl border border-border px-4 py-2 text-xs font-semibold uppercase tracking-wider hover:border-foreground transition-colors"
+                  >
+                    Export Subscribers CSV
+                  </button>
+                }
+              />
+
+              <Panel>
+                <div className="overflow-x-auto">
+                  <table className="w-full text-left text-xs">
+                    <thead className="border-b border-border bg-muted/40 uppercase tracking-wider text-muted-foreground text-[10px]">
+                      <tr>
+                        <th className="p-4">Subscriber Email</th>
+                        <th className="p-4">Acquisition Source</th>
+                        <th className="p-4">Subscribed Date</th>
+                        <th className="p-4">Status</th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {subscribers.map((s) => (
+                        <tr key={s.id} className="hover:bg-muted/20">
+                          <td className="p-4 font-mono font-semibold text-foreground">{s.email}</td>
+                          <td className="p-4 text-muted-foreground">{s.source}</td>
+                          <td className="p-4 font-mono text-muted-foreground">{s.subscribedAt}</td>
+                          <td className="p-4">
+                            <StatusBadge
+                              label={s.status}
+                              tone={s.status === "active" ? "positive" : "neutral"}
+                            />
+                          </td>
+                        </tr>
 
 
 
