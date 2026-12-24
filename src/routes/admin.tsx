@@ -1801,6 +1801,598 @@ export function AdminDashboard() {
                   label="Waybill / Tracking Number"
                   value={selectedOrder.tracking}
                   onChange={(v) => setSelectedOrder({ ...selectedOrder, tracking: v })}
+                />
+              </div>
+            </DrawerSection>
+          </div>
+        </AdminDrawer>
+      )}
+
+      {/* EDIT PRODUCT DRAWER (WITH MULTI-IMAGE UPLOADER & DELETE) */}
+      {editingProduct && (
+        <AdminDrawer
+          title={editingProduct.name}
+          subtitle="Garment Configuration & Inventory"
+          onClose={() => setEditingProduct(null)}
+          footer={
+            <div className="flex w-full justify-between items-center">
+              <GhostButton
+                danger
+                onClick={() => {
+                  if (confirm(`Are you sure you want to delete ${editingProduct.name}?`)) {
+                    setProducts((prev) => prev.filter((p) => p.id !== editingProduct.id));
+                    logActivity("Deleted product", editingProduct.name);
+                    setEditingProduct(null);
+                  }
+                }}
+              >
+                <Trash2 className="size-3.5 inline mr-1" /> Delete
+              </GhostButton>
+              <div className="flex gap-2">
+                <GhostButton onClick={() => setEditingProduct(null)}>Cancel</GhostButton>
+                <PrimaryButton
+                  onClick={() => {
+                    setProducts((prev) =>
+                      prev.map((p) => (p.id === editingProduct.id ? editingProduct : p)),
+                    );
+                    logActivity("Updated garment details", editingProduct.name);
+                    setEditingProduct(null);
+                  }}
+                >
+                  Save Product
+                </PrimaryButton>
+              </div>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <Field
+              label="Garment Name"
+              value={editingProduct.name}
+              onChange={(v) => setEditingProduct({ ...editingProduct, name: v })}
+            />
+
+            <Field
+              label="Price (ZAR)"
+              type="number"
+              value={editingProduct.price}
+              onChange={(v) =>
+                setEditingProduct({ ...editingProduct, price: parseFloat(v) || 0 })
+              }
+            />
+
+            <label className="block text-xs">
+              <span className="mb-1 block text-[10px] uppercase tracking-wider text-muted-foreground">
+                Category
+              </span>
+              <select
+                value={editingProduct.category_id}
+                onChange={(e) =>
+                  setEditingProduct({
+                    ...editingProduct,
+                    category_id: e.target.value as CategorySlug,
+                  })
+                }
+                className="w-full rounded-xl border border-border bg-background p-2.5 text-xs outline-none focus:border-foreground"
+              >
+                {CATEGORIES.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* MULTI-IMAGE UPLOADER (COVER + GALLERY) */}
+            <MultiImageUploadField
+              label="Garment Photography (Cover + Gallery)"
+              cover={editingProduct.image}
+              extras={editingProduct.images}
+              onChange={(nextCover, nextExtras) =>
+                setEditingProduct({
+                  ...editingProduct,
+                  image: nextCover,
+                  images: nextExtras,
+                })
+              }
+            />
+
+            <FieldTextarea
+              label="Product Story / Description"
+              value={editingProduct.description || ""}
+              onChange={(v) => setEditingProduct({ ...editingProduct, description: v })}
+              placeholder="Editorial description of the piece..."
+              rows={3}
+            />
+
+            <DrawerSection title="Stock Quantity Per Size">
+              <div className="grid grid-cols-4 gap-2">
+                {(["S", "M", "L", "XL"] as const).map((sz) => (
+                  <div key={sz}>
+                    <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
+                      {sz}
+                    </span>
+                    <input
+                      type="number"
+                      min={0}
+                      value={editingProduct.stock[sz] ?? 0}
+                      onChange={(e) =>
+                        setEditingProduct({
+                          ...editingProduct,
+                          stock: {
+                            ...editingProduct.stock,
+                            [sz]: parseInt(e.target.value) || 0,
+                          },
+                        })
+                      }
+                      className="w-full rounded-lg border border-border bg-background p-2 text-center text-xs font-mono outline-none focus:border-foreground"
+                    />
+                  </div>
+                ))}
+              </div>
+            </DrawerSection>
+
+            <DrawerToggle
+              label="Product Active"
+              description="Visible to customers in the catalog"
+              checked={editingProduct.status === "active"}
+              onChange={(chk) =>
+                setEditingProduct({
+                  ...editingProduct,
+                  status: chk ? "active" : "archived",
+                })
+              }
+            />
+          </div>
+        </AdminDrawer>
+      )}
+
+      {/* CREATE NEW PRODUCT DRAWER (WITH MULTI-IMAGE UPLOADER) */}
+      {isNewProductOpen && (
+        <AdminDrawer
+          title="Add New Garment"
+          subtitle="EXODUS Collection Piece"
+          onClose={() => setIsNewProductOpen(false)}
+          footer={
+            <div className="flex w-full justify-end gap-2">
+              <GhostButton onClick={() => setIsNewProductOpen(false)}>Cancel</GhostButton>
+              <PrimaryButton
+                disabled={!newProductForm.name.trim()}
+                onClick={() => {
+                  const slug = newProductForm.name
+                    .toLowerCase()
+                    .replace(/[^a-z0-9]+/g, "-")
+                    .replace(/^-+|-+$/g, "");
+
+                  const newP: ExtendedProduct = {
+                    id: `prod-${Date.now()}`,
+                    slug: slug || `garment-${Date.now()}`,
+                    name: newProductForm.name.trim(),
+                    category_id: newProductForm.category_id,
+                    collection_id: "exodus-24-25",
+                    price: Number(newProductForm.price) || 750,
+                    image: newProductForm.image || PRODUCTS[0]?.image || "",
+                    images: newProductForm.images,
+                    sizes: ["S", "M", "L", "XL"],
+                    stock: {
+                      S: Number(newProductForm.stockS) || 0,
+                      M: Number(newProductForm.stockM) || 0,
+                      L: Number(newProductForm.stockL) || 0,
+                      XL: Number(newProductForm.stockXL) || 0,
+                    },
+                    status: newProductForm.status,
+                    description: newProductForm.description,
+                  };
+
+                  setProducts((prev) => [newP, ...prev]);
+                  logActivity("Added new garment", newP.name);
+                  setIsNewProductOpen(false);
+
+                  // Reset form
+                  setNewProductForm({
+                    name: "",
+                    price: 750,
+                    category_id: "mens",
+                    image: PRODUCTS[0]?.image || "",
+                    images: [],
+                    description: "Brand new Black Monarchy garment cut from luxury heavyweight cotton.",
+                    stockS: 5,
+                    stockM: 10,
+                    stockL: 8,
+                    stockXL: 4,
+                    status: "active",
+                  });
+                }}
+              >
+                Create Product
+              </PrimaryButton>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <Field
+              label="Garment Name *"
+              value={newProductForm.name}
+              onChange={(v) => setNewProductForm({ ...newProductForm, name: v })}
+              placeholder="e.g. Monarchy Oversized Hoodie"
+            />
+
+            <Field
+              label="Price in Rands (ZAR) *"
+              type="number"
+              value={newProductForm.price}
+              onChange={(v) =>
+                setNewProductForm({ ...newProductForm, price: parseFloat(v) || 0 })
+              }
+            />
+
+            <label className="block text-xs">
+              <span className="mb-1 block text-[10px] uppercase tracking-wider text-muted-foreground">
+                Category
+              </span>
+              <select
+                value={newProductForm.category_id}
+                onChange={(e) =>
+                  setNewProductForm({
+                    ...newProductForm,
+                    category_id: e.target.value as CategorySlug,
+                  })
+                }
+                className="w-full rounded-xl border border-border bg-background p-2.5 text-xs outline-none focus:border-foreground"
+              >
+                {CATEGORIES.map((cat) => (
+                  <option key={cat.slug} value={cat.slug}>
+                    {cat.name}
+                  </option>
+                ))}
+              </select>
+            </label>
+
+            {/* MULTI-IMAGE UPLOADER (COVER + GALLERY) */}
+            <MultiImageUploadField
+              label="Garment Photography (Cover + Gallery)"
+              cover={newProductForm.image}
+              extras={newProductForm.images}
+              onChange={(nextCover, nextExtras) =>
+                setNewProductForm({
+                  ...newProductForm,
+                  image: nextCover,
+                  images: nextExtras,
+                })
+              }
+            />
+
+            <FieldTextarea
+              label="Garment Description / Editorial Story"
+              value={newProductForm.description}
+              onChange={(v) => setNewProductForm({ ...newProductForm, description: v })}
+              placeholder="Describe the fabric, fit, and details..."
+              rows={3}
+            />
+
+            <DrawerSection title="Initial Inventory Counts">
+              <div className="grid grid-cols-4 gap-2">
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
+                    S
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={newProductForm.stockS}
+                    onChange={(e) =>
+                      setNewProductForm({
+                        ...newProductForm,
+                        stockS: parseInt(e.target.value) || 0,
+                      })
+                    }
+                    className="w-full rounded-lg border border-border bg-background p-2 text-center text-xs font-mono outline-none focus:border-foreground"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
+                    M
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={newProductForm.stockM}
+                    onChange={(e) =>
+                      setNewProductForm({
+                        ...newProductForm,
+                        stockM: parseInt(e.target.value) || 0,
+                      })
+                    }
+                    className="w-full rounded-lg border border-border bg-background p-2 text-center text-xs font-mono outline-none focus:border-foreground"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
+                    L
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={newProductForm.stockL}
+                    onChange={(e) =>
+                      setNewProductForm({
+                        ...newProductForm,
+                        stockL: parseInt(e.target.value) || 0,
+                      })
+                    }
+                    className="w-full rounded-lg border border-border bg-background p-2 text-center text-xs font-mono outline-none focus:border-foreground"
+                  />
+                </div>
+                <div>
+                  <span className="text-[10px] font-bold uppercase text-muted-foreground block mb-1">
+                    XL
+                  </span>
+                  <input
+                    type="number"
+                    min={0}
+                    value={newProductForm.stockXL}
+                    onChange={(e) =>
+                      setNewProductForm({
+                        ...newProductForm,
+                        stockXL: parseInt(e.target.value) || 0,
+                      })
+                    }
+                    className="w-full rounded-lg border border-border bg-background p-2 text-center text-xs font-mono outline-none focus:border-foreground"
+                  />
+                </div>
+              </div>
+            </DrawerSection>
+
+            <DrawerToggle
+              label="Make Immediately Active"
+              description="Publish garment directly into the live showroom"
+              checked={newProductForm.status === "active"}
+              onChange={(chk) =>
+                setNewProductForm({
+                  ...newProductForm,
+                  status: chk ? "active" : "archived",
+                })
+              }
+            />
+          </div>
+        </AdminDrawer>
+      )}
+
+      {/* CREATE DISCOUNT CODE DRAWER */}
+      {isNewDiscountOpen && (
+        <AdminDrawer
+          title="New Discount Code"
+          subtitle="Promotional campaign voucher"
+          onClose={() => setIsNewDiscountOpen(false)}
+          footer={
+            <div className="flex w-full justify-end gap-2">
+              <GhostButton onClick={() => setIsNewDiscountOpen(false)}>Cancel</GhostButton>
+              <PrimaryButton
+                disabled={!newPromoForm.code.trim()}
+                onClick={() => {
+                  const newDisc: DiscountCode = {
+                    id: `disc-${Date.now()}`,
+                    code: newPromoForm.code.trim().toUpperCase(),
+                    type: newPromoForm.type,
+                    value: Number(newPromoForm.value) || 10,
+                    minSpend: Number(newPromoForm.minSpend) || 0,
+                    usageCount: 0,
+                    maxUsage: Number(newPromoForm.maxUsage) || 100,
+                    status: "active",
+                  };
+                  setDiscounts((prev) => [newDisc, ...prev]);
+                  logActivity("Created promotional coupon", newDisc.code);
+                  setIsNewDiscountOpen(false);
+                  setNewPromoForm({
+                    code: "",
+                    type: "percent",
+                    value: 15,
+                    minSpend: 500,
+                    maxUsage: 100,
+                  });
+                }}
+              >
+                Create Promo Code
+              </PrimaryButton>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <Field
+              label="Promo Code *"
+              value={newPromoForm.code}
+              onChange={(v) => setNewPromoForm({ ...newPromoForm, code: v })}
+              placeholder="e.g. VIP25"
+            />
+
+            <label className="block text-xs">
+              <span className="mb-1 block text-[10px] uppercase tracking-wider text-muted-foreground">
+                Benefit Type
+              </span>
+              <select
+                value={newPromoForm.type}
+                onChange={(e) =>
+                  setNewPromoForm({
+                    ...newPromoForm,
+                    type: e.target.value as "percent" | "fixed",
+                  })
+                }
+                className="w-full rounded-xl border border-border bg-background p-2.5 text-xs outline-none focus:border-foreground"
+              >
+                <option value="percent">Percentage Off (%)</option>
+                <option value="fixed">Fixed Rand Amount Off (R)</option>
+              </select>
+            </label>
+
+            <Field
+              label={newPromoForm.type === "percent" ? "Discount Percentage (%)" : "Discount Amount (ZAR)"}
+              type="number"
+              value={newPromoForm.value}
+              onChange={(v) => setNewPromoForm({ ...newPromoForm, value: parseFloat(v) || 0 })}
+            />
+
+            <Field
+              label="Minimum Order Spend (ZAR)"
+              type="number"
+              value={newPromoForm.minSpend}
+              onChange={(v) => setNewPromoForm({ ...newPromoForm, minSpend: parseFloat(v) || 0 })}
+              placeholder="e.g. 500"
+            />
+
+            <Field
+              label="Maximum Usage Limit"
+              type="number"
+              value={newPromoForm.maxUsage}
+              onChange={(v) => setNewPromoForm({ ...newPromoForm, maxUsage: parseInt(v) || 100 })}
+            />
+          </div>
+        </AdminDrawer>
+      )}
+
+      {/* EDIT EXISTING DISCOUNT DRAWER */}
+      {editingDiscount && (
+        <AdminDrawer
+          title={`Edit Coupon: ${editingDiscount.code}`}
+          subtitle="Modify code rules or remove"
+          onClose={() => setEditingDiscount(null)}
+          footer={
+            <div className="flex w-full justify-between items-center">
+              <GhostButton
+                danger
+                onClick={() => {
+                  setDiscounts((prev) => prev.filter((d) => d.id !== editingDiscount.id));
+                  logActivity("Deleted discount code", editingDiscount.code);
+                  setEditingDiscount(null);
+                }}
+              >
+                <Trash2 className="size-3.5 inline mr-1" /> Delete Code
+              </GhostButton>
+              <div className="flex gap-2">
+                <GhostButton onClick={() => setEditingDiscount(null)}>Cancel</GhostButton>
+                <PrimaryButton
+                  onClick={() => {
+                    setDiscounts((prev) =>
+                      prev.map((d) => (d.id === editingDiscount.id ? editingDiscount : d)),
+                    );
+                    logActivity("Updated discount code", editingDiscount.code);
+                    setEditingDiscount(null);
+                  }}
+                >
+                  Save Code
+                </PrimaryButton>
+              </div>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <Field
+              label="Coupon Code"
+              value={editingDiscount.code}
+              onChange={(v) =>
+                setEditingDiscount({ ...editingDiscount, code: v.toUpperCase() })
+              }
+            />
+
+            <Field
+              label="Discount Value"
+              type="number"
+              value={editingDiscount.value}
+              onChange={(v) =>
+                setEditingDiscount({ ...editingDiscount, value: parseFloat(v) || 0 })
+              }
+            />
+
+            <Field
+              label="Minimum Spend (ZAR)"
+              type="number"
+              value={editingDiscount.minSpend ?? 0}
+              onChange={(v) =>
+                setEditingDiscount({ ...editingDiscount, minSpend: parseFloat(v) || 0 })
+              }
+            />
+
+            <DrawerToggle
+              label="Promo Code Active"
+              description="Allow customers to apply this coupon at checkout"
+              checked={editingDiscount.status === "active"}
+              onChange={(chk) =>
+                setEditingDiscount({
+                  ...editingDiscount,
+                  status: chk ? "active" : "inactive",
+                })
+              }
+            />
+          </div>
+        </AdminDrawer>
+      )}
+
+      {/* EDIT COLLECTION INFORMATION DRAWER */}
+      {isEditCollectionOpen && (
+        <AdminDrawer
+          title="Edit Collection Drop"
+          subtitle="Showroom metadata and season tags"
+          onClose={() => setIsEditCollectionOpen(false)}
+          footer={
+            <div className="flex w-full justify-end gap-2">
+              <GhostButton onClick={() => setIsEditCollectionOpen(false)}>Cancel</GhostButton>
+              <PrimaryButton
+                onClick={() => {
+                  localStorage.setItem("bm_admin_collection", JSON.stringify(collection));
+                  logActivity("Updated collection details", collection.name);
+                  setIsEditCollectionOpen(false);
+                }}
+              >
+                Save Drop Info
+              </PrimaryButton>
+            </div>
+          }
+        >
+          <div className="space-y-6">
+            <Field
+              label="Collection Title"
+              value={collection.name}
+              onChange={(v) => setCollection({ ...collection, name: v })}
+            />
+
+            <Field
+              label="Season Tag"
+              value={collection.season}
+              onChange={(v) => setCollection({ ...collection, season: v })}
+              placeholder="e.g. FW 24/25"
+            />
+
+            <FieldTextarea
+              label="Editorial Blurb"
+              value={collection.description}
+              onChange={(v) => setCollection({ ...collection, description: v })}
+              rows={3}
+            />
+
+            <label className="block text-xs">
+              <span className="mb-1 block text-[10px] uppercase tracking-wider text-muted-foreground">
+                Drop Status
+              </span>
+              <select
+                value={collection.status}
+                onChange={(e) =>
+                  setCollection({
+                    ...collection,
+                    status: e.target.value as CollectionConfig["status"],
+                  })
+                }
+                className="w-full rounded-xl border border-border bg-background p-2.5 text-xs outline-none focus:border-foreground"
+              >
+                <option value="active">Active Drop</option>
+                <option value="upcoming">Upcoming Drop</option>
+                <option value="archived">Archived</option>
+              </select>
+            </label>
+          </div>
+        </AdminDrawer>
+      )}
+    </div>
+  );
+}
 
 
 
