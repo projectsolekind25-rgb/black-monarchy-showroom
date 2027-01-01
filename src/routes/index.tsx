@@ -33,7 +33,7 @@ export default function Index() {
           <p className="rise pl-[0.3em] text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-2 whitespace-nowrap pl-[0.12em] font-serif text-[7vw] leading-tight font-normal uppercase tracking-[0.12em] text-white drop-shadow-sm sm:mt-3 sm:text-[6vw] md:text-[4.5vw] lg:text-[4rem]">
+          <h1 className="rise mt-2 whitespace-nowrap pl-[0.03em] font-serif text-[7vw] leading-tight font-normal uppercase tracking-[0.03em] text-white drop-shadow-sm sm:mt-3 sm:text-[6vw] md:text-[4.5vw] lg:text-[4rem]">
             Black Monarchy
           </h1>
           <Link
@@ -120,6 +120,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
