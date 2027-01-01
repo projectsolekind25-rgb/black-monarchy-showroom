@@ -1,11 +1,8 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useEffect, useState } from "react";
 import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
 import { CATEGORY_IMAGES, HERO_IMAGE } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
-import { SITE_BASE } from "@/lib/site-base";
-import logoAsset from "@/assets/black-monarchy-logo.png.asset.json";
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -17,15 +14,6 @@ export const Route = createFileRoute("/")({
 });
 
 export default function Index() {
-  const [showOriginal, setShowOriginal] = useState(false);
-
-  useEffect(() => {
-    const id = window.setInterval(() => {
-      setShowOriginal((prev) => !prev);
-    }, 1800);
-    return () => window.clearInterval(id);
-  }, []);
-
   return (
     <>
       {/* 1. Full-bleed hero section */}
@@ -45,59 +33,26 @@ export default function Index() {
           <p className="rise pl-[0.3em] text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-2 pl-[0.14em] font-serif text-[14vw] font-normal uppercase tracking-[0.14em] text-white drop-shadow-sm sm:mt-3 md:text-[8.5vw] lg:text-[7.5rem]">
-            Exodus
+          <h1 className="rise mt-2 whitespace-nowrap pl-[0.12em] font-serif text-[7vw] leading-tight font-normal uppercase tracking-[0.12em] text-white drop-shadow-sm sm:mt-3 sm:text-[6vw] md:text-[4.5vw] lg:text-[4rem]">
+            Black Monarchy
           </h1>
           <Link
             to="/collections/$collection"
             params={{ collection: CURRENT_COLLECTION.slug }}
-            className="press rise mt-5 inline-flex h-11 items-center rounded-full bg-white px-6 text-sm font-medium text-black transition-transform hover:opacity-90 sm:mt-6 sm:h-12 sm:px-7"
+            className="press rise mt-5 inline-flex h-11 items-center rounded-full border border-white/80 bg-transparent px-6 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/10 sm:mt-6 sm:h-12 sm:px-7"
           >
-            Shop Collection
+            Discover Collection
           </Link>
         </div>
       </section>
 
-      {/* 2. Editorial Interlude: Alternating Buffering Logo + Slogan */}
+      {/* 2. Editorial Interlude: Slogan only */}
       <section
         aria-label="Brand manifesto"
-        className="relative border-y border-border/60 bg-background py-8 text-center sm:py-10 md:py-12"
+        className="relative border-y border-border/60 bg-background py-6 text-center sm:py-7 md:py-8"
       >
         <div className="mx-auto flex max-w-xl flex-col items-center px-5">
-          <div className="relative flex size-24 items-center justify-center sm:size-28 md:size-32">
-            <span
-              aria-hidden="true"
-              className="pointer-events-none absolute inset-0 animate-spin rounded-full border border-foreground/15 border-t-foreground/80 [animation-duration:2.4s]"
-            />
-
-            {/* Uploaded stacked wordmark (shows first) */}
-            <img
-              src={`${SITE_BASE}black-monarchy-wordmark.png`}
-              alt="Black Monarchy"
-              width={1232}
-              height={1277}
-              loading="lazy"
-              decoding="async"
-              className={`absolute h-auto w-14 object-contain invert dark:invert-0 transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] sm:w-16 md:w-18 ${
-                showOriginal ? "scale-95 opacity-0" : "scale-100 opacity-100"
-              }`}
-            />
-
-            {/* Original circular emblem (shows after 1.8s) */}
-            <img
-              src={logoAsset.url}
-              alt="Black Monarchy emblem"
-              width={160}
-              height={160}
-              loading="lazy"
-              decoding="async"
-              className={`absolute size-12 object-contain dark:invert transition-all duration-500 ease-[cubic-bezier(0.32,0.72,0,1)] sm:size-14 md:size-16 ${
-                showOriginal ? "scale-100 opacity-100" : "scale-95 opacity-0"
-              }`}
-            />
-          </div>
-
-          <h2 className="mt-4 font-serif text-[11px] font-normal uppercase tracking-[0.22em] text-foreground/80 whitespace-nowrap sm:text-xs md:text-sm">
+          <h2 className="font-serif text-[11px] font-normal uppercase tracking-[0.22em] text-foreground/80 whitespace-nowrap sm:text-xs md:text-sm">
             Now Everything Changes
           </h2>
         </div>
@@ -165,6 +120,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
