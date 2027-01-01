@@ -5,6 +5,8 @@ import { productsForCategory, useProducts } from "@/lib/products";
 import { CATEGORY_IMAGES } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
 
+const shortCategoryName = (name: string) => name.replace(/\s+wear$/i, "");
+
 export const Route = createFileRoute("/shop/$category")({
   loader: ({ params }) => {
     const cat = getCategory(params.category);
@@ -37,8 +39,8 @@ function CategoryPage() {
         />
         <div className="pointer-events-none absolute inset-0 bg-linear-to-t from-black/65 via-black/15 to-transparent" />
         <div className="absolute inset-x-0 bottom-0 mx-auto max-w-[1440px] px-5 pb-12 md:px-8">
-          <h1 className="rise font-serif text-[12vw] font-normal uppercase tracking-[0.12em] text-white drop-shadow-sm md:text-[8vw] lg:text-[7rem]">
-            {cat.name}
+          <h1 className="rise font-sans text-lg font-semibold uppercase tracking-[0.22em] text-white drop-shadow-sm sm:text-xl md:text-lg xl:text-xl">
+            {shortCategoryName(cat.name)}
           </h1>
           <p className="mt-4 max-w-sm text-sm leading-relaxed text-white/85 drop-shadow-sm">
             {cat.blurb}
@@ -58,7 +60,7 @@ function CategoryPage() {
               params={{ category: c.slug }}
               className="press rounded-full border border-border px-4 py-2 text-xs uppercase tracking-widest text-muted-foreground"
             >
-              {c.name}
+              {shortCategoryName(c.name)}
             </Link>
           ))}
         </div>
@@ -74,6 +76,7 @@ function CategoryPage() {
     </div>
   );
 }
+
 
 
 
