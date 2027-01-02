@@ -3,6 +3,37 @@ import { CATEGORIES, CURRENT_COLLECTION } from "@/lib/catalog";
 import { ImageSlot } from "@/components/site/ImageSlot";
 import { CATEGORY_IMAGES, HERO_IMAGE } from "@/lib/brand-images";
 import { pageHead } from "@/components/site/PageHead";
+import { SITE_BASE } from "@/lib/site-base";
+
+const ABOUT_VIDEOS = [
+  {
+    src: `${SITE_BASE}about-video-1.mp4`,
+    label: "Black Monarchy brand film clip 1",
+  },
+  {
+    src: `${SITE_BASE}about-video-2.mp4`,
+    label: "Black Monarchy brand film clip 2",
+  },
+];
+
+const ABOUT_STORIES = [
+  {
+    src: `${SITE_BASE}about-story-1.jpg`,
+    alt: "Black Monarchy founder story — part 1",
+  },
+  {
+    src: `${SITE_BASE}about-story-2.jpg`,
+    alt: "Black Monarchy founder story — part 2",
+  },
+  {
+    src: `${SITE_BASE}about-story-3.jpg`,
+    alt: "Black Monarchy founder story — part 3",
+  },
+  {
+    src: `${SITE_BASE}about-story-4.jpg`,
+    alt: "Black Monarchy founder story — part 4",
+  },
+];
 
 export const Route = createFileRoute("/")({
   head: () =>
@@ -96,23 +127,68 @@ export default function Index() {
         </div>
       </section>
 
-      {/* 4. Brand Story */}
+      {/* 4. About Black Monarchy — 2 Portrait Videos + 4 Story Images */}
       <section aria-label="About Black Monarchy" className="border-t border-border bg-background">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-10 px-5 py-20 md:grid-cols-12 md:px-8 md:py-24">
-          <ImageSlot ratio="4/5" label="About" className="md:col-span-7" />
-          <div className="md:col-span-4 md:col-start-9">
-            <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">Brand Story</p>
-            <h2 className="mt-4 font-serif text-4xl font-normal uppercase tracking-[0.08em] md:text-5xl">
-              Born to rule the street.
+        <div className="mx-auto max-w-[1440px] px-5 py-14 sm:py-16 md:px-8 md:py-20">
+          <div className="mb-8 max-w-2xl md:mb-10">
+            <p className="text-[11px] uppercase tracking-[0.3em] text-muted-foreground">
+              About · Durban, SA
+            </p>
+            <h2 className="mt-3 font-serif text-3xl font-normal uppercase tracking-[0.06em] md:text-5xl">
+              Now Everything Changes.
             </h2>
-            <p className="mt-6 text-[15px] leading-[1.8] text-muted-foreground">
-              Black Monarchy is a South African label built on the idea that what you wear is a declaration. Every piece is designed to carry weight — in fabric, in fit and in meaning.
+          </div>
+
+          {/* 2 Portrait Videos: swipe sideways on phones, 2-up on tablet/desktop */}
+          <div className="-mx-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:grid md:grid-cols-2 md:gap-6 md:overflow-visible md:px-0 md:pb-0">
+            {ABOUT_VIDEOS.map((video) => (
+              <div
+                key={video.src}
+                className="aspect-[4/5] w-[82vw] max-w-[360px] shrink-0 snap-start overflow-hidden rounded-none bg-slot md:w-full md:max-w-none"
+              >
+                <video
+                  src={video.src}
+                  aria-label={video.label}
+                  autoPlay
+                  loop
+                  muted
+                  playsInline
+                  controls
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* 4 Founder Story Images: swipe sideways on phones, 4-across on desktop */}
+          <div className="-mx-5 mt-5 flex snap-x snap-mandatory gap-3 overflow-x-auto px-5 pb-2 [scrollbar-width:none] [&::-webkit-scrollbar]:hidden md:mx-0 md:mt-6 md:grid md:grid-cols-4 md:gap-4 md:overflow-visible md:px-0 md:pb-0">
+            {ABOUT_STORIES.map((story) => (
+              <div
+                key={story.src}
+                className="aspect-[4/5] w-[78vw] max-w-[300px] shrink-0 snap-start overflow-hidden rounded-none bg-slot md:w-full md:max-w-none"
+              >
+                <img
+                  src={story.src}
+                  alt={story.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            ))}
+          </div>
+
+          {/* Short brand note + link to full About page with YouTube film */}
+          <div className="mt-8 flex flex-col items-start justify-between gap-6 border-t border-border/60 pt-8 md:mt-10 md:flex-row md:items-end">
+            <p className="max-w-xl text-[15px] leading-[1.8] text-muted-foreground">
+              Black Monarchy is a South African label built in Durban on the idea that what you wear is a declaration. Every piece is designed to carry weight — in fabric, in fit and in meaning.
             </p>
             <Link
               to="/about"
-              className="press mt-8 inline-flex h-12 items-center rounded-full border border-foreground px-7 text-sm font-medium"
+              className="press inline-flex h-12 shrink-0 items-center rounded-full border border-foreground px-7 text-sm font-medium"
             >
-              Read Our Story
+              Watch Brand Film
             </Link>
           </div>
         </div>
@@ -120,6 +196,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
