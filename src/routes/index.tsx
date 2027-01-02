@@ -83,16 +83,16 @@ export default function Index() {
         <div className="pointer-events-none absolute inset-0 hidden dark:block dark:bg-linear-to-t dark:from-black/70 dark:via-black/20 dark:to-transparent" />
 
         <div className="absolute inset-x-0 bottom-0 mx-auto flex max-w-[1440px] flex-col items-center px-5 pb-8 text-center md:px-8 md:pb-12">
-          <p className="rise pl-[0.26em] text-[9.5px] uppercase tracking-[0.26em] text-white/80 drop-shadow-sm sm:text-[10.5px]">
+          <p className="rise pl-[0.3em] text-[11px] uppercase tracking-[0.3em] text-white/80 drop-shadow-sm">
             {CURRENT_COLLECTION.name} · {CURRENT_COLLECTION.season}
           </p>
-          <h1 className="rise mt-1.5 whitespace-nowrap pl-[0.03em] font-serif text-[5.8vw] leading-tight font-normal uppercase tracking-[0.03em] text-white drop-shadow-sm sm:mt-2 sm:text-[5vw] md:text-[4vw] lg:text-[3.5rem]">
+          <h1 className="rise mt-2 whitespace-nowrap pl-[0.03em] font-serif text-[7vw] leading-tight font-normal uppercase tracking-[0.03em] text-white drop-shadow-sm sm:mt-3 sm:text-[6vw] md:text-[4.5vw] lg:text-[4rem]">
             Black Monarchy
           </h1>
           <Link
             to="/collections/$collection"
             params={{ collection: CURRENT_COLLECTION.slug }}
-            className="press rise mt-4 inline-flex h-9 items-center justify-center rounded-full border border-white/75 bg-transparent px-4 text-xs font-medium tracking-[0.02em] text-white backdrop-blur-xs transition-colors hover:bg-white/10 sm:mt-5 sm:h-10 sm:px-5 sm:text-[13px]"
+            className="press rise mt-5 inline-flex h-11 items-center rounded-full border border-white/80 bg-transparent px-6 text-sm font-medium text-white backdrop-blur-xs transition-colors hover:bg-white/10 sm:mt-6 sm:h-12 sm:px-7"
           >
             Discover Collection
           </Link>
@@ -178,6 +178,7 @@ export default function Index() {
     </>
   );
 }
+
 
 
 
